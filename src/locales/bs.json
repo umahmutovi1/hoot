@@ -1871,7 +1871,8 @@
         "document": "Pravilnik, silabus, obavještenje",
         "timetable": "Raspored nastave",
         "syllabus": "Plan i program",
-        "study_program": "Cijeli studijski program"
+        "study_program": "Cijeli studijski program",
+        "study_plan": "Plan učenja"
       },
       "textLabel": "Tekst",
       "textPlaceholder": "Zalijepi tekst kalendara, rasporeda ili obavještenja…",
@@ -2189,10 +2190,12 @@
         "lecture": "Nastava: plan ne stavlja učenje preko nje.",
         "exam": "Ispit: plan ne stavlja učenje preko njega.",
         "deadline": "Rok ne zauzima vrijeme; nudim ga za uvoz u rokove.",
-        "free": "Samo se prikazuje, vrijeme je slobodno."
+        "free": "Samo se prikazuje, vrijeme je slobodno.",
+        "study": "Tvoj termin učenja: ne zauzima vrijeme, nudim ga u „Tvoji termini“ pri uvozu plana."
       },
       "byAi": "procjena AI-ja",
-      "change": "Promijeni vrstu"
+      "change": "Promijeni vrstu",
+      "study": "Moje učenje"
     }
   },
   "onboarding": {

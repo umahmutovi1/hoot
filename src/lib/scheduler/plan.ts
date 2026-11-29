@@ -232,6 +232,9 @@ function workOrder(a: Work, b: Work): number {
   const sa = a.softDue ?? '9999-12-31'
   const sb = b.softDue ?? '9999-12-31'
   if (sa !== sb) return sa < sb ? -1 : 1
+  // An imported plan's source is learned in its order (Sprint 19).
+  if (a.unit?.sequential && b.unit?.sequential && a.unit.sourceId === b.unit.sourceId)
+    return a.unit.order - b.unit.order || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
   const ra = a.unit && a.unit.level > 0 ? 0 : 1
   const rb = b.unit && b.unit.level > 0 ? 0 : 1
   if (ra !== rb) return ra - rb
@@ -293,6 +296,10 @@ function buildWorks(state: PlanState): Work[] {
       )
       if (left <= 0) continue
       const regular = subject.mode === 'regular'
+      const lectureDue =
+        regular && unit.tracked && unit.coveredOn
+          ? addDays(unit.coveredOn, state.settings.lecturePaceDays)
+          : null
       works.push({
         id: unit.id,
         unit,
@@ -300,16 +307,40 @@ function buildWorks(state: PlanState): Work[] {
         goal,
         total: left,
         left,
-        optional: !required.has(unit.id),
-        softDue:
-          regular && unit.tracked && unit.coveredOn
-            ? addDays(unit.coveredOn, state.settings.lecturePaceDays)
-            : null,
+        optional: !unit.sequential && !required.has(unit.id),
+        softDue: earlier(lectureDue, unit.softDue ?? null),
         late: regular && unit.tracked && !unit.coveredOn,
       })
     }
   }
+  sequentialDues(works)
   return works.sort((a, b) => byGoal(a.goal, b.goal) || workOrder(a, b))
+}
+
+function earlier(a: LocalDate | null, b: LocalDate | null): LocalDate | null {
+  if (a === null) return b
+  if (b === null) return a
+  return a < b ? a : b
+}
+
+/**
+ * Within an imported plan's source a unit is due no later than any unit after it (a later
+ * module's earlier pace date pulls the earlier modules with it), so the order of the source and
+ * the order of the soft deadlines never disagree (Sprint 19).
+ */
+function sequentialDues(works: Work[]) {
+  const bySource = new Map<string, Work[]>()
+  for (const w of works)
+    if (w.unit?.sequential)
+      bySource.set(w.unit.sourceId, [...(bySource.get(w.unit.sourceId) ?? []), w])
+  for (const list of bySource.values()) {
+    list.sort((a, b) => a.unit!.order - b.unit!.order || (a.id < b.id ? -1 : 1))
+    let due: LocalDate | null = null
+    for (let i = list.length - 1; i >= 0; i--) {
+      due = earlier(due, list[i]!.softDue)
+      list[i]!.softDue = due
+    }
+  }
 }
 
 export interface RemainingWork {
@@ -785,9 +816,7 @@ function run(
         const subject = subjects.get(sid)!
         const byGoalDraft = new Map<string, Draft>()
         const list = pools.get(sid)!
-        const ordered = low
-          ? [...list].sort((a, b) => (a.unit?.difficulty ?? 3) - (b.unit?.difficulty ?? 3))
-          : list
+        const ordered = low ? easierFirst(list) : list
         for (const w of ordered) {
           if (share <= 0) break
           const m = Math.min(w.left - picked(w), share)
@@ -1164,4 +1193,16 @@ export function plan(state: PlanState): PlanResult {
     capacity,
     fixedTimes: Object.fromEntries([...final.fixedTimes].sort(([a], [b]) => (a < b ? -1 : 1))),
   }
+}
+
+/**
+ * "Nemam energije": the easier units first, except an imported plan's units, which keep their
+ * places (and so their order) in the list.
+ */
+function easierFirst(list: Work[]): Work[] {
+  const free = list
+    .filter((w) => !w.unit?.sequential)
+    .sort((a, b) => (a.unit?.difficulty ?? 3) - (b.unit?.difficulty ?? 3))
+  let i = 0
+  return list.map((w) => (w.unit?.sequential ? w : free[i++]!))
 }

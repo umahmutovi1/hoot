@@ -1801,7 +1801,8 @@
         "document": "Rules, syllabus, notice",
         "timetable": "Class timetable",
         "syllabus": "Syllabus",
-        "study_program": "Whole study programme"
+        "study_program": "Whole study programme",
+        "study_plan": "Study plan"
       },
       "textLabel": "Text",
       "textPlaceholder": "Paste the text of a calendar, schedule or notice…",
@@ -2106,10 +2107,12 @@
         "lecture": "A class: the plan doesn't put studying over it.",
         "exam": "An exam: the plan doesn't put studying over it.",
         "deadline": "A due date takes no time; it is offered as a deadline.",
-        "free": "Only shown, the time stays free."
+        "free": "Only shown, the time stays free.",
+        "study": "Your own study slot: it doesn't block time, I offer it in \"Your slots\" when you import a plan."
       },
       "byAi": "AI's guess",
-      "change": "Change type"
+      "change": "Change type",
+      "study": "My study time"
     }
   },
   "onboarding": {
