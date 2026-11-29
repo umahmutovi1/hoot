@@ -45,7 +45,7 @@ function Card({
         <span
           className={cn(
             'flex size-[38px] shrink-0 items-center justify-center rounded-[12px]',
-            tone === 'warning' ? 'bg-white/60 text-warning' : 'icon-tile',
+            tone === 'warning' ? 'bg-raised text-warning' : 'icon-tile',
           )}
           aria-hidden="true"
         >
@@ -269,7 +269,7 @@ export function SuggestionCard({ suggestion }: { suggestion: Suggestion }) {
           sub={t(suggestion.takenBy ? 'suggestions.eve.takenSub' : 'suggestions.eve.sub')}
         >
           {suggestion.capMin !== null && (
-            <label className="flex min-h-11 w-full items-center gap-3 rounded-[16px] bg-white/50 px-3.5 py-2 text-sm">
+            <label className="flex min-h-11 w-full items-center gap-3 rounded-[16px] bg-raised px-3.5 py-2 text-sm">
               <input
                 type="checkbox"
                 checked={raiseCap}

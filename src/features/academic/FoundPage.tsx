@@ -182,6 +182,11 @@ export function FoundPage() {
             })}
           </div>
           {/* The review comes back here: the saved programme is found in the chat by its link. */}
+          {programs.length > 0 && (
+            <h2 className="px-1 pt-2 text-[13px] font-semibold text-ink-muted uppercase">
+              {t('academic.programDetails.section')}
+            </h2>
+          )}
           {programs.map((m) => (
             <ProgramDetailsCard key={m.id} proposal={m.proposal} />
           ))}

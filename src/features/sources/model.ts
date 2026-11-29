@@ -101,7 +101,13 @@ export function materialOf(
     })),
     rate,
   )
-  const withMinutes = units.map((u) => ({ ...u, ...estimates.get(u.id)! }))
+  // A budget from an imported plan or the user (`est_by = 'user'`) is used as written (Sprint 19).
+  const withMinutes = units.map((u) => {
+    const e = estimates.get(u.id)!
+    return u.est_by === 'user' && u.est_minutes !== null
+      ? { ...u, ...e, minutes: Number(u.est_minutes) }
+      : { ...u, ...e }
+  })
   return { source, units: withMinutes, progress: progressOf(leavesOf(asProgress(withMinutes))) }
 }
 

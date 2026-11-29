@@ -3,7 +3,14 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { format } from 'date-fns'
 import { BottomSheet } from '@/components/BottomSheet'
-import { CapIcon, ChevronRightIcon, ClockIcon, PlusIcon, SparkleIcon } from '@/components/icons'
+import {
+  CapIcon,
+  DocIcon,
+  ChevronRightIcon,
+  ClockIcon,
+  PlusIcon,
+  SparkleIcon,
+} from '@/components/icons'
 import { useScheduleData } from '@/features/schedule/useScheduleData'
 import { useLocale } from '@/features/settings/useLocale'
 import { formatDuration } from '@/features/sources/format'
@@ -61,7 +68,7 @@ export function EditDaySheet({
         />
         <Row
           icon={<ClockIcon size={20} className="text-brand" />}
-          title={t('plan.more.title')}
+          title={t('plan.editDay.more')}
           sub={t('plan.editDay.moreSub')}
           onClick={() => pick('more')}
         />
@@ -94,6 +101,12 @@ export function EditDaySheet({
           sub={t('plan.editDay.timetableSub')}
           to="/plan/timetable"
         />
+        <Row
+          icon={<DocIcon size={20} className="text-brand" />}
+          title={t('planImport.title')}
+          sub={t('planImport.start.sub')}
+          to="/plan/import"
+        />
         <p className="mt-2 px-1 text-xs leading-[1.45] text-ink-muted">
           {t('plan.schedule.note')} · {t('plan.schedule.moved')}
         </p>
@@ -117,7 +130,7 @@ function Row({
 }) {
   const body = (
     <>
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/60">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-canvas">
         {icon}
       </span>
       <span className="flex min-w-0 flex-1 flex-col">
@@ -128,7 +141,7 @@ function Row({
     </>
   )
   const className =
-    'flex min-h-14 w-full items-center gap-3 rounded-[20px] bg-white/50 px-3 py-2.5 text-left'
+    'flex min-h-14 w-full items-center gap-3 rounded-[20px] bg-raised px-3 py-2.5 text-left'
   return to ? (
     <Link to={to} className={className}>
       {body}

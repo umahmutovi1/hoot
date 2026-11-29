@@ -376,6 +376,8 @@ function emptyUnit(meta: { user_id: string; created_at: string; updated_at: stri
     read_amount: null,
     use_summary: false,
     read_via: null,
+    due_on: null,
+    est_by: null,
   } satisfies Omit<Unit, 'id' | 'source_id' | 'kind' | 'position' | 'title'>
 }
 
@@ -423,6 +425,8 @@ export function useDeleteSource(subjectId: string | undefined) {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: async (id: string) => {
+      // Units, logs and text go with the row (cascade), so the delete waits out Poništi.
+      await undoDelete()
       const { error } = await supabase.from('sources').delete().eq('id', id)
       if (error) throw error
     },

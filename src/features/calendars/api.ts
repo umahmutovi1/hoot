@@ -1,5 +1,6 @@
 import { readPages } from '@/lib/readPages'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { undoDelete } from '@/components/toast-store'
 import { useAuth } from '@/features/auth/auth-context'
 import type { EventKind } from '@/lib/calendar/classify'
 import type { MatchRow } from '@/lib/calendar/match'
@@ -206,17 +207,26 @@ export function useDeleteFeed() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: async (id: string) => {
+      // Its events go with it (cascade), so the delete waits out Poništi.
+      await undoDelete()
       const { error } = await supabase.from('calendar_feeds').delete().eq('id', id)
       if (error) throw new Error('delete_failed')
     },
     onMutate: (id) => {
+      const feeds = queryClient.getQueryData<FeedRow[]>(feedsKey(userId))
+      const events = queryClient.getQueryData<EventRow[]>(eventsKey(userId))
       queryClient.setQueryData<FeedRow[]>(feedsKey(userId), (old) =>
         old?.filter((f) => f.id !== id),
       )
       queryClient.setQueryData<EventRow[]>(eventsKey(userId), (old) =>
         old?.filter((e) => e.feed_id !== id),
       )
+      return () => {
+        queryClient.setQueryData(feedsKey(userId), feeds)
+        queryClient.setQueryData(eventsKey(userId), events)
+      }
     },
+    onError: (_error, _id, rollback) => rollback?.(),
     onSettled: () =>
       Promise.all([
         queryClient.invalidateQueries({ queryKey: feedsKey(userId) }),

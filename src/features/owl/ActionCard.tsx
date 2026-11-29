@@ -50,7 +50,7 @@ function NotesCard({ action }: { action: Extract<OwlAction, { kind: 'search_note
         <Link
           key={`${h.kind}:${h.unitId}:${h.snippet}`}
           to={`/subjects/${h.subjectId}/sources/${h.sourceId}/units/${h.unitId}`}
-          className="flex min-h-11 flex-col gap-0.5 rounded-[14px] bg-white/50 px-3 py-2"
+          className="flex min-h-11 flex-col gap-0.5 rounded-[14px] bg-raised px-3 py-2"
         >
           <span className="text-sm font-semibold">
             {h.title}

@@ -176,7 +176,7 @@ function ClassFormView({
               onClick={() => form.setValue('weekday', i, set)}
               className={cn(
                 'h-11 rounded-full text-[13px] font-semibold',
-                day === i ? 'bg-ink text-white' : 'bg-white/50',
+                day === i ? 'bg-ink text-white' : 'bg-canvas',
               )}
             >
               {name}

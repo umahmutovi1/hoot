@@ -31,7 +31,7 @@ export function InsightsPanel({ review = false }: { review?: boolean }) {
               : ''
           const accepted = activeDecision(insight.feedback, i.id, data.today)?.status === 'accepted'
           return (
-            <article key={i.id} className="flex flex-col gap-2 rounded-[18px] bg-white/40 p-3.5">
+            <article key={i.id} className="flex flex-col gap-2 rounded-[18px] bg-raised p-3.5">
               <h3 className="text-sm font-semibold">{t(`insights.kinds.${i.kind}`)}</h3>
               <p className="text-sm text-ink-secondary">{insightCopy(t, i, subject)}</p>
               {i.action && (
@@ -120,7 +120,7 @@ export function InsightsPanel({ review = false }: { review?: boolean }) {
       {!review && (
         <Link
           to="/progress/week"
-          className="flex min-h-11 items-center justify-center rounded-full bg-white/40 text-sm font-semibold text-brand"
+          className="flex min-h-11 items-center justify-center rounded-full bg-canvas text-sm font-semibold text-brand"
         >
           {t('checkin.title')}
         </Link>

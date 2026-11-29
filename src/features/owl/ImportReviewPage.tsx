@@ -1,5 +1,7 @@
-import { useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { usePlanImport } from '@/features/planImport/store'
+import type { StudyPlanDraft } from '@/lib/import/studyPlan'
 import { goBack } from '@/app/navigation'
 import { useTranslation } from 'react-i18next'
 import { ScreenTitle } from '@/components/ScreenTitle'
@@ -51,6 +53,8 @@ export function ImportReviewPage() {
   const owl = useOwl()
   const [today] = useState(() => localDay(new Date()))
 
+  // A study plan has its own review (Sprint 19).
+  if (proposal?.studyPlan) return <ToStudyPlan draft={proposal.studyPlan} />
   if (!proposal || !id) {
     return (
       <div className="flex flex-col gap-4">
@@ -313,6 +317,21 @@ export function ImportReviewPage() {
         />
       )}
 
+      {!saved && count === 0 && proposal.program && (
+        // Board UvozStudijskiProgram, "Nema šta spasiti": everything is in Hoot or switched off.
+        <div className="flex flex-col items-center gap-3 rounded-[32px] surface px-6 py-7 text-center">
+          <span className="text-[17px] font-bold">{t('owl.nothingToSave')}</span>
+          <span className="text-[13px] leading-[1.35] text-ink-secondary">
+            {t('owl.program.nothingSub')}
+          </span>
+          <Link
+            to="/chat"
+            className="flex h-[52px] items-center rounded-2xl px-6 text-[15px] font-bold text-brand-strong shadow-[inset_0_0_0_1.5px_var(--color-brand)]"
+          >
+            {t('owl.backToChat')}
+          </Link>
+        </div>
+      )}
       {!saved && (
         <div className="fixed inset-x-0 bottom-[calc(16px+var(--nav-offset,0px)+env(safe-area-inset-bottom)+var(--vv-bottom,0px))] z-30 flex justify-center px-5">
           <Button
@@ -390,4 +409,14 @@ function DateField(props: {
       />
     </label>
   )
+}
+
+function ToStudyPlan({ draft }: { draft: StudyPlanDraft }) {
+  const navigate = useNavigate()
+  const start = usePlanImport((s) => s.start)
+  useEffect(() => {
+    start(draft, 'document')
+    navigate('/plan/import', { replace: true })
+  }, [draft, start, navigate])
+  return null
 }

@@ -29,7 +29,7 @@ export function RestorePlanSheet({
       subtitle={t('plan.restore.lead')}
     >
       <div className="flex flex-col gap-3">
-        <div className="flex flex-col rounded-[20px] bg-white/50 px-3.5">
+        <div className="flex flex-col rounded-[20px] bg-raised px-3.5">
           {blocks.map((b, i) => (
             <div
               key={b.block.id}

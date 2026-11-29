@@ -83,7 +83,7 @@ export function StepRhythm({ setSave }: StepProps) {
                 onClick={() => setParts((ps) => (on ? ps.filter((x) => x !== p) : [...ps, p]))}
                 className={cn(
                   'h-11 rounded-full px-4 text-sm font-semibold',
-                  on ? 'bg-ink text-white' : 'bg-white/50 text-ink',
+                  on ? 'bg-ink text-white' : 'bg-canvas text-ink',
                 )}
               >
                 {t(`onboarding.part.${p}`)}

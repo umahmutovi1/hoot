@@ -13,6 +13,7 @@ export const STATIC_ITEMS = [
   { id: 'plan', group: 'screens', to: '/plan' },
   { id: 'month', group: 'screens', to: '/plan?view=month' },
   { id: 'timetable', group: 'screens', to: '/plan/timetable' },
+  { id: 'importPlan', group: 'actions', to: '/plan/import' },
   { id: 'subjects', group: 'screens', to: '/subjects' },
   { id: 'progress', group: 'screens', to: '/progress' },
   { id: 'sessions', group: 'screens', to: '/sessions' },

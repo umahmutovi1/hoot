@@ -1,17 +1,21 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
+import { useQueryClient } from '@tanstack/react-query'
 import { format } from 'date-fns'
 import { BottomSheet } from '@/components/BottomSheet'
 import { CalendarIcon } from '@/components/icons'
 import { RadioCard } from '@/components/RadioCard'
+import { useToast } from '@/components/toast-store'
+import { useAuth } from '@/features/auth/auth-context'
+import { scheduleKey } from '@/features/schedule/api'
 import { formatDuration } from '@/features/sources/format'
 import { useLocale } from '@/features/settings/useLocale'
 import { useSubjects } from '@/features/subjects/api'
 import { addDays, toDisplayDate } from '@/lib/day'
 import { dateFnsLocales } from '@/lib/locale'
 import { addPerDay, cutCandidates } from '@/lib/scheduler'
-import { useCutScope, useRaiseCaps } from './actions'
+import { useCutScope, useQueueWrite, useRaiseCaps } from './actions'
 import { blockTitle, movedBlocks, useGoalTitle, useUnitIndex } from './model'
 import type { PlanBlockRow } from './state'
 import { usePlanStore } from './store'
@@ -74,14 +78,18 @@ function ReplanBody({
   const { data: subjects = [] } = useSubjects()
   const units = useUnitIndex()
   const accept = usePlanUi((s) => s.accept)
+  const unaccept = usePlanUi((s) => s.unaccept)
   const caps = useRaiseCaps()
   const cut = useCutScope()
+  const write = useQueueWrite()
+  const replanNow = usePlanStore((s) => s.replanNow)
+  const queryClient = useQueryClient()
+  const userId = useAuth().session?.user.id
+  const show = useToast((s) => s.show)
   const [choice, setChoice] = useState<Choice>('hours')
   const date = (d: string) =>
     format(toDisplayDate(d), 'EEE, d. MMM', { locale: dateFnsLocales[locale] })
   const subjectName = (id: string) => subjects.find((s) => s.id === id)?.name ?? ''
-  const goalTitleOf = useGoalTitle()
-  const goalTitle = (id: string) => goalTitleOf(id) ?? ''
   const today = model.built.today
 
   const state = model.built.state
@@ -94,12 +102,38 @@ function ReplanBody({
     .map((u) => u!.label ?? u!.title)
   const missedMinutes = missed.reduce((s, b) => s + b.planned_minutes, 0)
 
+  // What changed, said in a toast after the sheet closes (copy-redesign-nov5), with Poništi where
+  // the change can be put back.
   const apply = () => {
     if (!deficit) return onDone()
-    if (choice === 'hours')
-      caps.mutate({ from: addDays(today, 1), until: deficit.lastDay, cap: (c) => c + add })
-    else if (choice === 'scope') cut.mutate(cutList)
-    else accept(deficit.goalId, deficit.minutes)
+    const undo = { label: t('common.undo') }
+    if (choice === 'hours') {
+      const until = deficit.lastDay
+      caps.mutate(
+        { from: addDays(today, 1), until, cap: (c) => c + add },
+        {
+          onSuccess: (revert) =>
+            show(t('replan.done.hours', { minutes: add, date: date(until) }), {
+              ...undo,
+              run: () =>
+                void write(revert).then(() => {
+                  void queryClient.invalidateQueries({
+                    queryKey: scheduleKey('availability_days', userId),
+                  })
+                  replanNow()
+                }),
+            }),
+        },
+      )
+    } else if (choice === 'scope') {
+      cut.mutate(cutList, {
+        onSuccess: () => show(t('replan.done.scope', { count: cutList.length })),
+      })
+    } else {
+      const goal = deficit.goalId
+      accept(goal, deficit.minutes)
+      show(t('replan.done.risk'), { ...undo, run: () => unaccept(goal) })
+    }
     onDone()
   }
 
@@ -121,8 +155,7 @@ function ReplanBody({
         <>
           <div className="flex flex-col gap-1 rounded-[20px] bg-warning-soft px-4 py-3.5">
             <span className="text-[15px] font-semibold text-warning-ink">
-              {t('suggestions.deficit.title', {
-                goal: goalTitle(deficit.goalId),
+              {t('replan.deficitLine', {
                 subject: subjectName(deficit.subjectId),
                 time: formatDuration(t, deficit.minutes),
               })}
@@ -204,7 +237,7 @@ function MovedList({
   const moved = useMovedTargets(missed)
   if (moved.length === 0) return null
   return (
-    <div className="flex flex-col rounded-[20px] bg-white/40 px-3.5 py-1.5">
+    <div className="flex flex-col rounded-[20px] bg-raised px-3.5 py-1.5">
       {moved.map(({ block, to }, i) => (
         <div
           key={block.id}
@@ -249,6 +282,8 @@ function usePlanStoreBlocks(): PlanBlockRow[] {
     plan_run_id: null,
     origin: 'ai',
     title: null,
+    import_id: null,
+    import_label: null,
     skip_requested_at: null,
     plan_start_min: b.startMin,
     day_load_min: null,

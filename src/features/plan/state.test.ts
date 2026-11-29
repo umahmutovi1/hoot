@@ -96,6 +96,8 @@ const unit = (id: string, position: number, patch: Partial<Unit> = {}): Unit => 
   review_streak: 0,
   read_amount: null,
   use_summary: false,
+  due_on: null,
+  est_by: null,
   read_via: null,
   last_review_at: null,
   created_at: '',
@@ -122,6 +124,9 @@ const roughSource = (parts: number): SourceWithUnits => ({
   file_name: null,
   text_pages: null,
   text_read_at: null,
+  import_id: null,
+  import_order: null,
+  due_on: null,
   drive_file_id: null,
   external_url: null,
   created_at: '',
@@ -383,6 +388,8 @@ describe('buildPlanState', () => {
       reason: null,
       plan_run_id: null,
       origin: 'user',
+      import_id: null,
+      import_label: null,
       title: 'Vježbe',
       skip_requested_at: null,
       plan_start_min: null,
@@ -452,6 +459,30 @@ describe('buildPlanState', () => {
     const p1 = built.state.units.find((u) => u.id === 'p1')!
     expect(p1).toMatchObject({ coveredOn: '2026-10-20', tracked: true })
     expect(built.state.units.find((u) => u.id === 'p5')!.coveredOn).toBeNull()
+  })
+})
+
+describe('imported plan (Sprint 19)', () => {
+  it('a module of an imported plan is sequential, with its pace or slot date as soft deadline and its budget as written', () => {
+    const module = {
+      ...roughSource(3),
+      id: 'mod',
+      is_rough: false,
+      import_id: 'imp',
+      import_order: 0,
+      due_on: '2026-11-05',
+      units: [
+        unit('t1', 0, { source_id: 'mod', est_minutes: 135, est_by: 'user' }),
+        unit('t2', 1, { source_id: 'mod', due_on: '2026-11-02' }),
+        unit('t3', 2, { source_id: 'mod', due_on: '2026-11-09' }),
+      ],
+    }
+    const built = buildPlanState(inputs({ sources: [module] }), { now: NOW, boundary })
+    const by = (id: string) => built.state.units.find((u) => u.id === id)!
+    expect(by('t1')).toMatchObject({ sequential: true, softDue: '2026-11-05', minutes: 135 })
+    expect(by('t2').softDue).toBe('2026-11-02')
+    expect(by('t3').softDue).toBe('2026-11-05')
+    expect(built.state.units.find((u) => u.id === 'p1')).toBeUndefined()
   })
 })
 

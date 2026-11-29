@@ -296,7 +296,12 @@ export function buildPlanState(
     [...allSources]
       .sort(
         (a, b) =>
-          a.subject_id.localeCompare(b.subject_id) || a.created_at.localeCompare(b.created_at),
+          a.subject_id.localeCompare(b.subject_id) ||
+          // Modules of one imported plan in the plan's order (created together, Sprint 19).
+          (a.import_id !== null && a.import_id === b.import_id
+            ? (a.import_order ?? 0) - (b.import_order ?? 0)
+            : 0) ||
+          a.created_at.localeCompare(b.created_at),
       )
       .map((s, i) => [s.id, i]),
   )
@@ -379,6 +384,10 @@ export function buildPlanState(
         coveredOn: coveredOn.get(u.id) ?? null,
         tracked,
         ...readShareOf(u),
+        // Sprint 19: an imported plan's module is learned in order and aims at its pace date or
+        // the date of an unpinned slot that named the task.
+        ...(source.import_id !== null ? { sequential: true } : {}),
+        ...(source.due_on || u.due_on ? { softDue: earlierOf(source.due_on, u.due_on) } : {}),
       })
     }
   }
@@ -704,4 +713,10 @@ function readShareOf(u: { level: number; amount: number; read_amount: number | n
   const read = Number(u.read_amount ?? 0)
   if (u.level !== 0 || read <= 0 || u.amount <= 0 || read >= u.amount) return {}
   return { readShare: Math.round(Math.min(1, read / u.amount) * 1000) / 1000 }
+}
+
+function earlierOf(a: LocalDate | null, b: LocalDate | null): LocalDate | null {
+  if (a === null) return b
+  if (b === null) return a
+  return a < b ? a : b
 }

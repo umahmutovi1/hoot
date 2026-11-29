@@ -216,6 +216,17 @@
         "high": "A bit more today, hardest material first",
         "normal": "Today's plan is back to usual"
       }
+    },
+    "result": {
+      "title": "How did the exam go?",
+      "sub": "{{subject}} · {{exam}}. Add the result so Hoot knows where you stand.",
+      "enter": "Add result",
+      "later": "Later"
+    },
+    "progress": {
+      "title": "Progress",
+      "range": "{{low}}–{{high}}% of the material by the exam",
+      "rangeOne": "about {{pct}}% of the material by the exam"
     }
   },
   "plan": {
@@ -254,7 +265,8 @@
       "title": "More time this day",
       "sub": "{{day}} · maximum {{cap}}",
       "done": "{{day}}: maximum is {{cap}}",
-      "fullDay": "The maximum already equals the free time; add hours in Availability for more."
+      "fullDay": "The maximum already equals the free time; add hours in Availability for more.",
+      "free": "{{day}} · {{free}} free"
     },
     "eve": {
       "band": "Only for {{subject}} · exam {{when}}",
@@ -272,7 +284,8 @@
       "always": "Every week",
       "weekSub": "The slot template for the whole week",
       "timetable": "Class timetable",
-      "timetableSub": "Lectures and exercises by week"
+      "timetableSub": "Lectures and exercises by week",
+      "more": "More time"
     },
     "timeline": {
       "edit": "Edit",
@@ -629,7 +642,10 @@
       "duration": "Duration",
       "durationLess": "{{count}} minutes less",
       "durationMore": "{{count}} minutes more",
-      "who": "Who picks the material"
+      "who": "Who picks the material",
+      "running": "A session is already running",
+      "runningSub": "{{subject}} · {{time}} studied. Finish it before a new one.",
+      "resume": "Continue session"
     },
     "mode": {
       "label": "Study mode",
@@ -657,7 +673,10 @@
       "segments_other": "{{count}} segments",
       "pauseTotal_one": "{{count}} min of breaks",
       "pauseTotal_other": "{{count}} min of breaks",
-      "freePause": "Free pause · {{time}}"
+      "freePause": "Free pause · {{time}}",
+      "endIn": "Ends in {{time}}",
+      "endDue": "Time's up",
+      "finishSession": "Finish session"
     },
     "units": {
       "title": "Working on",
@@ -665,7 +684,8 @@
       "other": "Another unit",
       "pickTitle": "What are you working on?",
       "none": "No unit",
-      "note": "Note for the active unit"
+      "note": "Note for the active unit",
+      "short": "Unit"
     },
     "timerSheet": {
       "title": "Timer mode",
@@ -759,7 +779,6 @@
       },
       "studied": "What you studied",
       "noUnits": "No units. Add them with \"Edit ratings\".",
-      "deleteConfirm": "The session is deleted with all its segments. Unit statuses stay as they are.",
       "delete": "Delete session",
       "cardEmpty": "No sessions yet",
       "pauses_one": "break",
@@ -857,7 +876,18 @@
       "breakMore": "Longer break",
       "keep": "Use from now on",
       "keepSub": "Hoot will plan blocks in this rhythm",
-      "keepLabel": "Use this rhythm from now on"
+      "keepLabel": "Use this rhythm from now on",
+      "auto": "Hoot picks",
+      "autoOne": "in one go, no break",
+      "autoTwo": "one short break halfway",
+      "autoLong": "your rhythm: {{name}}",
+      "noBreak": "no break",
+      "breaks_one": "{{count}} break",
+      "breaks_other": "{{count}} breaks",
+      "shape": "{{study}} min of study · {{breaks}} · ends around {{end}}",
+      "shapeAria": "Session plan: {{steps}}",
+      "stepWork": "study {{min}} min",
+      "stepBreak": "break {{min}} min"
     }
   },
   "settings": {
@@ -896,7 +926,9 @@
       "every": "After how many intervals",
       "intervals_one": "{{count}} interval",
       "intervals_other": "{{count}} intervals",
-      "delete": "Delete preset"
+      "delete": "Delete preset",
+      "deleted": "Preset deleted",
+      "builtInHint": "Built-in presets can't be edited. Make your own for a different rhythm."
     },
     "data": "Data",
     "anki": {
@@ -987,9 +1019,9 @@
     "makeupScope": "Same material as {{title}}.",
     "makeupTitle": "Make-up: {{title}}",
     "steps": {
-      "label": "Steps",
       "1": "1 · Basics",
       "2": "2 · What's on it",
+      "label": "Steps",
       "next": "Next: what's on it",
       "back": "Back"
     },
@@ -1063,7 +1095,6 @@
       },
       "review": "Review units",
       "delete": "Delete source",
-      "confirmDelete": "Sure? Units and notes are deleted too. Tap again",
       "from": "Where is the content from?",
       "modeSub": {
         "pdf": "Chapters and pages from the file · the file stays with you",
@@ -1770,7 +1801,8 @@
         "document": "Rules, syllabus, notice",
         "timetable": "Class timetable",
         "syllabus": "Syllabus",
-        "study_program": "Whole study programme"
+        "study_program": "Whole study programme",
+        "study_plan": "Study plan"
       },
       "textLabel": "Text",
       "textPlaceholder": "Paste the text of a calendar, schedule or notice…",
@@ -1817,7 +1849,9 @@
       "link": "This link could not be opened. Check that it is public (no sign-in) and leads to a PDF, an image or a page.",
       "quota_exhausted": "Today’s free AI quota is used up. It resets tomorrow morning (around 9 am CET).",
       "needs_paid": "This AI feature only works with the paid model: your text never goes to free services.",
-      "no_text": "This unit has no source text yet. Add the PDF on the source."
+      "no_text": "This unit has no source text yet. Add the PDF on the source.",
+      "retryLink": "Paste another link",
+      "retryFile": "Choose another file"
     },
     "document": {
       "stored": "I saved “{{title}}” to Documents.",
@@ -1883,18 +1917,20 @@
       "pages_other": "{{count}} pages",
       "pasted": "pasted text",
       "delete": "Delete document",
-      "confirmDelete": "Delete the document and its search passages?",
+      "confirmDelete": "The document and its search passages are deleted for good.",
       "openFile": "Open file",
       "count_one": "{{count}} document",
-      "count_other": "{{count}} documents"
+      "count_other": "{{count}} documents",
+      "confirmDeleteTitle": "Delete document?",
+      "deleted": "Document deleted"
     },
     "history": {
       "title": "Conversation history",
       "empty": "No conversations with the assistant yet.",
       "new": "New conversation",
       "delete": "Delete conversation",
-      "confirmDelete": "Delete this conversation?",
-      "untitled": "Conversation"
+      "untitled": "Conversation",
+      "short": "Chats"
     },
     "plan": {
       "today": "{{time}} planned today.",
@@ -1985,12 +2021,16 @@
       "past": "done",
       "elective": "elective: {{group}}",
       "ects": "{{n}} ECTS",
-      "hint": "Subjects go into their year and semester, without exams until their semester comes. Turn on electives and earlier semesters with a tap."
-    }
+      "hint": "Subjects go into their year and semester, without exams until their semester comes. Turn on electives and earlier semesters with a tap.",
+      "nothingSub": "Every subject in this programme is already in Hoot or switched off."
+    },
+    "backToChat": "Back to chat"
   },
   "offline": {
     "title": "You're offline",
-    "body": "This loads from the internet the first time. The timer and a started session work offline; changes are sent when you are back online."
+    "body": "This loads from the internet the first time. The timer and a started session work offline; changes are sent when you are back online.",
+    "banner": "You're offline. The timer works, and changes are sent when you're back online.",
+    "syncFailed": "Changes weren't sent. Nothing is lost, they stay on your phone."
   },
   "menu": {
     "calendar": "Calendar",
@@ -2030,7 +2070,6 @@
     "newLink": "New link (optional)",
     "newLinkPlaceholder": "paste only if you renewed it",
     "remove": "Remove calendar",
-    "removeConfirm": "Remove this calendar? Its events leave the plan.",
     "synced": "synced {{when}}",
     "notSynced": "not synced yet",
     "kind": {
@@ -2068,10 +2107,12 @@
         "lecture": "A class: the plan doesn't put studying over it.",
         "exam": "An exam: the plan doesn't put studying over it.",
         "deadline": "A due date takes no time; it is offered as a deadline.",
-        "free": "Only shown, the time stays free."
+        "free": "Only shown, the time stays free.",
+        "study": "Your own study slot: it doesn't block time, I offer it in \"Your slots\" when you import a plan."
       },
       "byAi": "AI's guess",
-      "change": "Change type"
+      "change": "Change type",
+      "study": "My study time"
     }
   },
   "onboarding": {
@@ -2161,7 +2202,8 @@
       "examDefault": "Midterm 1",
       "when": "When?",
       "fromCalendar": "From the calendar",
-      "exactDate": "Exact date"
+      "exactDate": "Exact date",
+      "ownPlan": "I have my own plan"
     },
     "week": {
       "title": "Your week",
@@ -2299,7 +2341,14 @@
     "availability": "Availability",
     "apply": "Apply",
     "ok": "OK",
-    "notPlanned": "didn't fit"
+    "notPlanned": "didn't fit",
+    "deficitLine": "{{subject}}: {{time}} short before the exam",
+    "done": {
+      "hours": "Plan recalculated. Added {{minutes}} min a day until {{date}}.",
+      "scope_one": "Plan recalculated. {{count}} unit no longer counts for the exam.",
+      "scope_other": "Plan recalculated. {{count}} units no longer count for the exam.",
+      "risk": "The plan stays as it is. I won't show the shortfall again unless it grows."
+    }
   },
   "fresh": {
     "title": "Let's start over",
@@ -2585,11 +2634,11 @@
     "reminders": "Reminder before a block",
     "remindersSub": "Pick one or more. None means no reminders.",
     "offset": {
-      "120": "2 h",
-      "60": "1 h",
-      "30": "30 min",
+      "5": "5 min",
       "15": "15 min",
-      "5": "5 min"
+      "30": "30 min",
+      "60": "1 h",
+      "120": "2 h"
     },
     "remindersHint": "If you don't start a block, “15 min late” comes 15 min later, once per block. Nothing comes between {{from}} and {{to}} (your rhythm).",
     "remindersHintNoRhythm": "If you don't start a block, “15 min late” comes 15 min later, once per block.",
@@ -2656,7 +2705,8 @@
     "archivedSources": "Archived sources",
     "examArchived": "Exam archived",
     "examRestored": "Exam restored",
-    "archivedExams": "Archived exams"
+    "archivedExams": "Archived exams",
+    "hint": "Swipe a row left for actions."
   },
   "search": {
     "placeholder": "Search Hoot",
@@ -2794,6 +2844,11 @@
         "title": "Faculty and year",
         "sub": "Settings › General · faculty, program, academic years",
         "syn": "faculty, university, program, year of study, semester, academic year"
+      },
+      "importPlan": {
+        "title": "Import a plan",
+        "sub": "Plan › Import a plan",
+        "syn": "ready-made plan, course plan, table, excel, csv, ics, modules, chatgpt"
       }
     }
   },
@@ -2915,7 +2970,10 @@
     },
     "programDetails": {
       "title": "Import the details for year {{n}}",
-      "sub": "Books, topics and grading from the same document"
+      "sub": "Books, topics and grading from the same document",
+      "have": "I have the syllabus",
+      "haveSub": "PDF, image or link: the assistant reads it",
+      "section": "From the study programme"
     }
   },
   "googleCalendar": {
@@ -2960,7 +3018,7 @@
   },
   "calendarImport": {
     "title": "From your calendars",
-    "lead": "Lectures and exams from your calendars. New ones go into Hoot linked, and what you already have is not duplicated. Nothing is saved until you apply.",
+    "lead": "New items come into Hoot linked, and what you already have isn't duplicated. Nothing is saved until you apply.",
     "none": "No new lectures or exams from calendars.",
     "lectures": "Lectures",
     "exams": "Exams",
@@ -3000,7 +3058,12 @@
     "cardExams_other": "{{count}} exams",
     "unknown": "Repeats every week: is it a lecture?",
     "isLecture": "It's a lecture",
-    "notLecture": "No"
+    "notLecture": "No",
+    "sub": "Lectures and exams from your calendars",
+    "answeredLecture": "Adding it to lectures. I only ask once.",
+    "answeredBusy": "It stays as busy time only.",
+    "noneSub": "When something new shows up in your connected calendars, I'll offer it here.",
+    "changedSub": "{{hoot}} in Hoot, {{calendar}} in your calendar"
   },
   "celebrate": {
     "block": {
@@ -3457,7 +3520,8 @@
       "studySub": "The same session, just with the tutor. The time counts.",
       "ask": "Ask the tutor",
       "askSub": "The timer keeps running while you ask",
-      "unitSub": "Explain, quiz, oral, in your own words"
+      "unitSub": "Explain, quiz, oral, in your own words",
+      "chip": "Study with the tutor · {{title}}"
     },
     "oral": {
       "progress": "Question {{n}} of {{total}}",
@@ -3465,20 +3529,23 @@
       "you": "You",
       "close": "Close oral",
       "noVoice": "Voice in Bosnian isn't available yet: the question is written and you answer by voice."
-    }
+    },
+    "needsText": "Needs the source text (PDF)",
+    "needsMaterial": "Needs a PDF, questions or cards",
+    "addText": "Add PDF"
   },
   "voice": {
     "title": "Voice",
     "sub": "For the tutor and the assistant",
     "speak": "The tutor speaks",
     "speakSub": "Answers and questions are read aloud",
-    "notInBosnian": "Voice in Bosnian isn't available yet. Answers are written.",
+    "notInBosnian": "Your phone has no Bosnian, Croatian or Serbian voice, so answers stay written.",
     "answer": "I answer by voice",
     "answerSub": "Microphone instead of typing in Oral",
     "howTitle": "How it works",
     "onPhone": "Everything runs on your phone",
-    "onPhoneBody": "Whisper turns speech into text and understands Bosnian too. Kokoro reads aloud, in English only for now. The first time it downloads about 170 MB, then it works offline. Your voice recording never leaves the phone.",
-    "bosnianLater": "Dictation in Bosnian works. Reading aloud in Bosnian comes once there is a good open voice.",
+    "onPhoneBody": "Whisper turns speech into text and understands Bosnian too. Kokoro reads aloud in English, and your phone’s built-in voice reads Bosnian. The first time about 170 MB downloads, then it works offline. Your voice recording never leaves the phone.",
+    "bosnianLater": "Bosnian is read with a voice built into your phone. On iPhone: Settings → Accessibility → Spoken Content → Voices → Croatian (or Serbian), then reopen Hoot. Dictating in Bosnian works without it.",
     "mic": "Dictate",
     "listening": "Listening",
     "transcribing": "Turning it into text…",
@@ -3490,6 +3557,113 @@
     "micError": "The microphone isn't available. Allow it in the browser settings or type.",
     "readAloud": "Read answers aloud",
     "repeatShort": "Repeat",
-    "typeShort": "Type"
+    "typeShort": "Type",
+    "empty": "Didn’t catch anything. Try again, closer to the mic.",
+    "failed": "Couldn’t turn it into text. Check your connection (the model downloads the first time) and try again.",
+    "again": "Again",
+    "speakNow": "Speak, then tap Done."
+  },
+  "planImport": {
+    "title": "Import a plan",
+    "defaultSubject": "My plan",
+    "start": {
+      "sub": "PDF, table, .ics or calendar",
+      "lead": "Hoot takes what to learn from your plan and works out when you study. You pin the slots you want to keep in the next step.",
+      "subject": "Which subject or exam is it for?",
+      "subjectPlaceholder": "e.g. Professional exam",
+      "document": "Document",
+      "documentSub": "PDF, Word or image: the assistant reads it",
+      "file": "Calendar or table file",
+      "fileSub": ".ics, .csv or text",
+      "paste": "Paste a table",
+      "pasteSub": "From Excel, Google Sheets, Notion or ChatGPT. The first row names the columns (Module, Task, Hours, Date…).",
+      "pastePlaceholder": "Module | Task | Hours | Day\nModule 1 | Notes 1.1–1.4 | 3 | 1–2",
+      "read": "Read the table",
+      "unclear": "I can't find a module or task column. The assistant can read a table without clear columns too.",
+      "askAssistant": "Let the assistant read it",
+      "emptyIcs": "The file has no slots in the next year.",
+      "badIcs": "I can't read this file as a calendar (.ics)."
+    },
+    "subjectKnown": "You already have this subject",
+    "subjectNew": "New subject",
+    "examOn": "{{title}} {{date}}",
+    "merged": "Linked",
+    "noExam": "The plan has no exam date. The modules are saved and enter your plan once you add an exam to the subject.",
+    "oneDay": "1 day = {{time}}",
+    "oneDayPlan": "(from the plan)",
+    "oneDayYours": "(your daily maximum)",
+    "oneDayLabel": "How long 1 day is",
+    "modules": "Modules · in the plan's order",
+    "dueBy": "by {{date}}",
+    "noBudget": "no time in the plan",
+    "kind": {
+      "reading": "Reading",
+      "video": "Video",
+      "test": "Test",
+      "questions": "Questions",
+      "other": "Other"
+    },
+    "estimated": "“~” is an estimate: the plan only gives time for the module, so Hoot splits it by task type and learns from the timer.",
+    "archived_one": "{{count}} module from the earlier import is no longer in the plan: it is archived and your progress stays.",
+    "archived_other": "{{count}} modules from the earlier import are no longer in the plan: they are archived and your progress stays.",
+    "anchors": "Fixed dates",
+    "fixed": "Fixed",
+    "nextSlots": "Next: your slots ({{count}})",
+    "drop": "Discard import",
+    "saved_one": "Plan imported: {{count}} module. Your schedule is being recalculated.",
+    "saved_other": "Plan imported: {{count}} modules. Your schedule is being recalculated.",
+    "slots": {
+      "title": "Your slots",
+      "sub_one": "{{count}} slot from the plan",
+      "sub_other": "{{count}} slots from the plan",
+      "keep": "Keep my slots",
+      "keepSub": "They all stay fixed; replanning never moves them.",
+      "hoot": "Let Hoot schedule it",
+      "hootSub": "Hoot fits studying into your availability and aims at the plan's dates.",
+      "recommended": "Recommended",
+      "overClass_one": "{{count}} slot overlaps a class",
+      "overClass_other": "{{count}} slots overlap classes",
+      "overBusy_one": "{{count}} slot is in busy time",
+      "overBusy_other": "{{count}} slots are in busy time",
+      "outside_one": "{{count}} slot is outside your availability",
+      "outside_other": "{{count}} slots are outside your availability",
+      "clash_one": "{{count}} slot overlaps another",
+      "clash_other": "{{count}} slots overlap each other",
+      "short": "{{time}} short before {{date}}",
+      "view": "View",
+      "mine": "My slots",
+      "hootView": "Hoot schedule",
+      "diff": "Kept {{kept}} · moved {{moved}} · added {{added}}",
+      "mineHint": "Your slots as in the plan; a pin means fixed.",
+      "slot": "Slot",
+      "warnClass": "Overlaps a class",
+      "warnBusy": "Overlaps busy time",
+      "movedTo": "Hoot: {{when}}",
+      "pin": "Pin the slot at {{time}}",
+      "unpin": "Unpin the slot at {{time}}",
+      "pinHint": "A pinned slot becomes your block: replanning never moves or deletes it. Hoot schedules the work of unpinned slots by their date.",
+      "back": "Back to the content"
+    },
+    "pace": {
+      "behind_one": "{{count}} day behind the original plan",
+      "behind_other": "{{count}} days behind the original plan",
+      "ahead_one": "{{count}} day ahead of the plan",
+      "ahead_other": "{{count}} days ahead of the plan",
+      "where": "The plan has {{planned}} today; you're on {{current}}.",
+      "spread": "The backlog is spread until {{day}}.",
+      "catchUp": "Add a catch-up day",
+      "ok": "OK",
+      "added": "Added {{minutes}} min a day until {{day}}."
+    },
+    "calendar": {
+      "title_one": "I found {{count}} study slot in your calendar",
+      "title_other": "I found {{count}} study slots in your calendar",
+      "sub_one": "“{{title}}” and {{count}} more. They aren't busy time: you can import them as your own slots.",
+      "sub_other": "“{{title}}” and {{count}} more. They aren't busy time: you can import them as your own slots.",
+      "sub_zero": "“{{title}}”. It isn't busy time: you can import it as your own slot.",
+      "planTitle": "Slots from your calendar",
+      "review": "Review",
+      "later": "Later"
+    }
   }
 }

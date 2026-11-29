@@ -24,7 +24,7 @@ export function RoughSizeField({
             onClick={() => onChange(value === s ? null : s)}
             className={cn(
               'h-11 flex-1 rounded-full text-sm font-semibold',
-              value === s ? 'bg-ink text-white' : 'bg-white/50 text-ink',
+              value === s ? 'bg-ink text-white' : 'bg-canvas text-ink',
             )}
           >
             {t(`subjects.rough.${s}`)}

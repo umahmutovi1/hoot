@@ -229,7 +229,7 @@ export function PdfImport({
                     onClick={() => setShift(on)}
                     className={cn(
                       'tap h-[38px] rounded-full px-3.5 text-[13px] font-semibold',
-                      shift === on ? 'bg-ink text-white' : 'bg-white/50',
+                      shift === on ? 'bg-ink text-white' : 'bg-canvas',
                     )}
                   >
                     {on ? t('sources.pdf.shift', { n: offset }) : t('sources.pdf.asInPdf')}

@@ -50,7 +50,7 @@ export function StepMax({ setSave }: StepProps) {
                 type="button"
                 onClick={() => r.set(Math.max(MIN, r.value - STEP))}
                 aria-label={t('onboarding.max.less', { what: r.label })}
-                className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white/60 text-xl font-semibold"
+                className="flex size-11 shrink-0 items-center justify-center rounded-full bg-canvas text-xl font-semibold"
               >
                 −
               </button>
@@ -64,7 +64,7 @@ export function StepMax({ setSave }: StepProps) {
                 type="button"
                 onClick={() => r.set(Math.min(MAX, r.value + STEP))}
                 aria-label={t('onboarding.max.more', { what: r.label })}
-                className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white/60 text-xl font-semibold"
+                className="flex size-11 shrink-0 items-center justify-center rounded-full bg-canvas text-xl font-semibold"
               >
                 +
               </button>

@@ -1,11 +1,21 @@
 import { wallClock } from '@/lib/day'
 
-/** What an event from a connected calendar is (docs/CALENDAR-SYNC.md "Klasifikacija"). */
-export type EventKind = 'busy' | 'lecture' | 'exam' | 'deadline' | 'free'
+/**
+ * What an event from a connected calendar is (docs/CALENDAR-SYNC.md "Klasifikacija"). `study` is
+ * the user's own study slot (Sprint 19): not busy time but a slot offered for "Tvoji termini".
+ */
+export type EventKind = 'busy' | 'lecture' | 'exam' | 'deadline' | 'free' | 'study'
 
-export const EVENT_KINDS: readonly EventKind[] = ['busy', 'lecture', 'exam', 'deadline', 'free']
+export const EVENT_KINDS: readonly EventKind[] = [
+  'busy',
+  'lecture',
+  'exam',
+  'deadline',
+  'free',
+  'study',
+]
 
-/** Kinds that take study time; a deadline or a free event does not. */
+/** Kinds that take study time; a deadline, a free event or a study slot does not. */
 export const BLOCKING_KINDS: ReadonlySet<EventKind> = new Set(['busy', 'lecture', 'exam'])
 
 export interface ClassifiedEvent {
@@ -32,6 +42,9 @@ const EXAM = ['ispit', 'kolokvij', 'parcijal', 'integraln', 'exam', 'midterm']
 const DEADLINE = ['predaj', 'zadac', 'seminarsk', 'deadline', 'submission']
 const DEADLINE_WORDS = new Set(['rok', 'roka', 'due'])
 const LECTURE = ['predavanj', 'vjezb', 'vezb', 'lab', 'lecture', 'tutorial', 'exercise']
+/** Clear study words ("Učenje", "revision"); exact words only where a prefix means more. */
+const STUDY = ['ucenj', 'studying', 'revision', 'ponavljanj']
+const STUDY_WORDS = new Set(['uci', 'ucim', 'study'])
 const LECTURE_WORDS = new Set(['seminar'])
 
 const hasPrefix = (tokens: string[], prefixes: string[]) =>
@@ -81,9 +94,13 @@ export function ruleKind(
   if (!event.allDay && minutes < 5) return 'deadline'
   if (!event.title?.trim()) return 'busy'
   const tokens = words(event.title)
+  // "Učenje za ispit" is study time, not the exam: study words come before the exam words.
+  if (hasPrefix(tokens, STUDY) || tokens.some((w) => STUDY_WORDS.has(w))) return 'study'
   if (hasPrefix(tokens, EXAM)) return 'exam'
   if (tokens.some((w) => DEADLINE_WORDS.has(w)) || hasPrefix(tokens, DEADLINE)) return 'deadline'
   if (hasPrefix(tokens, LECTURE) || tokens.some((w) => LECTURE_WORDS.has(w))) return 'lecture'
+  // A course's own plan names its modules ("Modul 3"); a lecture about one was caught above.
+  if (tokens.some((w) => w.startsWith('modul'))) return 'study'
   if (ctx.inSeries && namesSubject(tokens, ctx.subjectNames)) return 'lecture'
   // All-day events without a keyword (birthdays, trips): busy only when the feed says so.
   if (event.allDay) return 'busy'

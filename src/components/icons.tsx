@@ -307,3 +307,11 @@ export const SlidersIcon = (p: IconProps) => (
     <circle cx="10" cy="17" r="2.5" />
   </Icon>
 )
+
+/** Pin of a fixed slot ("Fiksiraj", board UvozPlana). */
+export const PinIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M9 4h6l-1 6 4 3v2H6v-2l4-3-1-6Z" />
+    <path d="M12 15v5" />
+  </Icon>
+)

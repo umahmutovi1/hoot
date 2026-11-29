@@ -1,3 +1,5 @@
+import { useNavigate } from 'react-router-dom'
+import { usePlanImport } from '@/features/planImport/store'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useAcademicTerm } from '@/features/academic/api'
@@ -35,6 +37,8 @@ export function StepSubject({ setSave }: StepProps) {
   const { data: sources = [] } = useAllSources()
   const roughTexts = useRoughTexts()
   const { periods } = useScheduleData()
+  const navigate = useNavigate()
+  const setReturnTo = usePlanImport((x) => x.setReturnTo)
   const [today] = useState(() => localDay(new Date(), boundary))
   const period =
     suggestExamPeriod('partial', periods, today) ?? suggestExamPeriod('final', periods, today)
@@ -125,7 +129,7 @@ export function StepSubject({ setSave }: StepProps) {
                 onClick={() => setUsePeriod(p)}
                 className={cn(
                   'h-11 flex-1 rounded-full px-3 text-[13px] font-semibold',
-                  usePeriod === p ? 'bg-ink text-white' : 'bg-white/50 text-ink',
+                  usePeriod === p ? 'bg-ink text-white' : 'bg-canvas text-ink',
                 )}
               >
                 {p ? t('onboarding.subject.fromCalendar') : t('onboarding.subject.exactDate')}
@@ -151,6 +155,17 @@ export function StepSubject({ setSave }: StepProps) {
         )}
       </div>
       <RoughSizeField value={size} onChange={setSize} />
+      {/* "Imam svoj plan" (Sprint 19): import a ready-made plan, then step 8 shows the week. */}
+      <button
+        type="button"
+        onClick={() => {
+          setReturnTo('/onboarding?step=8')
+          navigate('/plan/import')
+        }}
+        className="h-12 self-center px-4 text-[15px] font-bold text-brand-strong"
+      >
+        {t('onboarding.subject.ownPlan')}
+      </button>
     </>
   )
 }

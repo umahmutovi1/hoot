@@ -264,7 +264,7 @@ function WeeklyReview() {
             <button
               type="button"
               key={date}
-              className="flex min-h-11 items-center justify-between gap-2 rounded-xl bg-white/30 px-3 text-sm"
+              className="flex min-h-11 items-center justify-between gap-2 rounded-xl bg-raised px-3 text-sm"
               onClick={() => setEditDate(date)}
             >
               <span>{fmt(date)}</span>
@@ -348,7 +348,7 @@ function ReflectionForm({
           rows={2}
           value={value.worked}
           onChange={(e) => setValue({ ...value, worked: e.target.value })}
-          className="w-full rounded-2xl bg-white/40 p-3 text-sm"
+          className="w-full rounded-2xl bg-raised p-3 text-sm"
         />
         <label htmlFor="stuck" className="text-sm">
           {t('checkin.stuck')}
@@ -359,7 +359,7 @@ function ReflectionForm({
               type="button"
               key={chip}
               aria-pressed={value.chips.includes(chip)}
-              className={`min-h-11 rounded-full px-3 text-xs ${value.chips.includes(chip) ? 'bg-brand text-white' : 'bg-white/40'}`}
+              className={`min-h-11 rounded-full px-3 text-xs ${value.chips.includes(chip) ? 'bg-brand text-white' : 'bg-canvas'}`}
               onClick={() =>
                 setValue({
                   ...value,
@@ -379,7 +379,7 @@ function ReflectionForm({
           rows={2}
           value={value.stuck}
           onChange={(e) => setValue({ ...value, stuck: e.target.value })}
-          className="w-full rounded-2xl bg-white/40 p-3 text-sm"
+          className="w-full rounded-2xl bg-raised p-3 text-sm"
         />
         <p className="text-xs text-ink-muted">{t('checkin.privacy')}</p>
       </section>

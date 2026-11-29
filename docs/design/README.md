@@ -179,3 +179,7 @@ Statični mockupi (bez `support.js`), više stanja na jednoj tabli kao `StartSes
 ## Sprint 17 — Napredak
 
 - `SedmicaRetrovizor.dc.html`: odobren prije React implementacije (3. nov 2026). Sedmični pregled bez grafova, do tri uvida, predmeti u ogledalu, mapa termina, dva opcionalna osvrta i izuzeci za sljedeću sedmicu. Prsten za položen ispit ostaje postojeći, 120 px, bez maskote.
+
+## Sprint 19 — Uvoz gotovog plana
+
+`UvozPlana.html` (odobren 29. nov 2026; nije u canvasu): pregled sadržaja (moduli redom, novo / izmijenjeno / preskačem, citat uz broj, „~“ za procjenu iz budžeta modula, fiksni datumi), „Tvoji termini“ (preporučen izbor s jednim redom razloga, prekidač Moji termini / Hoot raspored, pin po terminu), kartice na Danas („N dan iza originalnog plana“, „Našla sam N termina učenja u kalendaru“) i ulazi (onboarding korak 7 „Imam svoj plan“, Plan → Uredi dan → „Uvezi plan“). Pin na bloku je postojeći izbor Fiksno / Automatski u UrediBlok.

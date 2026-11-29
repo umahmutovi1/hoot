@@ -232,7 +232,7 @@ function Quiz({
           rows={3}
           aria-label={t('recall.answerAria')}
           placeholder={t('recall.answerPlaceholder')}
-          className="resize-none rounded-input bg-white/40 p-3.5 text-[15px] placeholder:text-ink-placeholder"
+          className="resize-none rounded-input bg-raised p-3.5 text-[15px] placeholder:text-ink-placeholder"
         />
         {revealed.has(item.key) ? (
           <div className="flex flex-col gap-1 rounded-input bg-success-soft p-3.5">

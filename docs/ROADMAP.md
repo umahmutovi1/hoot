@@ -401,7 +401,7 @@ Odluke od 29. okt 2026, PRD „Dopune, 29. okt 2026“. Dva PR-a: (1) doživljaj
 
 PRD „Dopune, 29. okt 2026“ → Tekst izvora, AI tutor. Uslov: plaćeni model (Haiku) za privatni tekst; ElevenLabs nalog (free tier).
 
-- [ ] Tekst izvora: PDF (uređaj ili Drive) → tekst po jedinici prema rasponu stranica, `source_chunks` sa embeddings; original se ne čuva; poruka za skenirani PDF
+- [x] Tekst izvora: PDF (uređaj ili Drive) → tekst po jedinici prema rasponu stranica, `source_chunks` sa embeddings; original se ne čuva; poruka za skenirani PDF (#286; Drive ostaje isključen u cijelom appu od #215)
 - [x] Sažetak jedinice / poglavlja (keš po hashu teksta); opcija „sažetak umjesto čitanja“ kod deficita za prioritet 1–2 i „Koristi sažetak“ na početku sesije; procjena 20% čitanja → dužina sažetka → naučeni tempo iz sesija (`summary_words`)
 - [x] Kartice iz gradiva: AI prijedlog 5–15 kartica iz teksta, bilješki ili zalijepljenog teksta → pregled → FSRS kartice
 - [x] Tutor: ulazi iz bloka, sesije i jedinice; načini Objasni (citat stranice), Ispitaj me, Usmeni, Feynman; isti izbor pitanja kao recall gate; ocjene u `review_logs` i `levelAfter()`; vrijeme kao sesija (`study_segments.kind = 'tutor'`); po Tutor* boardovima (Usmeni sa glasom u stavci Glas)
@@ -413,19 +413,19 @@ PRD „Dopune, 29. okt 2026“ → Tekst izvora, AI tutor. Uslov: plaćeni model
 
 PRD „AI uvoz, dokumenti i asistent“ → Gotov plan učenja (dopuna 2. nov 2026). Hoot uzima šta treba naučiti; kada računa `plan()`, osim termina koje korisnik fiksira.
 
-- [ ] Mockup `docs/design/UvozPlana.dc.html` prije koda: pregled sadržaja (novo / izmijenjeno / preskačem, citati), „Tvoji termini“ sa preporučenim izborom, prekidačem Moji / Hoot raspored i pinom po terminu
-- [ ] Migracija: meki rok modula i veza uvoza (izvor, jedinice, blokovi), redoslijed modula; `external_events.kind` vrijednost `study`; regenerisan `database.ts`
-- [ ] `study_plan` Zod šema u `_shared/schemas.ts` (sadržaj, sidra, tempo, termini; citat uz svaki broj i termin; bez rekurzije) + vrsta u `parse-document` + eval (15 stranica: broj modula, zadataka, termina i zbir budžeta kao u originalu)
-- [ ] Bez AI-ja (`src/lib/import/`): zalijepljena tabela / CSV i `.ics` fajl → isti prijedlog + testovi
-- [ ] Klasifikacija `study` u `src/lib/calendar/classify.ts` i `classify-events`: takvi događaji nisu zauzetost nego termini za uvoz; kartica „Našla sam N termina učenja u kalendaru“
-- [ ] `src/lib/import/slots.ts`: pravilo preporuke („Zadrži moje termine“ kad su u dostupnosti, bez preklapanja i `feasibility` prolazi; inače „Neka Hoot rasporedi“ uz razlog) + testovi; suha proba `plan()` + `placeTimes()` za prikaz Hoot rasporeda
-- [ ] `plan()`: tvrd redoslijed modula uvezenog izvora i meki rokovi modula (i iz nepinovanih termina) u ulazu i `input_hash` + property testovi; pinovani termini su ručni blokovi
-- [ ] Ekrani: pregled sadržaja i „Tvoji termini“, onboarding korak 7 „Imam svoj plan“ (pa korak 8), Plan → „Uvezi plan“, asistent; UrediBlok „Fiksiraj“ / skini pin
-- [ ] Kartica „ispred / iza plana“ na Danas; ponovni uvoz spaja po oznaci (ručno mijenjani blokovi ostaju)
+- [x] Mockup `docs/design/UvozPlana.html` prije koda (odobren 29. nov 2026): pregled sadržaja (novo / izmijenjeno / preskačem, citati), „Tvoji termini“ sa preporučenim izborom, prekidačem Moji / Hoot raspored i pinom po terminu
+- [x] Migracija `0047_study_plan_import`: meki rok modula i veza uvoza (izvor, jedinice, blokovi), redoslijed modula; `external_events.kind` vrijednost `study`; regenerisan `database.ts`
+- [x] `study_plan` Zod šema u `_shared/schemas.ts` (sadržaj, sidra, tempo, termini; citat uz svaki broj i termin; bez rekurzije) + vrsta u `parse-document` + eval (15 stranica: broj modula, zadataka, termina i zbir budžeta kao u originalu)
+- [x] Bez AI-ja (`src/lib/import/`): zalijepljena tabela / CSV i `.ics` fajl → isti prijedlog + testovi
+- [x] Klasifikacija `study` u `src/lib/calendar/classify.ts` i `classify-events`: takvi događaji nisu zauzetost nego termini za uvoz; kartica „Našla sam N termina učenja u kalendaru“
+- [x] `src/lib/import/slots.ts`: pravilo preporuke („Zadrži moje termine“ kad su u dostupnosti, bez preklapanja i `feasibility` prolazi; inače „Neka Hoot rasporedi“ uz razlog) + testovi; suha proba `plan()` + `placeTimes()` za prikaz Hoot rasporeda
+- [x] `plan()`: tvrd redoslijed modula uvezenog izvora i meki rokovi modula (i iz nepinovanih termina) u ulazu i `input_hash` + property testovi; pinovani termini su ručni blokovi
+- [x] Ekrani: pregled sadržaja i „Tvoji termini“, onboarding korak 7 „Imam svoj plan“ (pa korak 8), Plan → „Uvezi plan“, asistent; UrediBlok „Fiksiraj“ / skini pin (postojeći izbor Fiksno / Automatski: fiksiran blok je ručni blok)
+- [x] Kartica „ispred / iza plana“ na Danas; ponovni uvoz spaja po oznaci (ručno mijenjani blokovi ostaju)
 
 **Redizajn (PRD „Dopune, 5. nov 2026: redizajn“; mockupi u Hoot redesign canvasu):**
 
-- [ ] Vizuelni sistem Noćna sova: Figtree + Bricolage, tokeni i ravne površine umjesto stakla u `src/index.css`, teme Noć (zadana) / Grafit / Mahovina / Šljiva / Kesten, boje predmeta sa DSBoje; zaglavlje s talasom
+- [x] Vizuelni sistem Noćna sova: Figtree + Bricolage, tokeni i ravne površine umjesto stakla u `src/index.css`, teme Noć (zadana) / Grafit / Mahovina / Šljiva / Kesten, boje predmeta sa DSBoje; zaglavlje s talasom
 - [x] Cilj predmeta: prekidač Uslovni + željena ocjena umjesto „Koliko ti je bitan“; `priorityFromGoal()` u `src/lib/` (uslovni → 5, ocjena 6 → 2, 7–8 → 3, 9–10 → 4, bez ocjene 3) + testovi; stari ručni prioritet se ne prepisuje; NoviPredmet i Predmet → Cilj
 - [x] NoviPredmet: sekcija „Prvi izvor“ (PDF / nađi sadržaj / slika) umjesto Malo / Srednje / Puno; „Izvor dodajem kasnije“ = grubi izvor ~25 h
 - [x] Sadržaj izvora s interneta: web search kroz wrapper (naslov, autor, izdanje), poglavlja kao jedinice + link i upozorenje za izdanje, pregled prije snimanja, keš po naslovu, `ai_runs`; prazan rezultat → ručni unos ili slika sadržaja; eval
@@ -433,13 +433,13 @@ PRD „AI uvoz, dokumenti i asistent“ → Gotov plan učenja (dopuna 2. nov 20
 - [x] Onboarding: „Plan i program“ u koraku 2; korak 7 (prvi predmet) preskočen kad uvoz da bar jedan predmet
 - [x] Popravni na Predmetu kao red ispita sa „Samo ako zatreba“ (i dalje van plana dok se ne aktivira)
 - [x] Danas: ikona „Prilagodi dan“ (energija, Imam samo, slobodna sesija, Imam više vremena, Danas ne mogu); link „Ili započni slobodnu sesiju sada“ ispod kartice Sljedeće
-- [ ] Slobodna sesija: trajanje → Hoot predloži (`pickForTime()`, Druga ideja) / Biram sam → pauze u jednom redu; sheet planiranog bloka pokazuje zadani ritam uz Promijeni (bez čipova) i „Uči sa tutorom“ kao ista sesija
+- [x] Slobodna sesija: trajanje → Hoot predloži (`pickForTime()`, Druga ideja) / Biram sam → pauze u jednom redu; sheet planiranog bloka pokazuje zadani ritam uz Promijeni (bez čipova) i „Uči sa tutorom“ kao ista sesija
 - [x] Prijedlozi: „Potvrdi N“ potvrđuje i ono što je Hoot već uradio (ekran `/progress/suggestions`; „već uradio“ = propušteni blok koji je replan premjestio, Poništi ga izbacuje iz plana za ispit; Vrati odluku vraća ulaze iz zapamćenog stanja)
 - [x] Bodovi: olovka po predmetu → stavke, rezultati i posebna skala ocjena; jasniji „Upiši rezultat“ (ekrani `/progress/points` i `/progress/points/:id`, red „Bodovi“ na Napretku)
 - [x] Sesije: graf planirano / odrađeno vidljiv na istoj skali (sedmica po sedmica sa ‹ ›, sljedeća sedmica prikazuje plan; red Sesije na Napretku „X od Y“)
 - [x] Navigacija: traka s oznakama, pozadina aktivnog taba klizi (reduced motion bez animacije); ikonska dugmad (olovka, X, pretraga, postavke) bez pozadine i teksta, ≥ 44 px
-- [ ] Brisanje svuda: odmah + toast „Poništi“; sheet „Potvrda brisanja“ samo za nepovratne radnje (nalog, svi podaci)
-- [ ] Tekst sa boardova po [design/copy-redesign-nov5.md](design/copy-redesign-nov5.md) (bs + en); uz to stalni banner kad sinhronizacija ne uspije („Pokušaj ponovo“), toast poslije Replana i toast „Predložak je obrisan“ umjesto trenutnog brisanja bez traga
+- [x] Brisanje svuda: odmah + toast „Poništi“; sheet „Potvrda brisanja“ samo za nepovratne radnje (nalog, svi podaci)
+- [x] Tekst sa boardova po [design/copy-redesign-nov5.md](design/copy-redesign-nov5.md) (bs + en); uz to stalni banner kad sinhronizacija ne uspije („Pokušaj ponovo“), toast poslije Replana i toast „Predložak je obrisan“ umjesto trenutnog brisanja bez traga
 - **DoD** → `v0.19.0`
 
 ## Sprint 20 — Ispiti iza tebe i pridruživanje usred semestra

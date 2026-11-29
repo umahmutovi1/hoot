@@ -209,7 +209,7 @@ export function LoginPage() {
         <Link to="/" aria-label="Hoot">
           <Logo size={40} />
         </Link>
-        <LocaleToggle value={locale} onChange={setLocale} variant="short" className="bg-white/60" />
+        <LocaleToggle value={locale} onChange={setLocale} variant="short" className="bg-raised" />
       </div>
       <h1 className="mt-4 text-[30px] leading-[1.15] font-bold">{t('auth.title')}</h1>
       <p className="text-[15px] leading-snug text-ink-secondary">{t('auth.firstTime')}</p>

@@ -1,10 +1,12 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { format } from 'date-fns'
+import { ChevronRightIcon } from '@/components/icons'
 import { ScreenTitle } from '@/components/ScreenTitle'
 import { useToast } from '@/components/toast-store'
 import { Button } from '@/components/ui/button'
+import { useOwlStore } from '@/features/owl/store'
 import { useLocale } from '@/features/settings/useLocale'
 import { useSubjects } from '@/features/subjects/api'
 import { newYearOffer, yearLabelOn, yearRange } from '@/lib/academic'
@@ -27,6 +29,8 @@ export function FacultyPage() {
   const current = value ?? initial
   const save = useSaveFaculty()
   const show = useToast((s) => s.show)
+  const navigate = useNavigate()
+  const openSheet = useOwlStore((s) => s.openSheet)
   const { years, current: term, today } = useAcademicTerm()
   const add = useAddAcademicYear()
   const find = useFindAcademicInfo()
@@ -86,6 +90,24 @@ export function FacultyPage() {
           {t('academic.found.searchButton')}
         </Link>
       )}
+
+      {/* "Imam plan i program" (board UvozStudijskiProgram): the assistant reads the document. */}
+      <button
+        type="button"
+        onClick={() => {
+          navigate('/chat')
+          openSheet('syllabus')
+        }}
+        className="flex min-h-14 items-center gap-3 rounded-card surface px-4 py-2 text-left"
+      >
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <span className="text-[15px] font-bold">{t('academic.programDetails.have')}</span>
+          <span className="text-[13px] leading-[1.35] text-ink-secondary">
+            {t('academic.programDetails.haveSub')}
+          </span>
+        </span>
+        <ChevronRightIcon size={18} className="shrink-0 text-ink-muted" />
+      </button>
 
       <h2 className="px-1 pt-2 text-[13px] font-semibold text-ink-muted uppercase">
         {t('academic.years.title')}

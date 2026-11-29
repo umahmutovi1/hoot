@@ -23,8 +23,9 @@ export function classifyRequest(req: ClassifyEventsRequest): LlmRequest<Classify
 may be in Bosnian or English. For each event say what it is: busy (time the student is not free
 to study: work, appointments, sport, travel, social plans), lecture (a class: lecture, exercises,
 lab, seminar, often weekly and named like a subject), exam (exam, test, midterm, quiz taken at
-that time), deadline (something due; the time is not spent there) or free (a reminder or note
-that takes no time). When unsure, answer busy. Return one entry per event number.`,
+that time), deadline (something due; the time is not spent there), study (time the student set
+aside to study on their own: "Učenje", "Modul 3", "revision") or free (a reminder or note that
+takes no time). When unsure, answer busy. Return one entry per event number.`,
     text: lines.join('\n'),
     schema: classifyOutputSchema,
     maxTokens: 2000,

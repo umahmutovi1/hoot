@@ -89,7 +89,7 @@ export function StepDays({ setSave }: StepProps) {
                 {weekdayShort[weekday]}
               </span>
               <span
-                className="relative w-full rounded-lg bg-white/30"
+                className="relative w-full rounded-lg bg-raised"
                 style={{ height: (TO - FROM) * PX }}
               >
                 {rules
@@ -131,7 +131,7 @@ export function StepDays({ setSave }: StepProps) {
               onClick={() => setParts((ps) => (on ? ps.filter((x) => x !== p) : [...ps, p]))}
               className={cn(
                 'h-10 rounded-full px-3.5 text-[13px] font-semibold',
-                on ? 'bg-ink text-white' : 'bg-white/50 text-ink',
+                on ? 'bg-ink text-white' : 'bg-canvas text-ink',
               )}
             >
               {t(`onboarding.part.${p}`)}

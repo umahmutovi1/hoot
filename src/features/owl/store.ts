@@ -1,4 +1,5 @@
 import type { ProgramProposal } from '@/lib/import/program'
+import type { StudyPlanDraft } from '@/lib/import/studyPlan'
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import type { SyllabusProposal } from '@/lib/import/syllabus'
@@ -46,6 +47,8 @@ export interface ImportProposal {
   syllabus?: SyllabusProposal[]
   /** A whole study programme: years, semesters and subjects (Sprint 16). */
   program?: ProgramProposal
+  /** A ready-made study plan (Sprint 19): reviewed on its own screen, `/plan/import`. */
+  studyPlan?: StudyPlanDraft
   /** Found on the web: link to the source and the year it says it is for. */
   origin?: { url: string; academicYear: string | null } | null
   warnings: string[]
