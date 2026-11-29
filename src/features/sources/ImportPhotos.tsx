@@ -81,7 +81,7 @@ export function ImportPhotos({
           {files.map((f, i) => (
             <div
               key={`${f.name}-${i}`}
-              className="relative flex h-[72px] w-14 items-center justify-center overflow-hidden rounded-[12px] bg-white/70"
+              className="relative flex h-[72px] w-14 items-center justify-center overflow-hidden rounded-[12px] bg-raised"
             >
               {previews[i] ? (
                 <img src={previews[i]!} alt="" className="size-full object-cover" />
@@ -96,7 +96,7 @@ export function ImportPhotos({
                 disabled={disabled}
                 onClick={() => onChange(files.filter((_, j) => j !== i))}
                 aria-label={t('sources.import.removePhoto', { n: i + 1 })}
-                className="absolute -top-0.5 -right-0.5 flex size-7 items-center justify-center rounded-full bg-white/90 text-ink-muted"
+                className="absolute -top-0.5 -right-0.5 flex size-7 items-center justify-center rounded-full bg-canvas text-ink-muted"
               >
                 <CloseIcon size={12} />
               </button>

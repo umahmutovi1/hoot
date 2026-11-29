@@ -332,7 +332,7 @@ export function DayTimeline({
                 <button
                   type="button"
                   onClick={() => setExpanded(null)}
-                  className="h-11 rounded-full bg-white/60 px-4 text-[13px] font-semibold"
+                  className="h-11 rounded-full bg-canvas px-4 text-[13px] font-semibold"
                 >
                   {t('common.close')}
                 </button>

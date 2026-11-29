@@ -796,19 +796,17 @@ function DeleteSource({ subjectId, sourceId }: { subjectId: string; sourceId: st
   const { t } = useTranslation()
   const navigate = useNavigate()
   const remove = useDeleteSource(subjectId)
-  const [confirm, setConfirm] = useState(false)
   return (
     <Button
       type="button"
       variant="link"
       className="h-11 text-danger"
       onClick={() => {
-        if (!confirm) return setConfirm(true)
         remove.mutate(sourceId)
         navigate(`/subjects/${subjectId}`, { replace: true })
       }}
     >
-      {t(confirm ? 'sources.editor.confirmDelete' : 'sources.editor.delete')}
+      {t('sources.editor.delete')}
     </Button>
   )
 }

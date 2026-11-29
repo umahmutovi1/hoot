@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { goBack } from '@/app/navigation'
 import { useTranslation } from 'react-i18next'
 import { ScreenTitle } from '@/components/ScreenTitle'
@@ -313,6 +313,21 @@ export function ImportReviewPage() {
         />
       )}
 
+      {!saved && count === 0 && proposal.program && (
+        // Board UvozStudijskiProgram, "Nema šta spasiti": everything is in Hoot or switched off.
+        <div className="flex flex-col items-center gap-3 rounded-[32px] surface px-6 py-7 text-center">
+          <span className="text-[17px] font-bold">{t('owl.nothingToSave')}</span>
+          <span className="text-[13px] leading-[1.35] text-ink-secondary">
+            {t('owl.program.nothingSub')}
+          </span>
+          <Link
+            to="/chat"
+            className="flex h-[52px] items-center rounded-2xl px-6 text-[15px] font-bold text-brand-strong shadow-[inset_0_0_0_1.5px_var(--color-brand)]"
+          >
+            {t('owl.backToChat')}
+          </Link>
+        </div>
+      )}
       {!saved && (
         <div className="fixed inset-x-0 bottom-[calc(16px+var(--nav-offset,0px)+env(safe-area-inset-bottom)+var(--vv-bottom,0px))] z-30 flex justify-center px-5">
           <Button

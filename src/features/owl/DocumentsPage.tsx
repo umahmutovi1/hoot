@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { BottomSheet } from '@/components/BottomSheet'
 import { format } from 'date-fns'
 import type { TFunction } from 'i18next'
 import { useQuery } from '@tanstack/react-query'
@@ -93,7 +94,7 @@ export function DocumentPage() {
   const navigate = useNavigate()
   const { id } = useParams()
   const doc = useDocuments().data?.find((d) => d.id === id)
-  const remove = useDeleteDocument()
+  const remove = useDeleteDocument({ undo: true })
   const [confirming, setConfirming] = useState(false)
   const fileUrl = useDocumentFileUrl(doc?.storage_path).data
   const chunks = useQuery({
@@ -138,43 +139,41 @@ export function DocumentPage() {
           </div>
         ))}
       </div>
-      {confirming ? (
-        <div className="flex flex-col gap-2 rounded-card surface p-4">
-          <span className="text-sm">{t('owl.documents.confirmDelete')}</span>
-          <div className="flex gap-2">
-            <Button
-              type="button"
-              variant="secondary"
-              size="pill-sm"
-              className="flex-1"
-              onClick={() => setConfirming(false)}
-            >
-              {t('common.cancel')}
-            </Button>
-            <Button
-              type="button"
-              size="pill-sm"
-              className="flex-1 bg-danger text-white hover:bg-danger/90"
-              disabled={remove.isPending}
-              onClick={() =>
-                remove.mutate(doc, {
-                  onSuccess: () => navigate('/settings/documents', { replace: true }),
-                })
-              }
-            >
-              {t('owl.documents.delete')}
-            </Button>
-          </div>
-        </div>
-      ) : (
+      <button
+        type="button"
+        onClick={() => setConfirming(true)}
+        className="h-[52px] rounded-full surface text-[15px] font-semibold text-danger"
+      >
+        {t('owl.documents.delete')}
+      </button>
+      {/* Irreversible (the file and the search passages), so it asks first (copy-redesign-nov5). */}
+      <BottomSheet
+        open={confirming}
+        onOpenChange={setConfirming}
+        title={t('owl.documents.confirmDeleteTitle')}
+      >
+        <p className="text-[15px] leading-[1.45] text-ink-secondary">
+          {t('owl.documents.confirmDelete')}
+        </p>
         <button
           type="button"
-          onClick={() => setConfirming(true)}
-          className="h-[52px] rounded-full surface text-[15px] font-semibold text-danger"
+          onClick={() => {
+            setConfirming(false)
+            remove.mutate(doc)
+            navigate('/settings/documents', { replace: true })
+          }}
+          className="h-14 rounded-2xl bg-danger text-[17px] font-bold text-raised"
         >
           {t('owl.documents.delete')}
         </button>
-      )}
+        <button
+          type="button"
+          onClick={() => setConfirming(false)}
+          className="h-12 rounded-2xl text-[15px] font-bold text-brand-strong"
+        >
+          {t('common.cancel')}
+        </button>
+      </BottomSheet>
     </div>
   )
 }

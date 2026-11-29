@@ -29,7 +29,7 @@ export function RateButtons({
             onClick={() => onPick(r)}
             className={cn(
               'h-[52px] flex-1 rounded-[18px] px-1 text-sm font-semibold disabled:opacity-50',
-              value === r ? 'bg-brand text-white' : 'bg-white/55 text-ink',
+              value === r ? 'bg-brand text-white' : 'bg-canvas text-ink',
             )}
           >
             {labels === 'recall' ? t(`recall.recall.${r}`) : t(`review.rate.${r}`)}

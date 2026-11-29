@@ -4,6 +4,7 @@ import { MAX_CUSTOM_PRESETS, sessionPresetSchema, type SessionPreset } from '@sh
 import { BottomSheet } from '@/components/BottomSheet'
 import { CloseIcon, PencilIcon, PlusIcon } from '@/components/icons'
 import { Switch } from '@/components/Switch'
+import { useToast } from '@/components/toast-store'
 import { presetName, presetSummary, usePresets } from '@/features/session/presets'
 import { cn } from '@/lib/utils'
 import { useUpdateProfile } from './profile'
@@ -17,6 +18,7 @@ export function PresetSettings() {
   const { presets, custom, defaultId } = usePresets()
   const update = useUpdateProfile()
   const [editing, setEditing] = useState<SessionPreset | 'new' | null>(null)
+  const show = useToast((s) => s.show)
 
   const saveCustom = (list: SessionPreset[], nextDefault = defaultId) =>
     update.mutate({ session_presets: list, default_preset: nextDefault })
@@ -37,7 +39,7 @@ export function PresetSettings() {
               key={p.id}
               className={cn(
                 'flex items-center gap-3 rounded-[18px] px-3 py-2.5',
-                on ? 'bg-white/75 shadow-[0_4px_14px_rgba(58,51,96,0.10)]' : 'bg-white/30',
+                on ? 'bg-raised shadow-[0_4px_14px_rgba(58,51,96,0.10)]' : 'bg-canvas',
               )}
             >
               <button
@@ -85,7 +87,7 @@ export function PresetSettings() {
         </button>
       )}
       <span className="px-1 text-xs leading-[1.45] text-ink-muted">
-        {t('settings.presets.hint')}
+        {t('settings.presets.hint')} {t('settings.presets.builtInHint')}
       </span>
 
       <PresetEditor
@@ -97,11 +99,17 @@ export function PresetSettings() {
           setEditing(null)
         }}
         onDelete={(id) => {
+          // Deleted at once; Poništi puts the list and the default back (board PredlosciSesije).
+          const before = { list: custom, defaultId }
           saveCustom(
             custom.filter((c) => c.id !== id),
             defaultId === id ? 'standard' : defaultId,
           )
           setEditing(null)
+          show(t('settings.presets.deleted'), {
+            label: t('common.undo'),
+            run: () => saveCustom(before.list, before.defaultId),
+          })
         }}
       />
     </div>

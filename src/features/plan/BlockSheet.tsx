@@ -559,7 +559,7 @@ function BlockForm({
               onClick={() => setSuggesting(on)}
               className={cn(
                 'h-9 flex-1 rounded-full text-[13px] font-semibold',
-                suggesting === on ? 'bg-white/80 text-ink shadow-sm' : 'text-ink-secondary',
+                suggesting === on ? 'bg-raised text-ink shadow-sm' : 'text-ink-secondary',
               )}
             >
               {on ? t('blockSheet.suggested') : t('blockSheet.manual')}
@@ -592,7 +592,7 @@ function BlockForm({
                     }}
                     className={cn(
                       'flex h-11 items-center gap-2 rounded-full border-2 px-3.5 text-sm font-semibold',
-                      on ? cn(palette.border, palette.soft) : 'border-hairline bg-white/55',
+                      on ? cn(palette.border, palette.soft) : 'border-hairline bg-raised',
                     )}
                   >
                     <span className={cn('size-2.5 rounded-full', palette.bar)} />
@@ -658,7 +658,7 @@ function BlockForm({
                         'flex h-10 max-w-full items-center truncate rounded-full border px-3.5 text-[13px] font-semibold',
                         on
                           ? 'border-brand bg-brand-hero text-brand-strong'
-                          : 'border-line bg-white/55',
+                          : 'border-line bg-raised',
                       )}
                     >
                       {unitLabel(i)}
@@ -802,7 +802,7 @@ function BlockForm({
                 onClick={() => setPickedMode(m)}
                 className={cn(
                   'flex h-11 flex-1 items-center justify-center gap-1.5 rounded-full text-[13px] font-semibold',
-                  mode === m ? 'bg-ink text-white' : 'bg-white/50 text-ink',
+                  mode === m ? 'bg-ink text-white' : 'bg-canvas text-ink',
                 )}
               >
                 {m === 'fixed' && <LockIcon size={14} />}

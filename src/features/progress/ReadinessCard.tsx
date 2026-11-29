@@ -53,7 +53,7 @@ export function ReadinessCard() {
                 disabled={save.isPending}
                 aria-pressed={exam.readiness_before === n}
                 onClick={() => save.mutate({ id: exam.id, patch: { readiness_before: n } })}
-                className={`min-h-11 rounded-full text-sm ${exam.readiness_before === n ? 'bg-brand text-white' : 'bg-white/40'}`}
+                className={`min-h-11 rounded-full text-sm ${exam.readiness_before === n ? 'bg-brand text-white' : 'bg-canvas'}`}
               >
                 {n * 20}%
               </button>

@@ -36,6 +36,7 @@ export function MoreTimeSheet({
   const cap = capFor(date, input)
   const free = freeSlotsOn(date, input).reduce((s, x) => s + x.endMin - x.startMin, 0)
   const day = format(toDisplayDate(date), 'EEEE, d. MMMM', { locale: dateFnsLocales[locale] })
+  const shortDay = format(toDisplayDate(date), 'EEE, d. MMM', { locale: dateFnsLocales[locale] })
 
   const raise = (extra: number) => {
     const existing = schedule.dayRows.find((d) => d.on_date === date)
@@ -58,6 +59,12 @@ export function MoreTimeSheet({
       title={t('plan.more.title')}
       subtitle={t('plan.more.sub', { day, cap: formatDuration(t, cap) })}
     >
+      <div className="flex flex-col gap-0.5 px-1">
+        <span className="text-[15px] font-semibold">{t('availability.cap')}</span>
+        <span className="text-[13px] text-ink-secondary">
+          {t('plan.more.free', { day: shortDay, free: formatDuration(t, free) })}
+        </span>
+      </div>
       <div className="grid grid-cols-2 gap-2">
         {MORE.map((m) => (
           <button

@@ -168,7 +168,7 @@ export function GoogleCalendarCard({ online }: { online: boolean }) {
             type="button"
             onClick={() => disconnect.mutate(true)}
             disabled={disconnect.isPending}
-            className="h-11 rounded-full bg-white/70 text-sm font-semibold text-warning-ink"
+            className="h-11 rounded-full bg-canvas text-sm font-semibold text-warning-ink"
           >
             {t('googleCalendar.disconnectDelete')}
           </button>
@@ -176,7 +176,7 @@ export function GoogleCalendarCard({ online }: { online: boolean }) {
             type="button"
             onClick={() => disconnect.mutate(false)}
             disabled={disconnect.isPending}
-            className="h-11 rounded-full bg-white/70 text-sm font-semibold"
+            className="h-11 rounded-full bg-canvas text-sm font-semibold"
           >
             {t('googleCalendar.disconnectKeep')}
           </button>

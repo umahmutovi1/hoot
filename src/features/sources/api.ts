@@ -423,6 +423,8 @@ export function useDeleteSource(subjectId: string | undefined) {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: async (id: string) => {
+      // Units, logs and text go with the row (cascade), so the delete waits out Poništi.
+      await undoDelete()
       const { error } = await supabase.from('sources').delete().eq('id', id)
       if (error) throw error
     },

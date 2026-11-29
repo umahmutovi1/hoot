@@ -57,7 +57,7 @@ export function SlotMap() {
               title={label}
               aria-label={`${t(`progress.slots.${kind}`)} · ${t(`progress.parts.${part}`)} · ${label}`}
               onClick={() => setSelected(label)}
-              className={`relative min-h-11 rounded-xl text-xs ${known ? (s.focus !== null && s.focus >= 2.5 ? 'bg-brand text-white' : 'bg-brand/15 text-brand') : 'bg-white/30 text-ink-muted'}`}
+              className={`relative min-h-11 rounded-xl text-xs ${known ? (s.focus !== null && s.focus >= 2.5 ? 'bg-brand text-white' : 'bg-brand/15 text-brand') : 'bg-canvas text-ink-muted'}`}
             >
               {known && s.focus !== null
                 ? s.focus.toLocaleString(i18n.language, { maximumFractionDigits: 1 })

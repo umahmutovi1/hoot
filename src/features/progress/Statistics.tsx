@@ -85,14 +85,14 @@ export function Statistics() {
   return (
     <section className="surface flex flex-col gap-3 rounded-card p-4">
       <h2 className="text-base font-semibold">{t('progress.statistics.title')}</h2>
-      <div className="flex rounded-full bg-white/30 p-1">
+      <div className="flex rounded-full bg-canvas p-1">
         {[7, 30].map((n) => (
           <button
             type="button"
             key={n}
             aria-pressed={period === n}
             onClick={() => setPeriod(n)}
-            className={`min-h-11 flex-1 rounded-full text-sm ${period === n ? 'bg-white/70' : ''}`}
+            className={`min-h-11 flex-1 rounded-full text-sm ${period === n ? 'bg-raised' : ''}`}
           >
             {t(n === 7 ? 'progress.statistics.week' : 'progress.statistics.month')}
           </button>

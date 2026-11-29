@@ -182,7 +182,7 @@ export function GateTest({
                         'h-11 rounded-full border px-3 text-[13px] font-semibold',
                         source === s
                           ? 'border-ink bg-ink text-white'
-                          : 'border-line bg-white/55 text-ink',
+                          : 'border-line bg-raised text-ink',
                       )}
                     >
                       {t(`recall.sources.${s}`)}
@@ -345,7 +345,7 @@ function Item({
         onChange={(e) => setText(e.target.value)}
         aria-label={t('recall.answerAria')}
         placeholder={t('recall.answerPlaceholder')}
-        className="resize-none rounded-input bg-white/40 p-3.5 text-[15px] placeholder:text-ink-placeholder"
+        className="resize-none rounded-input bg-raised p-3.5 text-[15px] placeholder:text-ink-placeholder"
       />
       {revealed ? (
         <div
@@ -377,7 +377,7 @@ function Item({
               type="button"
               disabled={propose.isPending}
               onClick={() => propose.mutate(item.refId)}
-              className="mt-1 h-11 self-start rounded-full bg-white/60 px-4 text-sm font-semibold text-brand disabled:opacity-50"
+              className="mt-1 h-11 self-start rounded-full bg-canvas px-4 text-sm font-semibold text-brand disabled:opacity-50"
             >
               {propose.isPending ? t('recall.proposing') : t('recall.propose')}
             </button>
@@ -388,7 +388,7 @@ function Item({
             </span>
           )}
           {noAnswer && propose.data && (
-            <div className="mt-1 flex flex-col gap-1.5 rounded-input bg-white/60 p-3">
+            <div className="mt-1 flex flex-col gap-1.5 rounded-input bg-raised p-3">
               <span className="text-xs font-semibold text-warning-muted">
                 {t('recall.proposedLabel')}
               </span>
@@ -427,7 +427,7 @@ function Item({
                 setCardSaved(true)
                 toast(t('recall.cardSaved'))
               }}
-              className="mt-1 h-11 self-start rounded-full bg-white/60 px-4 text-sm font-semibold text-brand"
+              className="mt-1 h-11 self-start rounded-full bg-canvas px-4 text-sm font-semibold text-brand"
             >
               {t('recall.saveCard')}
             </button>
@@ -443,7 +443,7 @@ function Item({
                 setSaved(true)
                 toast(t('recall.answerSaved'))
               }}
-              className="mt-1 h-11 self-start rounded-full bg-white/60 px-4 text-sm font-semibold text-brand"
+              className="mt-1 h-11 self-start rounded-full bg-canvas px-4 text-sm font-semibold text-brand"
             >
               {t('recall.saveAnswer')}
             </button>
@@ -497,7 +497,7 @@ function Outline({
                   onClick={() => set(x)}
                   className={cn(
                     'h-11 min-w-12 rounded-full px-3 text-sm font-semibold',
-                    v === x ? (x ? 'bg-brand text-white' : 'bg-ink text-white') : 'bg-white/55',
+                    v === x ? (x ? 'bg-brand text-white' : 'bg-ink text-white') : 'bg-canvas',
                   )}
                 >
                   {t(x ? 'recall.outlineYes' : 'recall.outlineNo')}
@@ -540,7 +540,7 @@ function Blurt({
         onChange={(e) => setText(e.target.value)}
         aria-label={t('recall.tabs.blurt')}
         placeholder={t('recall.blurtPlaceholder')}
-        className="resize-none rounded-input bg-white/40 p-3.5 text-[15px] placeholder:text-ink-placeholder"
+        className="resize-none rounded-input bg-raised p-3.5 text-[15px] placeholder:text-ink-placeholder"
       />
       <span className="text-[13px] text-ink-secondary">{t('recall.blurtHint')}</span>
       {compare ? (

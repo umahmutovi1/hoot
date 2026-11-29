@@ -393,7 +393,7 @@ function UnitDetail({
               }}
               className={cn(
                 'h-14 flex-1 rounded-[16px] text-lg font-bold',
-                unit.user_difficulty === d ? 'bg-ink text-white' : 'bg-white/50',
+                unit.user_difficulty === d ? 'bg-ink text-white' : 'bg-canvas',
               )}
             >
               {d}

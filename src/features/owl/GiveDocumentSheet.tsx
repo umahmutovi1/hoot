@@ -372,6 +372,18 @@ function SheetBody({
             >
               {t('owl.sheet.review')}
             </Button>
+          ) : !result.ok && (result.code === 'link' || result.code === 'file') ? (
+            <Button
+              type="button"
+              size="pill"
+              onClick={() => {
+                setPreviewUrl(null)
+                setPicked(null)
+                setStep(result.code === 'link' ? 'link' : 'choose')
+              }}
+            >
+              {t(result.code === 'link' ? 'owl.error.retryLink' : 'owl.error.retryFile')}
+            </Button>
           ) : !result.ok ? (
             <Button type="button" size="pill" onClick={() => setStep('confirm')}>
               {t('owl.sheet.back')}
@@ -405,7 +417,7 @@ function SheetBody({
                 onClick={() => setKind(k)}
                 className={cn(
                   'tap h-[38px] rounded-full px-3 text-xs font-semibold',
-                  kind === k ? 'bg-ink text-white' : 'bg-white/50 text-ink',
+                  kind === k ? 'bg-ink text-white' : 'bg-canvas text-ink',
                 )}
               >
                 {t(`owl.sheet.kind.${k}`)}

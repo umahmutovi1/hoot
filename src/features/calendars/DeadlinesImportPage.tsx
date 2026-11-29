@@ -86,7 +86,7 @@ export function DeadlinesImportPage() {
                     aria-label={t(r.include ? 'moodle.skipAria' : 'moodle.restoreAria', {
                       title: r.title,
                     })}
-                    className="h-11 shrink-0 rounded-full bg-white/60 px-3.5 text-[13px] font-semibold text-brand"
+                    className="h-11 shrink-0 rounded-full bg-canvas px-3.5 text-[13px] font-semibold text-brand"
                   >
                     {t(r.include ? 'moodle.skip' : 'moodle.restore')}
                   </button>

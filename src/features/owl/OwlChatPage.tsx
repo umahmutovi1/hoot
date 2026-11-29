@@ -255,6 +255,7 @@ function Message({ message: m }: { message: OwlMessage }) {
       return (
         <OwlBubble>
           <span className="text-danger">{t(`owl.error.${m.code}`)}</span>
+          <RetryDocument code={m.code} />
         </OwlBubble>
       )
     case 'answer':
@@ -359,5 +360,22 @@ function StateChip({ stateRef }: { stateRef: StateRef }) {
     <Link to={to} className={cn(chip, 'bg-brand-soft')}>
       <span className="truncate">{label}</span>
     </Link>
+  )
+}
+
+/** "Zalijepi drugi link" / "Izaberi drugi fajl" under an unreadable document (board AiGreske). */
+function RetryDocument({ code }: { code: string }) {
+  const { t } = useTranslation()
+  const openSheet = useOwlStore((s) => s.openSheet)
+  const link = code === 'link'
+  if (!link && code !== 'file') return null
+  return (
+    <button
+      type="button"
+      onClick={() => openSheet('auto', { link })}
+      className="min-h-11 self-start rounded-[14px] bg-brand-soft px-4 text-[15px] font-bold text-brand-strong"
+    >
+      {t(link ? 'owl.error.retryLink' : 'owl.error.retryFile')}
+    </button>
   )
 }

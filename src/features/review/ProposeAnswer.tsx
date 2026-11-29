@@ -53,7 +53,7 @@ export function ProposeAnswer({
         <button
           type="button"
           onClick={() => onAccept(propose.data!)}
-          className="h-11 rounded-full bg-white/70 px-4 text-sm font-semibold text-brand"
+          className="h-11 rounded-full bg-canvas px-4 text-sm font-semibold text-brand"
         >
           {t('recall.saveAnswer')}
         </button>

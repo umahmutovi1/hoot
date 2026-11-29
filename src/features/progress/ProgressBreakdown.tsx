@@ -112,7 +112,7 @@ export function ProgressBreakdown() {
               type="button"
               aria-pressed={filter === s.id}
               onClick={() => setFilter(s.id)}
-              className={`min-h-11 rounded-full px-3 text-xs ${filter === s.id ? 'bg-ink text-white' : 'bg-white/40'}`}
+              className={`min-h-11 rounded-full px-3 text-xs ${filter === s.id ? 'bg-ink text-white' : 'bg-canvas'}`}
             >
               {s.name}
             </button>

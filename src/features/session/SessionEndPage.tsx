@@ -418,7 +418,7 @@ function EndForm({
                   }
                   className={cn(
                     'h-11 flex-1 rounded-[14px] text-base font-semibold',
-                    ratings[unit.id] === n ? 'bg-ink text-white' : 'bg-white/50 text-ink',
+                    ratings[unit.id] === n ? 'bg-ink text-white' : 'bg-canvas text-ink',
                   )}
                 >
                   {n}
@@ -443,7 +443,7 @@ function EndForm({
             onClick={() => setFocus(focus === n ? null : n)}
             className={cn(
               'h-12 flex-1 rounded-full text-sm font-semibold',
-              focus === n ? 'bg-ink text-white' : 'bg-white/50 text-ink',
+              focus === n ? 'bg-ink text-white' : 'bg-canvas text-ink',
             )}
           >
             {t(`session.end.focusLevel.${n}`)}
@@ -467,7 +467,7 @@ function EndForm({
                   onClick={() => setReasons((rs) => (on ? rs.filter((x) => x !== r) : [...rs, r]))}
                   className={cn(
                     'h-11 rounded-full px-4 text-sm font-semibold',
-                    on ? 'bg-ink text-white' : 'bg-white/50 text-ink',
+                    on ? 'bg-ink text-white' : 'bg-canvas text-ink',
                   )}
                 >
                   {t(`session.end.reason.${r}`)}
