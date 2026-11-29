@@ -151,6 +151,10 @@ export const router = createBrowserRouter([
                 lazy: page(() => import('@/features/owl/ImportReviewPage'), 'ImportReviewPage'),
               },
               {
+                path: 'plan/import',
+                lazy: page(() => import('@/features/planImport/PlanImportPage'), 'PlanImportPage'),
+              },
+              {
                 path: 'plan/availability',
                 lazy: page(
                   () => import('@/features/schedule/AvailabilityPage'),

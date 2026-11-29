@@ -1871,7 +1871,8 @@
         "document": "Pravilnik, silabus, obavještenje",
         "timetable": "Raspored nastave",
         "syllabus": "Plan i program",
-        "study_program": "Cijeli studijski program"
+        "study_program": "Cijeli studijski program",
+        "study_plan": "Plan učenja"
       },
       "textLabel": "Tekst",
       "textPlaceholder": "Zalijepi tekst kalendara, rasporeda ili obavještenja…",
@@ -2189,10 +2190,12 @@
         "lecture": "Nastava: plan ne stavlja učenje preko nje.",
         "exam": "Ispit: plan ne stavlja učenje preko njega.",
         "deadline": "Rok ne zauzima vrijeme; nudim ga za uvoz u rokove.",
-        "free": "Samo se prikazuje, vrijeme je slobodno."
+        "free": "Samo se prikazuje, vrijeme je slobodno.",
+        "study": "Tvoj termin učenja: ne zauzima vrijeme, nudim ga u „Tvoji termini“ pri uvozu plana."
       },
       "byAi": "procjena AI-ja",
-      "change": "Promijeni vrstu"
+      "change": "Promijeni vrstu",
+      "study": "Moje učenje"
     }
   },
   "onboarding": {
@@ -2284,7 +2287,8 @@
       "examDefault": "I parcijala",
       "when": "Kada?",
       "fromCalendar": "Iz kalendara",
-      "exactDate": "Tačan datum"
+      "exactDate": "Tačan datum",
+      "ownPlan": "Imam svoj plan"
     },
     "week": {
       "title": "Tvoja sedmica",
@@ -2948,6 +2952,11 @@
         "title": "Fakultet i godina",
         "sub": "Postavke › Opće · fakultet, program, akademske godine",
         "syn": "fakultet, studij, program, godina studija, semestar, akademska godina, univerzitet"
+      },
+      "importPlan": {
+        "title": "Uvezi plan",
+        "sub": "Plan › Uvezi plan",
+        "syn": "gotov plan, plan kursa, tabela, excel, csv, ics, moduli, chatgpt"
       }
     }
   },
@@ -3689,5 +3698,119 @@
     "failed": "Pretvaranje u tekst nije uspjelo. Provjeri internet (prvi put se skida model) i pokušaj ponovo.",
     "again": "Ponovo",
     "speakNow": "Govori, pa tapni Gotovo."
+  },
+  "planImport": {
+    "title": "Uvoz plana",
+    "defaultSubject": "Moj plan",
+    "start": {
+      "sub": "PDF, tabela, .ics ili kalendar",
+      "lead": "Hoot iz tvog plana uzima šta treba naučiti, a kada učiš računa sam. Termine koje želiš zadržati fiksiraš u sljedećem koraku.",
+      "subject": "Za koji predmet ili ispit?",
+      "subjectPlaceholder": "npr. Stručni ispit",
+      "document": "Dokument",
+      "documentSub": "PDF, Word ili slika: asistent ga pročita",
+      "file": "Fajl iz kalendara ili tabele",
+      "fileSub": ".ics, .csv ili tekst",
+      "paste": "Zalijepi tabelu",
+      "pasteSub": "Iz Excela, Google tabela, Notiona ili ChatGPT-a. Prvi red su nazivi kolona (Modul, Zadatak, Sati, Datum…).",
+      "pastePlaceholder": "Modul | Zadatak | Sati | Dan\nModul 1 | Skripta 1.1–1.4 | 3 | 1–2",
+      "read": "Pročitaj tabelu",
+      "unclear": "Ne vidim kolone za modul ili zadatak. Asistent može pročitati i tabelu bez jasnih kolona.",
+      "askAssistant": "Neka asistent pročita",
+      "emptyIcs": "U fajlu nema termina u narednih godinu dana.",
+      "badIcs": "Ovaj fajl ne mogu pročitati kao kalendar (.ics)."
+    },
+    "subjectKnown": "Već imaš ovaj predmet",
+    "subjectNew": "Novi predmet",
+    "examOn": "{{title}} {{date}}",
+    "merged": "Spojeno",
+    "noExam": "Plan nema datum ispita. Moduli se spašavaju, a u plan ulaze kad dodaš ispit na predmetu.",
+    "oneDay": "1 dan = {{time}}",
+    "oneDayPlan": "(iz plana)",
+    "oneDayYours": "(tvoj dnevni maksimum)",
+    "oneDayLabel": "Koliko je 1 dan",
+    "modules": "Moduli · redoslijed iz plana",
+    "dueBy": "do {{date}}",
+    "noBudget": "bez vremena u planu",
+    "kind": {
+      "reading": "Čitanje",
+      "video": "Video",
+      "test": "Test",
+      "questions": "Pitanja",
+      "other": "Ostalo"
+    },
+    "estimated": "„~“ je procjena: plan daje vrijeme samo za modul, pa ga Hoot dijeli po vrsti zadatka i uči iz timera.",
+    "archived_one": "{{count}} modul iz ranijeg uvoza više nije u planu: arhivira se, napredak ostaje.",
+    "archived_few": "{{count}} modula iz ranijeg uvoza više nisu u planu: arhiviraju se, napredak ostaje.",
+    "archived_other": "{{count}} modula iz ranijeg uvoza više nije u planu: arhiviraju se, napredak ostaje.",
+    "anchors": "Fiksni datumi",
+    "fixed": "Fiksno",
+    "nextSlots": "Dalje: tvoji termini ({{count}})",
+    "drop": "Odbaci uvoz",
+    "saved_one": "Plan je uvezen: {{count}} modul. Raspored se preračunava.",
+    "saved_few": "Plan je uvezen: {{count}} modula. Raspored se preračunava.",
+    "saved_other": "Plan je uvezen: {{count}} modula. Raspored se preračunava.",
+    "slots": {
+      "title": "Tvoji termini",
+      "sub_one": "{{count}} termin iz plana",
+      "sub_few": "{{count}} termina iz plana",
+      "sub_other": "{{count}} termina iz plana",
+      "keep": "Zadrži moje termine",
+      "keepSub": "Svi ostaju fiksni, replan ih ne pomjera.",
+      "hoot": "Neka Hoot rasporedi",
+      "hootSub": "Hoot slaže učenje po tvojoj dostupnosti i cilja rokove iz plana.",
+      "recommended": "Preporučeno",
+      "overClass_one": "{{count}} termin se preklapa s predavanjem",
+      "overClass_few": "{{count}} termina se preklapaju s predavanjima",
+      "overClass_other": "{{count}} termina se preklapa s predavanjima",
+      "overBusy_one": "{{count}} termin je u zauzetom vremenu",
+      "overBusy_few": "{{count}} termina su u zauzetom vremenu",
+      "overBusy_other": "{{count}} termina je u zauzetom vremenu",
+      "outside_one": "{{count}} termin je van tvoje dostupnosti",
+      "outside_few": "{{count}} termina su van tvoje dostupnosti",
+      "outside_other": "{{count}} termina je van tvoje dostupnosti",
+      "clash_one": "{{count}} termin se preklapa s drugim",
+      "clash_few": "{{count}} termina se preklapaju međusobno",
+      "clash_other": "{{count}} termina se preklapa međusobno",
+      "short": "fali {{time}} do {{date}}",
+      "view": "Prikaz",
+      "mine": "Moji termini",
+      "hootView": "Hoot raspored",
+      "diff": "Zadržano {{kept}} · pomjereno {{moved}} · dodano {{added}}",
+      "mineHint": "Tvoji termini kako su u planu; pin znači fiksiran.",
+      "slot": "Termin",
+      "warnClass": "Preklapa se s predavanjem",
+      "warnBusy": "Preklapa se sa zauzetim vremenom",
+      "movedTo": "Hoot: {{when}}",
+      "pin": "Fiksiraj termin {{time}}",
+      "unpin": "Skini pin s termina {{time}}",
+      "pinHint": "Fiksiran termin postaje tvoj blok: replan ga ne pomjera ni ne briše. Posao nefiksiranih termina Hoot rasporedi do njihovog datuma.",
+      "back": "Nazad na sadržaj"
+    },
+    "pace": {
+      "behind_one": "{{count}} dan iza originalnog plana",
+      "behind_few": "{{count}} dana iza originalnog plana",
+      "behind_other": "{{count}} dana iza originalnog plana",
+      "ahead_one": "{{count}} dan ispred plana",
+      "ahead_few": "{{count}} dana ispred plana",
+      "ahead_other": "{{count}} dana ispred plana",
+      "where": "Po planu danas {{planned}}, ti si na {{current}}.",
+      "spread": "Zaostatak je raspoređen do: {{day}}.",
+      "catchUp": "Dodaj dan za sustizanje",
+      "ok": "OK",
+      "added": "Dodato {{minutes}} min dnevno do: {{day}}."
+    },
+    "calendar": {
+      "title_one": "Našla sam {{count}} termin učenja u kalendaru",
+      "title_few": "Našla sam {{count}} termina učenja u kalendaru",
+      "title_other": "Našla sam {{count}} termina učenja u kalendaru",
+      "sub_one": "„{{title}}“ i još {{count}}. Nisu zauzeto vrijeme: možeš ih uvesti kao svoje termine.",
+      "sub_few": "„{{title}}“ i još {{count}}. Nisu zauzeto vrijeme: možeš ih uvesti kao svoje termine.",
+      "sub_other": "„{{title}}“ i još {{count}}. Nisu zauzeto vrijeme: možeš ih uvesti kao svoje termine.",
+      "sub_zero": "„{{title}}“. Nije zauzeto vrijeme: možeš ga uvesti kao svoj termin.",
+      "planTitle": "Termini iz kalendara",
+      "review": "Pregledaj",
+      "later": "Kasnije"
+    }
   }
 }

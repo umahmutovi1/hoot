@@ -229,7 +229,12 @@ export default class ParseDocumentProvider {
       kind,
       locale: 'bs',
       today: '2026-10-20',
-      text: isImage ? null : [{ page: 1, text: readFileSync(path, 'utf8') }],
+      // A form feed separates pages in a text fixture (the 15-page study plan).
+      text: isImage
+        ? null
+        : readFileSync(path, 'utf8')
+            .split('\f')
+            .map((text, i) => ({ page: i + 1, text })),
       file: isImage ? { path: 'eval/fixture.png', media_type: 'image/png' } : null,
       subjects: SUBJECTS,
     }

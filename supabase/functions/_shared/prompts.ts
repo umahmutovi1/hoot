@@ -8,6 +8,7 @@ import {
   calendarParseSchema,
   documentParseSchema,
   examScheduleParseSchema,
+  studyPlanParseSchema,
   studyProgramParseSchema,
   syllabusParseSchema,
   timetableParseSchema,
@@ -21,6 +22,7 @@ import type {
   ParsedProgramSubject,
   ParsedSyllabusSubject,
   ParseResult,
+  StudyPlanParse,
 } from './schemas.ts'
 
 const LANGUAGE = { bs: 'Bosnian', en: 'English' } as const
@@ -92,6 +94,30 @@ convert to the whole-programme number. Elective options keep their slot name in 
 Do not list literature, topics or grading; ECTS only when written. Ignore subjects of other
 study programmes or modules in the same document unless the student's note names them.`
 
+const STUDY_PLAN_RULES = `A ready-made study plan (a course plan for a state or professional
+exam, a plan from a teacher, a table from ChatGPT, a list of the student's own study slots).
+Hoot takes WHAT to learn from it and plans WHEN itself, so copy the plan's numbers exactly and
+never invent one: a value the document does not give is null.
+- "modules": the plan's parts in order (module, chapter, unit, week topic), each with its
+  subject_name (the exam or subject it prepares for), label as written ("Modul 3") and title.
+  "tasks": what the module asks, in order, each with a short label, title and kind: reading
+  (read, chapters, script), video (lecture video, recording), test (quiz, practice test),
+  questions (problems, exercises, question bank), other.
+- "budget": time given for a task or a module. amount = the number as written, unit minutes,
+  hours or days ("3 dana" = 3 days, "1,5 h" = 1.5 hours). Never convert, never split a module
+  budget over tasks yourself: leave task budgets null when only the module has one.
+- "pace": when the module is scheduled WITHOUT an hour. due_on = a real date it should be done
+  by; day_from/day_to = plan days ("Dan 4–6" = 4 and 6, "Dan 3" = 3 and 3); week = plan week
+  ("sedmica 3" = 3). Leave all null when the module has no schedule.
+- "anchors": things on a real date: the exam itself (exam), a practice exam (mock_exam), a day
+  only for review (review_day), and "the day before the exam only review" (eve_review, on =
+  null). start/end HH:MM when given.
+- "slots": rows with a date AND a clock time ("pon 10. 11. 9:00–11:00 Modul 3"): on, start, end,
+  module_label when a module is named, task_labels of the named tasks.
+- "starts_on": day 1 of the plan if written. "day_minutes": minutes of "one day" only when the
+  document defines it ("1 dan = 4 sata" = 240), else null.
+- Every budget, pace, anchor and slot gets "quote": the exact words it was read from.`
+
 const DOCUMENT_RULES = `Document kind: academic_calendar, exam_schedule, rules (rulebook,
 "pravilnik"), syllabus (a course syllabus or a whole study plan: "silabus", "nastavni plan",
 "plan i program", "plan studija", module descriptions with ECTS, content and literature),
@@ -125,6 +151,8 @@ const VARIANTS: Record<ImportKind, ParseVariant> = {
     schema: studyProgramParseSchema,
     rules: PROGRAM_RULES,
   },
+  // Logged as a document parse (one more `ai_task` value would need a migration).
+  study_plan: { task: 'parse_document', schema: studyPlanParseSchema, rules: STUDY_PLAN_RULES },
   document: { task: 'parse_document', schema: documentParseSchema, rules: DOCUMENT_RULES },
   auto: {
     task: 'parse_document',
@@ -180,7 +208,11 @@ export function parseRequest(
     // A syllabus answer (books, chapters, grading for each subject) gets the most room; above
     // ~21 000 the Anthropic SDK requires streaming.
     maxTokens:
-      req.kind === 'syllabus' ? 20000 : req.kind === 'study_program' || !req.text ? 16000 : 8000,
+      req.kind === 'syllabus'
+        ? 20000
+        : req.kind === 'study_program' || req.kind === 'study_plan' || !req.text
+          ? 16000
+          : 8000,
   }
 }
 
@@ -253,16 +285,39 @@ export function normalizeParse(req: ParseDocumentRequest, data: AnyParse): Parse
             ) === i,
         )
       : undefined
+  const studyPlan =
+    req.kind === 'study_plan' ? cleanStudyPlan(data as Partial<StudyPlanParse>) : undefined
   return {
     kind,
     title: data.title ?? '',
     ...(program ? { program } : {}),
+    ...(studyPlan ? { studyPlan } : {}),
     pages: req.text ? [] : (data.pages ?? []).filter((p) => p.text.trim() !== ''),
     periods,
     exams,
     entries,
     syllabus,
     warnings: data.warnings ?? [],
+  }
+}
+
+/**
+ * A study plan as the review needs it: slots that end before they start, plan days in the wrong
+ * order and "1 dan" outside a day are misreads and are dropped (never guessed).
+ */
+function cleanStudyPlan(data: Partial<StudyPlanParse>): NonNullable<ParseResult['studyPlan']> {
+  return {
+    starts_on: data.starts_on ?? null,
+    day_minutes: data.day_minutes ?? null,
+    modules: (data.modules ?? []).map((m) => ({
+      ...m,
+      pace:
+        m.pace.day_from !== null && m.pace.day_to !== null && m.pace.day_to < m.pace.day_from
+          ? { ...m.pace, day_from: m.pace.day_to, day_to: m.pace.day_from }
+          : m.pace,
+    })),
+    anchors: (data.anchors ?? []).filter((a) => a.on !== null || a.kind === 'eve_review'),
+    slots: (data.slots ?? []).filter((x) => x.start < x.end),
   }
 }
 

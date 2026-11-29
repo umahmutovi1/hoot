@@ -168,6 +168,87 @@ describe('study programme (Sprint 16)', () => {
   })
 })
 
+describe('study plan (Sprint 19)', () => {
+  it('asks for the plan’s numbers exactly, with quotes, on the document task', () => {
+    const r = parseRequest(request({ kind: 'study_plan' }), [])
+    expect(r.task).toBe('parse_document')
+    expect(r.system).toContain('never invent one')
+    expect(r.maxTokens).toBe(16000)
+  })
+
+  it('drops misread slots and anchors, fixes reversed plan days and stores an other document', () => {
+    const budget = { amount: null, unit: null, quote: null }
+    const result = normalizeParse(request({ kind: 'study_plan' }), {
+      title: 'Plan',
+      starts_on: '2026-11-02',
+      day_minutes: 240,
+      modules: [
+        {
+          subject_name: 'Stručni ispit',
+          label: 'Modul 1',
+          title: 'Propisi',
+          budget,
+          pace: { due_on: null, day_from: 4, day_to: 2, week: null, quote: 'Dan 2–4' },
+          tasks: [],
+        },
+      ],
+      anchors: [
+        {
+          kind: 'exam',
+          subject_name: 'S',
+          title: 'Ispit',
+          on: '2026-11-27',
+          start: null,
+          end: null,
+          quote: null,
+        },
+        {
+          kind: 'mock_exam',
+          subject_name: 'S',
+          title: 'Probni',
+          on: null,
+          start: null,
+          end: null,
+          quote: null,
+        },
+        {
+          kind: 'eve_review',
+          subject_name: 'S',
+          title: 'Dan prije',
+          on: null,
+          start: null,
+          end: null,
+          quote: null,
+        },
+      ],
+      slots: [
+        {
+          on: '2026-11-02',
+          start: '18:00',
+          end: '20:00',
+          subject_name: null,
+          module_label: 'Modul 1',
+          task_labels: [],
+          quote: 'x',
+        },
+        {
+          on: '2026-11-03',
+          start: '20:00',
+          end: '18:00',
+          subject_name: null,
+          module_label: null,
+          task_labels: [],
+          quote: 'y',
+        },
+      ],
+    } as never)
+    expect(result.kind).toBe('other')
+    expect(result.studyPlan?.modules[0]!.pace).toMatchObject({ day_from: 2, day_to: 4 })
+    expect(result.studyPlan?.anchors.map((a) => a.kind)).toEqual(['exam', 'eve_review'])
+    expect(result.studyPlan?.slots).toHaveLength(1)
+  })
+})
+
 describe('answer', () => {
   const passages = [
     { document_id: 'a', title: 'Akademski kalendar', page: 2, content: 'Popravni rok 15.–26. 2.' },

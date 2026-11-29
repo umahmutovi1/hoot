@@ -3,7 +3,14 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { format } from 'date-fns'
 import { BottomSheet } from '@/components/BottomSheet'
-import { CapIcon, ChevronRightIcon, ClockIcon, PlusIcon, SparkleIcon } from '@/components/icons'
+import {
+  CapIcon,
+  DocIcon,
+  ChevronRightIcon,
+  ClockIcon,
+  PlusIcon,
+  SparkleIcon,
+} from '@/components/icons'
 import { useScheduleData } from '@/features/schedule/useScheduleData'
 import { useLocale } from '@/features/settings/useLocale'
 import { formatDuration } from '@/features/sources/format'
@@ -93,6 +100,12 @@ export function EditDaySheet({
           title={t('plan.editDay.timetable')}
           sub={t('plan.editDay.timetableSub')}
           to="/plan/timetable"
+        />
+        <Row
+          icon={<DocIcon size={20} className="text-brand" />}
+          title={t('planImport.title')}
+          sub={t('planImport.start.sub')}
+          to="/plan/import"
         />
         <p className="mt-2 px-1 text-xs leading-[1.45] text-ink-muted">
           {t('plan.schedule.note')} · {t('plan.schedule.moved')}

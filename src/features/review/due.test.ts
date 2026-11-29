@@ -19,6 +19,8 @@ const unit = (id: string, extra: Partial<Unit> = {}): Unit => ({
   page_start: null,
   read_amount: null,
   use_summary: false,
+  due_on: null,
+  est_by: null,
   read_via: null,
   page_end: null,
   amount: 1,

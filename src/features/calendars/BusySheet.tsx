@@ -42,8 +42,8 @@ export function BusySheet({ item, onClose }: { item: DayBusy | null; onClose: ()
                   onClick={() => {
                     if (k === item.kind) return
                     setKind.mutate({ id: item.eventId, kind: k })
-                    // A due date or a free event leaves the time axis.
-                    if (k === 'deadline' || k === 'free') onClose()
+                    // A due date, a free event or a study slot leaves the time axis.
+                    if (k === 'deadline' || k === 'free' || k === 'study') onClose()
                   }}
                   className={cn(
                     'h-11 rounded-full px-4 text-[13px] font-semibold',

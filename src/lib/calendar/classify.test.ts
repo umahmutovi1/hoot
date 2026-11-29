@@ -12,6 +12,15 @@ const at = (iso: string, minutes = 60, title: string | null = 'x', id = iso): Cl
 const ctx = { deadlineFeed: false, inSeries: false, subjectNames: ['Matematika 1', 'Fizika'] }
 
 describe('ruleKind', () => {
+  it('knows the user’s own study slots (Sprint 19)', () => {
+    expect(ruleKind(at('2026-11-02T09:00:00Z', 120, 'Učenje: Modul 3'), ctx)).toBe('study')
+    expect(ruleKind(at('2026-11-02T09:00:00Z', 120, 'Učenje za ispit'), ctx)).toBe('study')
+    expect(ruleKind(at('2026-11-02T09:00:00Z', 120, 'Modul 4 – test'), ctx)).toBe('study')
+    expect(ruleKind(at('2026-11-02T09:00:00Z', 120, 'Revision week 2'), ctx)).toBe('study')
+    expect(ruleKind(at('2026-11-02T09:00:00Z', 90, 'Predavanje: modul 3'), ctx)).toBe('lecture')
+    expect(ruleKind(at('2026-11-02T09:00:00Z', 90, 'Sastanak u učionici'), ctx)).toBeNull()
+  })
+
   it('reads exams and deadlines from Bosnian and English titles without diacritics', () => {
     expect(ruleKind(at('2026-11-02T09:00:00Z', 90, 'Kolokvij iz Matematike'), ctx)).toBe('exam')
     expect(ruleKind(at('2026-11-02T09:00:00Z', 90, 'II parcijalni ispit'), ctx)).toBe('exam')

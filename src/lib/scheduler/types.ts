@@ -98,6 +98,16 @@ export interface PlanUnit {
   tracked: boolean
   /** Share of a not yet read unit read so far (`units.read_amount`), 0–1; absent = none. */
   readShare?: number
+  /**
+   * Sprint 19, imported plan: soft deadline from the plan's pace (the module's "do 14. 11.") or
+   * from an unpinned slot of the user's own (its date). Absent = none.
+   */
+  softDue?: LocalDate | null
+  /**
+   * Sprint 19: a unit of an imported plan's source. Such units are learned strictly in `order`
+   * within their source (module 3 only after module 2) and always count as required.
+   */
+  sequential?: boolean
 }
 
 export interface PlanDay {

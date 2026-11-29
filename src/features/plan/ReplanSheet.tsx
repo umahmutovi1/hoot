@@ -282,6 +282,8 @@ function usePlanStoreBlocks(): PlanBlockRow[] {
     plan_run_id: null,
     origin: 'ai',
     title: null,
+    import_id: null,
+    import_label: null,
     skip_requested_at: null,
     plan_start_min: b.startMin,
     day_load_min: null,

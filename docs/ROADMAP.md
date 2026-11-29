@@ -413,15 +413,15 @@ PRD „Dopune, 29. okt 2026“ → Tekst izvora, AI tutor. Uslov: plaćeni model
 
 PRD „AI uvoz, dokumenti i asistent“ → Gotov plan učenja (dopuna 2. nov 2026). Hoot uzima šta treba naučiti; kada računa `plan()`, osim termina koje korisnik fiksira.
 
-- [ ] Mockup `docs/design/UvozPlana.dc.html` prije koda: pregled sadržaja (novo / izmijenjeno / preskačem, citati), „Tvoji termini“ sa preporučenim izborom, prekidačem Moji / Hoot raspored i pinom po terminu
-- [ ] Migracija: meki rok modula i veza uvoza (izvor, jedinice, blokovi), redoslijed modula; `external_events.kind` vrijednost `study`; regenerisan `database.ts`
-- [ ] `study_plan` Zod šema u `_shared/schemas.ts` (sadržaj, sidra, tempo, termini; citat uz svaki broj i termin; bez rekurzije) + vrsta u `parse-document` + eval (15 stranica: broj modula, zadataka, termina i zbir budžeta kao u originalu)
-- [ ] Bez AI-ja (`src/lib/import/`): zalijepljena tabela / CSV i `.ics` fajl → isti prijedlog + testovi
-- [ ] Klasifikacija `study` u `src/lib/calendar/classify.ts` i `classify-events`: takvi događaji nisu zauzetost nego termini za uvoz; kartica „Našla sam N termina učenja u kalendaru“
-- [ ] `src/lib/import/slots.ts`: pravilo preporuke („Zadrži moje termine“ kad su u dostupnosti, bez preklapanja i `feasibility` prolazi; inače „Neka Hoot rasporedi“ uz razlog) + testovi; suha proba `plan()` + `placeTimes()` za prikaz Hoot rasporeda
-- [ ] `plan()`: tvrd redoslijed modula uvezenog izvora i meki rokovi modula (i iz nepinovanih termina) u ulazu i `input_hash` + property testovi; pinovani termini su ručni blokovi
-- [ ] Ekrani: pregled sadržaja i „Tvoji termini“, onboarding korak 7 „Imam svoj plan“ (pa korak 8), Plan → „Uvezi plan“, asistent; UrediBlok „Fiksiraj“ / skini pin
-- [ ] Kartica „ispred / iza plana“ na Danas; ponovni uvoz spaja po oznaci (ručno mijenjani blokovi ostaju)
+- [x] Mockup `docs/design/UvozPlana.html` prije koda (odobren 29. nov 2026): pregled sadržaja (novo / izmijenjeno / preskačem, citati), „Tvoji termini“ sa preporučenim izborom, prekidačem Moji / Hoot raspored i pinom po terminu
+- [x] Migracija `0047_study_plan_import`: meki rok modula i veza uvoza (izvor, jedinice, blokovi), redoslijed modula; `external_events.kind` vrijednost `study`; regenerisan `database.ts`
+- [x] `study_plan` Zod šema u `_shared/schemas.ts` (sadržaj, sidra, tempo, termini; citat uz svaki broj i termin; bez rekurzije) + vrsta u `parse-document` + eval (15 stranica: broj modula, zadataka, termina i zbir budžeta kao u originalu)
+- [x] Bez AI-ja (`src/lib/import/`): zalijepljena tabela / CSV i `.ics` fajl → isti prijedlog + testovi
+- [x] Klasifikacija `study` u `src/lib/calendar/classify.ts` i `classify-events`: takvi događaji nisu zauzetost nego termini za uvoz; kartica „Našla sam N termina učenja u kalendaru“
+- [x] `src/lib/import/slots.ts`: pravilo preporuke („Zadrži moje termine“ kad su u dostupnosti, bez preklapanja i `feasibility` prolazi; inače „Neka Hoot rasporedi“ uz razlog) + testovi; suha proba `plan()` + `placeTimes()` za prikaz Hoot rasporeda
+- [x] `plan()`: tvrd redoslijed modula uvezenog izvora i meki rokovi modula (i iz nepinovanih termina) u ulazu i `input_hash` + property testovi; pinovani termini su ručni blokovi
+- [x] Ekrani: pregled sadržaja i „Tvoji termini“, onboarding korak 7 „Imam svoj plan“ (pa korak 8), Plan → „Uvezi plan“, asistent; UrediBlok „Fiksiraj“ / skini pin (postojeći izbor Fiksno / Automatski: fiksiran blok je ručni blok)
+- [x] Kartica „ispred / iza plana“ na Danas; ponovni uvoz spaja po oznaci (ručno mijenjani blokovi ostaju)
 
 **Redizajn (PRD „Dopune, 5. nov 2026: redizajn“; mockupi u Hoot redesign canvasu):**
 

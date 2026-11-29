@@ -50,6 +50,26 @@ tests:
           return output.kind === 'exam_schedule' && output.exams.length === 3 &&
             output.exams.every((x) => x.subject_id !== null && x.date.startsWith('2026-12')) &&
             output.pages.length === 1
+  - description: study plan of 15 pages, numbers exactly as in the original (Sprint 19)
+    vars: { kind: study_plan, fixture: study-plan.txt }
+    assert:
+      - type: javascript
+        value: |
+          const p = output.studyPlan
+          if (!p) return false
+          const per = { minutes: 1, hours: 60, days: p.day_minutes ?? 0 }
+          const m = (b) => (b.amount === null || b.unit === null ? 0 : b.amount * per[b.unit])
+          const tasks = p.modules.flatMap((x) => x.tasks)
+          const total = p.modules.reduce((s, x) => s + m(x.budget), 0) + tasks.reduce((s, t) => s + m(t.budget), 0)
+          const kinds = p.anchors.map((a) => a.kind)
+          return p.modules.length === 10 && tasks.length === 27 && p.slots.length === 6 &&
+            p.day_minutes === 240 && p.starts_on === '2026-11-02' && Math.round(total) === 2815 &&
+            p.anchors.some((a) => a.kind === 'exam' && a.on === '2026-11-27') &&
+            p.anchors.some((a) => a.kind === 'mock_exam' && a.on === '2026-11-18') &&
+            kinds.includes('eve_review') &&
+            p.modules[2].pace.day_from === 4 && p.modules[2].pace.day_to === 6 &&
+            p.modules[1].tasks.every((t) => t.budget.amount === null) &&
+            p.slots.every((x) => x.quote)
   - description: syllabus of a programme, two subjects, literature, weekly plan and grading
     vars: { kind: syllabus, fixture: syllabus.txt }
     assert:

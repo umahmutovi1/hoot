@@ -1,0 +1,301 @@
+<title>Hoot Uvoz plana</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: phone boards (390 px) in a wrapping row, each with its title above, as in the Hoot redesign canvas.
+   Single light theme on purpose: the app has no dark mode yet (Noćna sova tokens). */
+:root {
+  --ground: #fbf5e6; --surface: #f3ebd6; --raised: #fffdf7; --canvas: rgb(23 24 31 / 0.06);
+  --ink: #17181f; --ink2: #4a4a57; --muted: #5b5a66; --line: rgb(23 24 31 / 0.08);
+  --brand: #34527a; --brand-strong: #22395a; --sky: #c4dcf2;
+  --ai: #e3a23f; --warn-soft: #f6e3b0; --warn-ink: #4a3406;
+  --ok-soft: #d2ebdb; --ok-ink: #1f4a31; --danger: #a63d35; --danger-soft: #f7d9d4;
+  --pink-soft: #f5d3e0; --pink-deep: #934e6b;
+  --display: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
+  --text: 'Figtree', system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+html, body { background: #e9e2cf; color: var(--ink); }
+body { font-family: var(--text); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px; }
+.intro { max-width: 820px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+.intro h1 { font-family: var(--display); font-size: 32px; margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+.intro p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink2); max-width: 65ch; }
+.boards { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+.board { display: flex; flex-direction: column; gap: 10px; width: 390px; max-width: 100%; }
+.board > .cap { font-size: 13px; font-weight: 700; color: var(--ink2); }
+.board > .note { font-size: 12px; line-height: 1.45; color: var(--muted); }
+.phone { position: relative; background: var(--ground); border-radius: 28px; overflow: hidden; box-shadow: 0 10px 30px rgb(23 24 31 / 0.12); display: flex; flex-direction: column; min-height: 760px; }
+.head { position: relative; background: var(--brand); color: var(--ground); padding: 14px 16px 44px; }
+.head .back { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 2px; height: 44px; }
+.head h2 { font-family: var(--display); font-size: 32px; line-height: 1.02; margin: 6px 4px 0; letter-spacing: -0.02em; }
+.head .sub { margin: 6px 4px 0; font-size: 14px; color: rgb(251 245 230 / 0.85); }
+.wave { position: absolute; left: 0; bottom: -1px; width: 100%; height: 40px; display: block; }
+.body { padding: 4px 16px 120px; display: flex; flex-direction: column; gap: 12px; }
+.gl { font-size: 14px; font-weight: 700; color: var(--ink2); margin: 10px 8px 0; }
+.card { background: var(--surface); border-radius: 24px; overflow: hidden; }
+.row { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px 12px 16px; }
+.row + .row { border-top: 1px solid var(--line); }
+.rt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.rk { font-size: 15px; font-weight: 700; }
+.rs { font-size: 13px; color: var(--ink2); line-height: 1.35; }
+.num { font-variant-numeric: tabular-nums; }
+.tag { height: 22px; padding: 0 8px; border-radius: 7px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; white-space: nowrap; flex-shrink: 0; }
+.t-new { background: var(--sky); color: var(--brand-strong); }
+.t-ch { background: var(--warn-soft); color: var(--warn-ink); }
+.t-skip { background: var(--canvas); color: var(--muted); }
+.t-fix { background: var(--ok-soft); color: var(--ok-ink); }
+.quote { align-self: flex-start; display: inline-flex; gap: 6px; align-items: center; min-height: 26px; padding: 2px 8px; border-radius: 8px; background: var(--raised); font-size: 12px; color: var(--ink2); }
+.quote b { font-weight: 600; color: var(--ink); }
+.tasks { display: flex; flex-direction: column; gap: 6px; padding: 0 14px 12px 16px; }
+.task { display: flex; gap: 10px; align-items: center; font-size: 14px; }
+.task .k { width: 54px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.task .t { flex: 1; min-width: 0; }
+.task .m { font-variant-numeric: tabular-nums; font-weight: 600; }
+.task .m.est { color: var(--muted); font-weight: 500; }
+.info { border-radius: 18px; background: var(--raised); padding: 12px 14px; font-size: 14px; line-height: 1.4; display: flex; gap: 10px; align-items: center; }
+.info a { color: var(--brand-strong); font-weight: 700; text-decoration: none; margin-left: auto; white-space: nowrap; }
+.foot { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 16px 22px; background: var(--ground); box-shadow: 0 -12px 24px rgb(251 245 230 / 0.9); display: flex; flex-direction: column; gap: 4px; }
+.pri { height: 56px; border: 0; border-radius: 18px; background: var(--brand); color: var(--ground); font: 700 17px var(--text); width: 100%; cursor: pointer; }
+.sec { height: 48px; border: 0; background: transparent; color: var(--brand-strong); font: 700 15px var(--text); cursor: pointer; }
+.pri:focus-visible, .sec:focus-visible, .seg button:focus-visible, .pin:focus-visible, .choice:focus-visible { outline: 2.5px solid var(--ai); outline-offset: 2px; }
+.choice { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 20px; background: var(--surface); border: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; width: 100%; }
+.choice[aria-checked="true"] { background: var(--raised); box-shadow: inset 0 0 0 2px var(--brand); }
+.radio { width: 22px; height: 22px; border-radius: 11px; box-shadow: inset 0 0 0 2px var(--brand); flex-shrink: 0; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+.choice[aria-checked="true"] .radio::after { content: ''; width: 10px; height: 10px; border-radius: 5px; background: var(--brand); }
+.rec { font-size: 12px; font-weight: 700; color: var(--ok-ink); }
+.seg { height: 44px; padding: 4px; box-sizing: border-box; border-radius: 22px; background: var(--surface); display: flex; gap: 4px; }
+.seg button { flex: 1; border: 0; border-radius: 18px; background: transparent; color: var(--ink2); font: 700 14px var(--text); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--raised); color: var(--ink); box-shadow: 0 2px 6px rgb(23 24 31 / 0.08); }
+.day { font-size: 13px; font-weight: 700; color: var(--ink2); margin: 6px 8px 0; }
+.slot { display: flex; align-items: center; gap: 10px; padding: 8px 6px 8px 14px; }
+.slot + .slot { border-top: 1px solid var(--line); }
+.time { width: 86px; font-variant-numeric: tabular-nums; font-size: 14px; font-weight: 600; }
+.slot .what { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+.slot .warn { font-size: 12px; color: var(--warn-ink); font-weight: 600; }
+.slot .moved { font-size: 12px; color: var(--brand-strong); font-weight: 600; }
+.slot.dim .time, .slot.dim .what > span:first-child { color: var(--muted); text-decoration: line-through; }
+.pin { width: 44px; height: 44px; border: 0; background: transparent; color: var(--muted); display: flex; align-items: center; justify-content: center; border-radius: 22px; cursor: pointer; flex-shrink: 0; }
+.pin[aria-pressed="true"] { color: var(--brand); }
+.sum { font-size: 13px; color: var(--ink2); margin: 0 8px; }
+.danas-card { border-radius: 24px; background: var(--surface); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.danas-card .t { font-size: 17px; font-weight: 700; }
+.danas-card p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--ink2); }
+.btns { display: flex; gap: 8px; }
+.ton { height: 48px; padding: 0 16px; border: 0; border-radius: 14px; background: var(--sky); color: var(--brand-strong); font: 700 15px var(--text); }
+.next { border-radius: 24px; background: var(--sky); padding: 16px; display: flex; flex-direction: column; gap: 4px; }
+.sw { width: 52px; height: 32px; border-radius: 16px; background: var(--brand); position: relative; flex-shrink: 0; }
+.sw::after { content: ''; position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; border-radius: 12px; background: var(--ground); }
+.fld { height: 52px; border-radius: 18px; background: var(--raised); box-shadow: inset 0 0 0 1.5px rgb(23 24 31 / 0.12); display: flex; align-items: center; padding: 0 16px; font-size: 16px; }
+.lab { font-size: 14px; font-weight: 700; margin: 0 4px; }
+.owl { display: flex; gap: 10px; justify-content: center; padding: 8px 0 4px; }
+.owl span { width: 34px; height: 34px; border-radius: 17px; background: var(--ground); box-shadow: inset 0 0 0 3px var(--brand); position: relative; }
+.owl span::after { content: ''; position: absolute; top: 9px; left: 12px; width: 10px; height: 12px; border-radius: 5px; background: var(--brand); }
+@media (prefers-reduced-motion: no-preference) { .slot, .choice { transition: background .2s ease; } }
+</style>
+
+<div class="intro">
+  <h1>Uvoz gotovog plana</h1>
+  <p>Mockup za Sprint 19 (PRD „Gotov plan učenja“). Hoot iz plana uzima šta treba naučiti, a kada učiš računa sam, osim termina koje fiksiraš. Na boardu „Tvoji termini“ prekidač Moji / Hoot i pinovi rade.</p>
+</div>
+
+<div class="boards">
+
+  <!-- 1. Pregled sadržaja -->
+  <section class="board" aria-label="Pregled sadržaja">
+    <span class="cap">1 · Pregled sadržaja (poslije PDF-a, tabele ili .ics)</span>
+    <div class="phone">
+      <div class="head">
+        <div class="back">‹ Plan</div>
+        <h2>Uvoz plana</h2>
+        <p class="sub">Plan od asistenta · 4 str.</p>
+        <svg class="wave" viewBox="0 0 390 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 C 48 2, 104 2, 150 18 C 176 28, 214 28, 240 18 C 286 2, 342 2, 390 22 V40 H0 Z" fill="#fbf5e6"/></svg>
+      </div>
+      <div class="body">
+        <div class="card">
+          <div class="row">
+            <span class="rt"><span class="rk">Signali i sistemi</span><span class="rs">Već imaš ovaj predmet · II parcijala 20. nov</span></span>
+            <span class="tag t-fix">Spojeno</span>
+          </div>
+        </div>
+        <div class="info"><span>1 dan = <b class="num">4 h</b> (tvoj dnevni maksimum)</span><a href="#">Promijeni</a></div>
+
+        <div class="gl">Moduli · redoslijed iz plana</div>
+        <div class="card">
+          <div class="row">
+            <span class="rt"><span class="rk">Modul 1 · Signali i osobine</span><span class="rs num">do 9. nov · 6 h</span><span class="quote">„<b>Dan 1–2</b>“ · str. 1</span></span>
+            <span class="tag t-new">Novo</span>
+          </div>
+          <div class="tasks">
+            <div class="task"><span class="k">Čitanje</span><span class="t">Skripta 1.1–1.4</span><span class="m num">3 h</span></div>
+            <div class="task"><span class="k">Video</span><span class="t">Predavanje 2</span><span class="m est num">~1 h 40</span></div>
+            <div class="task"><span class="k">Test</span><span class="t">Kviz 1</span><span class="m est num">~1 h 20</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="row">
+            <span class="rt"><span class="rk">Modul 2 · LTI sistemi i konvolucija</span><span class="rs num">do 12. nov · 1 dan</span><span class="quote">„<b>Modul 2: 1 dan</b>“ · str. 2</span></span>
+            <span class="tag t-ch">Izmijenjeno</span>
+          </div>
+          <div class="tasks">
+            <div class="task"><span class="k">Čitanje</span><span class="t">Skripta 2.1–2.3</span><span class="m est num">~2 h 30</span></div>
+            <div class="task"><span class="k">Pitanja</span><span class="t">Zadaci 2.1–2.12</span><span class="m est num">~1 h 30</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="row">
+            <span class="rt"><span class="rk">Modul 0 · Ponavljanje kompleksnih brojeva</span><span class="rs">Već naučeno</span></span>
+            <span class="tag t-skip">Preskačem</span>
+          </div>
+        </div>
+        <p class="sum">„~“ je procjena: plan daje vrijeme samo za modul, pa ga Hoot dijeli po vrsti zadatka i uči iz timera.</p>
+
+        <div class="gl">Fiksni datumi</div>
+        <div class="card">
+          <div class="row"><span class="rt"><span class="rk">Probni test · 12. nov, 10:00</span><span class="quote">„<b>probni test u srijedu 12.11.</b>“ · str. 3</span></span><span class="tag t-fix">Fiksno</span></div>
+          <div class="row"><span class="rt"><span class="rk">Dan pred ispit samo ponavljanje</span><span class="rs">19. nov</span></span><span class="tag t-fix">Fiksno</span></div>
+        </div>
+      </div>
+      <div class="foot"><button class="pri" type="button">Dalje: tvoji termini (6)</button></div>
+    </div>
+    <span class="note">Broj kojeg nema u dokumentu ostaje prazan. Novo / Izmijenjeno / Preskačem kao kod ostalih uvoza; tap na modul otvara izmjenu.</span>
+  </section>
+
+  <!-- 2. Tvoji termini -->
+  <section class="board" aria-label="Tvoji termini">
+    <span class="cap">2 · Tvoji termini (samo kad plan ima termine)</span>
+    <div class="phone">
+      <div class="head">
+        <div class="back">‹ Sadržaj</div>
+        <h2>Tvoji termini</h2>
+        <p class="sub">6 termina iz plana</p>
+        <svg class="wave" viewBox="0 0 390 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 C 48 2, 104 2, 150 18 C 176 28, 214 28, 240 18 C 286 2, 342 2, 390 22 V40 H0 Z" fill="#fbf5e6"/></svg>
+      </div>
+      <div class="body">
+        <div role="radiogroup" aria-label="Kako koristiti termine" style="display:flex;flex-direction:column;gap:8px">
+          <button class="choice" type="button" role="radio" aria-checked="false" id="ch-mine"><span class="radio"></span><span class="rt"><span class="rk">Zadrži moje termine</span><span class="rs">Svi ostaju fiksni, replan ih ne pomjera.</span></span></button>
+          <button class="choice" type="button" role="radio" aria-checked="true" id="ch-hoot"><span class="radio"></span><span class="rt"><span class="rec">Preporučeno</span><span class="rk">Neka Hoot rasporedi</span><span class="rs">1 termin se preklapa s predavanjem · fali 2 h do probnog testa 12. nov</span></span></button>
+        </div>
+        <div class="seg" role="group" aria-label="Prikaz">
+          <button type="button" id="v-mine" aria-pressed="false">Moji termini</button>
+          <button type="button" id="v-hoot" aria-pressed="true">Hoot raspored</button>
+        </div>
+        <p class="sum" id="summary">Zadržano 3 · pomjereno 3 · dodano 1</p>
+        <div id="week"></div>
+      </div>
+      <div class="foot"><button class="pri" type="button">Spasi</button><button class="sec" type="button">Nazad na sadržaj</button></div>
+    </div>
+    <span class="note">Pin = fiksiran termin (ručni blok). „Zadrži moje“ pinuje sve, „Hoot“ nijedan; pin jednog termina ponovo računa probu. Preklapanje s nastavom je upozorenje, nikad blokada.</span>
+  </section>
+
+  <!-- 3. Danas i ulazi -->
+  <section class="board" aria-label="Danas i ulazi">
+    <span class="cap">3 · Danas: ispred / iza plana i termini iz kalendara</span>
+    <div class="phone">
+      <div class="head">
+        <div class="back" style="gap:8px"><span style="font-family:var(--display);font-size:22px">hoot</span></div>
+        <h2>Danas</h2>
+        <p class="sub">utorak, 11. novembar</p>
+        <svg class="wave" viewBox="0 0 390 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 C 48 2, 104 2, 150 18 C 176 28, 214 28, 240 18 C 286 2, 342 2, 390 22 V40 H0 Z" fill="#fbf5e6"/></svg>
+      </div>
+      <div class="body">
+        <div class="next"><span class="rs" style="color:var(--brand-strong);font-weight:700">Sljedeće · 09:00</span><span class="rk" style="font-size:17px">Signali — Modul 2 · LTI sistemi</span><span class="rs num">50 min · Skripta 2.1–2.2</span></div>
+        <div class="danas-card">
+          <span class="t">1 dan iza originalnog plana</span>
+          <p>Po planu danas Modul 3, ti si na Modulu 2. Zaostatak je raspoređen do petka.</p>
+          <div class="btns"><button class="ton" type="button">Dodaj dan za sustizanje</button><button class="sec" type="button">OK</button></div>
+        </div>
+        <div class="danas-card">
+          <span class="t">Našla sam 4 termina učenja u kalendaru</span>
+          <p>„Učenje: Modul 3“ i još 3 iz Google kalendara. Nisu zauzeto vrijeme: možeš ih uvesti kao svoje termine.</p>
+          <div class="btns"><button class="ton" type="button">Pregledaj</button><button class="sec" type="button">Kasnije</button></div>
+        </div>
+        <p class="sum">Kad nema razlike, kartice „ispred / iza“ nema. Ispred: „2 dana ispred plana“ samo sa OK.</p>
+      </div>
+    </div>
+    <span class="note">Razlika = budžet svega što je originalni plan predvidio do danas − završeno, u danima originalnog plana. Bez postavke „prati raspored“.</span>
+  </section>
+
+  <!-- 4. Ulazi i pin na bloku -->
+  <section class="board" aria-label="Ulazi i pin">
+    <span class="cap">4 · Ulazi: onboarding 7, Plan i pin na bloku</span>
+    <div class="phone">
+      <div class="head">
+        <div class="back">‹ Nazad</div>
+        <h2>Prvi predmet</h2>
+        <p class="sub">Korak 7 od 8</p>
+        <svg class="wave" viewBox="0 0 390 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 C 48 2, 104 2, 150 18 C 176 28, 214 28, 240 18 C 286 2, 342 2, 390 22 V40 H0 Z" fill="#fbf5e6"/></svg>
+      </div>
+      <div class="body">
+        <span class="lab">Naziv</span><div class="fld">npr. Signali i sistemi</div>
+        <span class="lab">Ispit i datum</span><div class="fld num">II parcijala · 20. 11. 2026</div>
+        <button class="pri" type="button" style="margin-top:8px">Dalje</button>
+        <button class="sec" type="button">Imam svoj plan</button>
+        <p class="sum">„Imam svoj plan“ → daj dokument, tabelu ili .ics → pregled sadržaja → tvoji termini → korak 8 „Tvoja sedmica“.</p>
+
+        <div class="gl">Plan → Uredi dan</div>
+        <div class="card"><div class="row"><span class="rt"><span class="rk">Uvezi plan</span><span class="rs">PDF, tabela, .ics ili kalendar</span></span><span aria-hidden="true">›</span></div></div>
+
+        <div class="gl">Uredi blok (termin iz plana)</div>
+        <div class="card">
+          <div class="row" style="align-items:center"><span class="rt"><span class="rk">Fiksiraj</span><span class="rs">Replan ga ne pomjera ni ne briše</span></span><span class="sw" role="img" aria-label="Uključeno"></span></div>
+        </div>
+        <p class="sum">Skinut pin: blok postaje običan Hoot blok koji replan smije pomjeriti.</p>
+      </div>
+    </div>
+    <span class="note">Asistent: „daj dokument“ sa planom učenja ide u isti pregled (vrsta „Plan učenja“).</span>
+  </section>
+</div>
+
+<script>
+(function () {
+  // Example week of the user's slots; "hoot" holds where the dry run puts unpinned work.
+  var slots = [
+    { k: 'a', day: 'pon, 10. nov', time: '09:00–11:00', what: 'Modul 1 · skripta', hoot: null },
+    { k: 'b', day: 'pon, 10. nov', time: '12:00–13:30', what: 'Modul 1 · video', warn: 'Preklapa se s predavanjem (Elektronika)', hoot: 'pon 16:00' },
+    { k: 'c', day: 'uto, 11. nov', time: '09:00–11:00', what: 'Modul 2 · skripta', hoot: null },
+    { k: 'd', day: 'uto, 11. nov', time: '18:00–19:00', what: 'Modul 2 · zadaci', hoot: 'sri 08:00' },
+    { k: 'e', day: 'sri, 12. nov', time: '10:00–11:00', what: 'Probni test', fixed: true },
+    { k: 'f', day: 'čet, 13. nov', time: '09:00–12:00', what: 'Modul 3 · skripta', hoot: 'čet 14:00' }
+  ];
+  var pinned = { e: true };
+  var view = 'hoot';
+  var pinIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-1 6 4 3v2H6v-2l4-3-1-6Z"/><path d="M12 15v5"/></svg>';
+  var week = document.getElementById('week');
+  function render() {
+    var html = '', last = '', kept = 0, moved = 0;
+    slots.forEach(function (s) {
+      if (s.day !== last) { if (last) html += '</div>'; html += '<div class="day">' + s.day + '</div><div class="card">'; last = s.day; }
+      var pin = !!pinned[s.k] || s.fixed;
+      var dim = view === 'hoot' && !pin && s.hoot;
+      if (pin || !s.hoot) kept++; else moved++;
+      html += '<div class="slot' + (dim ? ' dim' : '') + '"><span class="time">' + s.time + '</span><span class="what"><span>' + s.what + '</span>' +
+        (s.fixed ? '<span class="rs">Fiksni datum iz plana</span>' : '') +
+        (s.warn && !(dim) ? '<span class="warn">' + s.warn + '</span>' : '') +
+        (dim ? '<span class="moved">Hoot: ' + s.hoot + '</span>' : '') +
+        '</span>' + (s.fixed ? '<span class="tag t-fix">Fiksno</span>' :
+        '<button type="button" class="pin" data-k="' + s.k + '" aria-pressed="' + pin + '" aria-label="' + (pin ? 'Skini pin: ' : 'Fiksiraj: ') + s.what + '">' + pinIcon + '</button>') + '</div>';
+    });
+    week.innerHTML = html + '</div>';
+    document.getElementById('summary').textContent = view === 'hoot'
+      ? 'Zadržano ' + kept + ' · pomjereno ' + moved + ' · dodano 1'
+      : 'Tvoji termini kako su u planu; pin znači fiksiran.';
+    document.getElementById('v-mine').setAttribute('aria-pressed', view === 'mine');
+    document.getElementById('v-hoot').setAttribute('aria-pressed', view === 'hoot');
+  }
+  week.addEventListener('click', function (e) {
+    var b = e.target.closest('.pin'); if (!b) return;
+    pinned[b.dataset.k] = !pinned[b.dataset.k]; render();
+  });
+  document.getElementById('v-mine').onclick = function () { view = 'mine'; render(); };
+  document.getElementById('v-hoot').onclick = function () { view = 'hoot'; render(); };
+  function choose(mine) {
+    document.getElementById('ch-mine').setAttribute('aria-checked', mine);
+    document.getElementById('ch-hoot').setAttribute('aria-checked', !mine);
+    slots.forEach(function (s) { if (!s.fixed) pinned[s.k] = mine; });
+    view = mine ? 'mine' : 'hoot'; render();
+  }
+  document.getElementById('ch-mine').onclick = function () { choose(true); };
+  document.getElementById('ch-hoot').onclick = function () { choose(false); };
+  render();
+})();
+</script>

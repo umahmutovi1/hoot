@@ -16,6 +16,7 @@ export const IMPORT_KINDS = [
   'timetable',
   'syllabus',
   'study_program',
+  'study_plan',
   'document',
 ] as const
 export const importKindSchema = z.enum(IMPORT_KINDS)
@@ -211,6 +212,105 @@ export const studyProgramParseSchema = z.object({
   subjects: z.array(parsedProgramSubjectSchema),
 })
 
+// --- study_plan (Sprint 19, PRD "Gotov plan učenja") ---
+// A ready-made study plan in four layers: content (modules and tasks with budgets), anchors (real
+// dates), pace (a schedule without hours) and the user's own slots (date and time). Every number
+// and slot carries the quote it was read from; a number missing from the document stays null.
+
+const quote = z
+  .string()
+  .nullable()
+  .describe('The exact words in the document this value was read from; null when not written')
+
+export const studyBudgetSchema = z.object({
+  amount: z
+    .number()
+    .min(0)
+    .max(10000)
+    .nullable()
+    .describe('The number as written ("3 dana" = 3); null when the document gives no budget'),
+  unit: z.enum(['minutes', 'hours', 'days']).nullable(),
+  quote,
+})
+export type StudyBudget = z.infer<typeof studyBudgetSchema>
+
+export const STUDY_TASK_KINDS = ['reading', 'video', 'test', 'questions', 'other'] as const
+
+export const studyTaskSchema = z.object({
+  label: z.string().min(1).describe('Short label as in the document ("3.2", "Video 4")'),
+  title: z.string().min(1),
+  kind: z.enum(STUDY_TASK_KINDS),
+  budget: studyBudgetSchema,
+})
+export type StudyTask = z.infer<typeof studyTaskSchema>
+
+export const studyPaceSchema = z.object({
+  due_on: isoDate.nullable().describe('A real date the module should be done by, if written'),
+  day_from: z
+    .int()
+    .min(1)
+    .max(400)
+    .nullable()
+    .describe('Plan day the module starts ("Dan 4–6" = 4), counted from the plan start'),
+  day_to: z.int().min(1).max(400).nullable().describe('Plan day the module ends ("Dan 4–6" = 6)'),
+  week: z.int().min(1).max(60).nullable().describe('Plan week of the module ("sedmica 3" = 3)'),
+  quote,
+})
+export type StudyPace = z.infer<typeof studyPaceSchema>
+
+export const studyModuleSchema = z.object({
+  subject_name: z.string().min(1).describe('Subject or exam the module belongs to'),
+  label: z.string().min(1).describe('Module label as written ("Modul 3", "Poglavlje 2")'),
+  title: z.string().min(1),
+  budget: studyBudgetSchema.describe('Budget of the whole module, if written'),
+  pace: studyPaceSchema,
+  tasks: z.array(studyTaskSchema),
+})
+export type StudyModule = z.infer<typeof studyModuleSchema>
+
+export const studyAnchorSchema = z.object({
+  kind: z
+    .enum(['exam', 'mock_exam', 'review_day', 'eve_review'])
+    .describe(
+      'exam = the real exam; mock_exam = a practice exam on a date; review_day = a day only for review; eve_review = "the day before the exam only review"',
+    ),
+  subject_name: z.string().min(1),
+  title: z.string().min(1),
+  on: isoDate.nullable().describe('Its date; null only for eve_review'),
+  start: clock.nullable(),
+  end: clock.nullable(),
+  quote,
+})
+export type StudyAnchor = z.infer<typeof studyAnchorSchema>
+
+export const studySlotSchema = z.object({
+  on: isoDate,
+  start: clock,
+  end: clock,
+  subject_name: z.string().nullable(),
+  module_label: z.string().nullable().describe('Module this slot is for, if named'),
+  task_labels: z.array(z.string()).describe('Tasks named for this slot, else empty'),
+  quote,
+})
+export type StudySlot = z.infer<typeof studySlotSchema>
+
+export const studyPlanParseSchema = z.object({
+  ...parseBase,
+  starts_on: isoDate.nullable().describe('Day 1 of the plan, if written'),
+  day_minutes: z
+    .int()
+    .min(15)
+    .max(1440)
+    .nullable()
+    .describe(
+      'Minutes in "one day" of study when the document defines it ("1 dan = 4 h"), else null',
+    ),
+  modules: z.array(studyModuleSchema),
+  anchors: z.array(studyAnchorSchema),
+  slots: z.array(studySlotSchema),
+})
+export type StudyPlanParse = z.infer<typeof studyPlanParseSchema>
+
 export const documentParseSchema = z.object({
   ...parseBase,
   kind: documentKindSchema,
@@ -237,6 +337,8 @@ export interface ParseResult {
   syllabus: ParsedSyllabusSubject[]
   /** Every subject of every year; only for kind `study_program` (Sprint 16). */
   program?: ParsedProgramSubject[]
+  /** A ready-made study plan; only for kind `study_plan` (Sprint 19). */
+  studyPlan?: Omit<StudyPlanParse, 'title' | 'pages' | 'warnings'>
   warnings: string[]
 }
 
@@ -1040,7 +1142,7 @@ export const sessionPresetsSchema = z.array(sessionPresetSchema).max(MAX_CUSTOM_
 
 // --- classify-events (docs/CALENDAR-SYNC.md "Klasifikacija") ---
 
-export const EVENT_KIND_VALUES = ['busy', 'lecture', 'exam', 'deadline', 'free'] as const
+export const EVENT_KIND_VALUES = ['busy', 'lecture', 'exam', 'deadline', 'free', 'study'] as const
 
 export const classifyEventsRequestSchema = z.object({
   events: z
@@ -1073,7 +1175,7 @@ export const classifyOutputSchema = z.object({
         kind: z
           .enum(EVENT_KIND_VALUES)
           .describe(
-            'busy = takes the time (work, appointment, sport); lecture = a class at university; exam = an exam or test; deadline = something due, not time spent; free = shown but takes no time (reminder, holiday)',
+            'busy = takes the time (work, appointment, sport); lecture = a class at university; exam = an exam or test; deadline = something due, not time spent; free = shown but takes no time (reminder, holiday); study = time the user set aside to study on their own ("Učenje", "Modul 3", "revision")',
           ),
       }),
     )

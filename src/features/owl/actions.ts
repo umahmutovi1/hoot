@@ -414,7 +414,8 @@ function foundCount(p: ImportProposal) {
     p.exams.length +
     (p.classes?.length ?? 0) +
     (p.syllabus?.length ?? 0) +
-    program
+    program +
+    (p.studyPlan ? p.studyPlan.modules.length + p.studyPlan.slots.length : 0)
   )
 }
 
@@ -501,6 +502,9 @@ async function proposalFrom(
         ? proposeSyllabus(syllabus, subjects, await syllabusExisting(ctx))
         : undefined,
     program: (result.program?.length ?? 0) > 0 ? await programProposal(result, ctx) : undefined,
+    studyPlan: result.studyPlan
+      ? { title, warnings: result.warnings, ...result.studyPlan }
+      : undefined,
     warnings: result.warnings,
     savedCount: null,
   }
