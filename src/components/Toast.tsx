@@ -27,7 +27,7 @@ export function Toast() {
             toast.action!.run()
             hide()
           }}
-          className="flex h-10 shrink-0 items-center rounded-full bg-white/16 px-4 text-sm font-semibold"
+          className="flex h-10 shrink-0 items-center rounded-full bg-ground/16 px-4 text-sm font-semibold"
         >
           {toast.action.label}
         </button>

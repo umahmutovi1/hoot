@@ -103,7 +103,7 @@ export function StrategistCard({
             .filter((c) => !applied.has(c.id))
             .slice(0, Math.min(maxActions, remaining))
             .map((c) => (
-              <article key={c.id} className="flex flex-col gap-2 rounded-[18px] bg-white/40 p-3">
+              <article key={c.id} className="flex flex-col gap-2 rounded-[18px] bg-raised p-3">
                 <p className="text-sm font-semibold">
                   {actionLabel(
                     t,
@@ -172,7 +172,7 @@ export function StrategistCard({
           )}
           <button
             type="button"
-            className="min-h-11 rounded-full bg-white/40 px-3 text-sm text-brand"
+            className="min-h-11 rounded-full bg-canvas px-3 text-sm text-brand"
             disabled={
               !strategy.list.length ||
               !strategy.canGenerate ||

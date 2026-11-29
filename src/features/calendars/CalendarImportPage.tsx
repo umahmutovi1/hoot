@@ -1,8 +1,9 @@
 import { format } from 'date-fns'
 import { useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ScreenTitle } from '@/components/ScreenTitle'
+import { useToast } from '@/components/toast-store'
 import { Button } from '@/components/ui/button'
 import { useWeekdayNames } from '@/features/schedule/weekdays'
 import { useLocale } from '@/features/settings/useLocale'
@@ -41,6 +42,7 @@ export function CalendarImportPage() {
   const weekdays = useWeekdayNames('short')
   const { lectures, exams, unknown } = useCalendarProposals()
   const answer = useAnswerSeries()
+  const show = useToast((x) => x.show)
   const subjects = (useSubjects().data ?? []).filter((s) => !s.archived)
   const feeds = useCalendarFeeds().data ?? []
   const apply = useApplyCalendarProposals()
@@ -71,13 +73,8 @@ export function CalendarImportPage() {
           </span>
           <span className="text-sm leading-[1.3] font-semibold">{p.title}</span>
           <span className="text-xs text-ink-muted">
-            {previous && (
-              <>
-                <s>{previous}</s>
-                {' → '}
-              </>
-            )}
-            {line} · {t('feeds.fromSource', { source: sourceOf(p.feedId) })}
+            {previous ? t('calendarImport.changedSub', { hoot: previous, calendar: line }) : line} ·{' '}
+            {t('feeds.fromSource', { source: sourceOf(p.feedId) })}
           </span>
         </span>
         <div role="radiogroup" aria-label={p.title} className="flex flex-wrap gap-1.5">
@@ -90,7 +87,7 @@ export function CalendarImportPage() {
               onClick={() => setActionOf((x) => ({ ...x, [p.key]: a }))}
               className={cn(
                 'h-11 rounded-full px-3.5 text-[13px] font-semibold',
-                current === a ? 'bg-ink text-white' : 'bg-white/50 text-ink',
+                current === a ? 'bg-ink text-white' : 'bg-canvas text-ink',
               )}
             >
               {t(`calendarImport.action.${a}`)}
@@ -121,8 +118,12 @@ export function CalendarImportPage() {
 
   return (
     <div className="flex flex-col gap-3.5 pb-6">
-      <ScreenTitle title={t('calendarImport.title')} />
-      <span className="text-[13px] text-ink-muted">{t('calendarImport.lead')}</span>
+      <ScreenTitle title={t('calendarImport.title')} sub={t('calendarImport.sub')} />
+      {(total > 0 || unknown.length > 0) && (
+        <span className="px-1 text-[14px] leading-[1.4] text-ink-secondary">
+          {t('calendarImport.lead')}
+        </span>
+      )}
 
       {unknown.length > 0 && (
         <>
@@ -149,16 +150,26 @@ export function CalendarImportPage() {
                   <button
                     type="button"
                     disabled={answer.isPending}
-                    onClick={() => answer.mutate({ series: u, lecture: true })}
-                    className="h-11 flex-1 rounded-full bg-white/50 text-[13px] font-semibold text-brand"
+                    onClick={() =>
+                      answer.mutate(
+                        { series: u, lecture: true },
+                        { onSuccess: () => show(t('calendarImport.answeredLecture')) },
+                      )
+                    }
+                    className="h-11 flex-1 rounded-full bg-canvas text-[13px] font-semibold text-brand"
                   >
                     {t('calendarImport.isLecture')}
                   </button>
                   <button
                     type="button"
                     disabled={answer.isPending}
-                    onClick={() => answer.mutate({ series: u, lecture: false })}
-                    className="h-11 flex-1 rounded-full bg-white/50 text-[13px] font-semibold"
+                    onClick={() =>
+                      answer.mutate(
+                        { series: u, lecture: false },
+                        { onSuccess: () => show(t('calendarImport.answeredBusy')) },
+                      )
+                    }
+                    className="h-11 flex-1 rounded-full bg-canvas text-[13px] font-semibold"
                   >
                     {t('calendarImport.notLecture')}
                   </button>
@@ -169,9 +180,18 @@ export function CalendarImportPage() {
         </>
       )}
       {total === 0 && unknown.length === 0 && (
-        <p className="rounded-card surface p-4 text-sm text-ink-muted">
-          {t('calendarImport.none')}
-        </p>
+        <div className="flex flex-col items-center gap-3 rounded-[32px] surface px-6 py-7 text-center">
+          <span className="text-[17px] font-bold">{t('calendarImport.none')}</span>
+          <span className="text-[13px] leading-[1.35] text-ink-secondary">
+            {t('calendarImport.noneSub')}
+          </span>
+          <Link
+            to="/settings/feeds"
+            className="flex h-[52px] items-center rounded-2xl px-6 text-[15px] font-bold text-brand-strong shadow-[inset_0_0_0_1.5px_var(--color-brand)]"
+          >
+            {t('feeds.title')}
+          </Link>
+        </div>
       )}
       {lectures.length > 0 && (
         <>

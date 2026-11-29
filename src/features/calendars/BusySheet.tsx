@@ -47,7 +47,7 @@ export function BusySheet({ item, onClose }: { item: DayBusy | null; onClose: ()
                   }}
                   className={cn(
                     'h-11 rounded-full px-4 text-[13px] font-semibold',
-                    item.kind === k ? 'bg-ink text-white' : 'bg-white/50 text-ink',
+                    item.kind === k ? 'bg-ink text-white' : 'bg-canvas text-ink',
                   )}
                 >
                   {t(`feeds.kindOf.${k}`)}

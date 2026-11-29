@@ -61,7 +61,7 @@ export function EditDaySheet({
         />
         <Row
           icon={<ClockIcon size={20} className="text-brand" />}
-          title={t('plan.more.title')}
+          title={t('plan.editDay.more')}
           sub={t('plan.editDay.moreSub')}
           onClick={() => pick('more')}
         />
@@ -117,7 +117,7 @@ function Row({
 }) {
   const body = (
     <>
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/60">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-canvas">
         {icon}
       </span>
       <span className="flex min-w-0 flex-1 flex-col">
@@ -128,7 +128,7 @@ function Row({
     </>
   )
   const className =
-    'flex min-h-14 w-full items-center gap-3 rounded-[20px] bg-white/50 px-3 py-2.5 text-left'
+    'flex min-h-14 w-full items-center gap-3 rounded-[20px] bg-raised px-3 py-2.5 text-left'
   return to ? (
     <Link to={to} className={className}>
       {body}

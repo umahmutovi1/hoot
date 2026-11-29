@@ -97,7 +97,7 @@ export function SyllabusReview({
                   setOpen(x.key)
                   setMatching(false)
                 }}
-                className={cn(chip, on ? 'bg-ink text-white' : 'bg-white/50')}
+                className={cn(chip, on ? 'bg-ink text-white' : 'bg-canvas')}
               >
                 {x.label}
               </button>
@@ -134,7 +134,7 @@ export function SyllabusReview({
                   className={cn(
                     chip,
                     'h-auto min-h-[38px] py-1.5 text-left',
-                    x.addSubject ? 'bg-ink text-white' : 'bg-white/50',
+                    x.addSubject ? 'bg-ink text-white' : 'bg-canvas',
                   )}
                 >
                   {x.subjectName}
@@ -168,7 +168,7 @@ export function SyllabusReview({
                     setMatching(false)
                     set((p) => ({ ...p, addSubject: choice === 'add' }))
                   }}
-                  className={cn(chip, on ? 'bg-ink text-white' : 'bg-white/50')}
+                  className={cn(chip, on ? 'bg-ink text-white' : 'bg-canvas')}
                 >
                   {t(`owl.syllabus.${choice}`)}
                 </button>
@@ -182,7 +182,7 @@ export function SyllabusReview({
                   key={s.id}
                   type="button"
                   onClick={() => void match(s.id)}
-                  className={cn(chip, 'bg-white/50')}
+                  className={cn(chip, 'bg-canvas')}
                 >
                   {s.name}
                 </button>

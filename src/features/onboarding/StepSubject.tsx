@@ -125,7 +125,7 @@ export function StepSubject({ setSave }: StepProps) {
                 onClick={() => setUsePeriod(p)}
                 className={cn(
                   'h-11 flex-1 rounded-full px-3 text-[13px] font-semibold',
-                  usePeriod === p ? 'bg-ink text-white' : 'bg-white/50 text-ink',
+                  usePeriod === p ? 'bg-ink text-white' : 'bg-canvas text-ink',
                 )}
               >
                 {p ? t('onboarding.subject.fromCalendar') : t('onboarding.subject.exactDate')}

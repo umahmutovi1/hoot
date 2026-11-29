@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { FunctionsHttpError } from '@supabase/supabase-js'
 import { AI_ERRORS, type AiErrorCode, type AiStatus } from '@shared/schemas.ts'
+import { undoDelete, undoWindow } from '@/components/toast-store'
+import i18n from '@/app/i18n'
 import { useAuth } from '@/features/auth/auth-context'
 import { env } from '@/lib/env'
 import { sseParser } from '@/lib/sse'
@@ -158,12 +160,18 @@ export function useDocuments() {
   })
 }
 
-/** The file stays in storage while the document exists; chunks go with the row (cascade). */
-export function useDeleteDocument() {
+/**
+ * The file stays in storage while the document exists; chunks go with the row (cascade). After the
+ * confirmation sheet the row leaves the list at once and the delete commits when "Dokument je
+ * obrisan · Poništi" ends (board GlobalnaStanja).
+ */
+export function useDeleteDocument({ undo = false } = {}) {
   const userId = useAuth().session?.user.id
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: async (doc: DocumentRow) => {
+      // The list's swipe row runs its own undo toast first.
+      if (undo) await undoWindow(i18n.t('owl.documents.deleted'), i18n.t('common.undo'))
       if (doc.storage_path) {
         const { error } = await supabase.storage.from('uploads').remove([doc.storage_path])
         if (error) throw error
@@ -171,6 +179,8 @@ export function useDeleteDocument() {
       const { error } = await supabase.from('documents').delete().eq('id', doc.id)
       if (error) throw error
     },
+    onMutate: (doc) => hideRow(queryClient, documentsKey(userId), doc.id),
+    onError: (_error, _doc, rollback) => rollback?.(),
     onSettled: () => queryClient.invalidateQueries({ queryKey: documentsKey(userId) }),
   })
 }
@@ -232,9 +242,27 @@ export function useDeleteConversation() {
   return useMutation({
     meta: { planInput: false },
     mutationFn: async (id: string) => {
+      await undoDelete()
       const { error } = await supabase.from('owl_conversations').delete().eq('id', id)
       if (error) throw error
     },
+    onMutate: (id) => hideRow(queryClient, conversationsKey(userId), id),
+    onError: (_error, _id, rollback) => rollback?.(),
     onSettled: () => queryClient.invalidateQueries({ queryKey: conversationsKey(userId) }),
   })
+}
+
+/** Hides a row from a cached list at once; the returned rollback brings it back (Poništi). */
+function hideRow(
+  queryClient: ReturnType<typeof useQueryClient>,
+  key: readonly unknown[],
+  id: string,
+) {
+  const before = queryClient.getQueryData<{ id: string }[]>(key)
+  if (before)
+    queryClient.setQueryData(
+      key,
+      before.filter((r) => r.id !== id),
+    )
+  return () => queryClient.setQueryData(key, before)
 }

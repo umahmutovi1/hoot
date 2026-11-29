@@ -94,7 +94,7 @@ export function AiAsk({
                 rows={6}
                 placeholder={t('recall.ai.pastePlaceholder')}
                 aria-label={t('recall.ai.paste')}
-                className="rounded-[18px] bg-white/70 p-3.5 text-[15px] leading-snug outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+                className="rounded-[18px] bg-raised p-3.5 text-[15px] leading-snug outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
               />
               <button
                 type="button"

@@ -1,10 +1,13 @@
 import { ScreenTitle } from '@/components/ScreenTitle'
 import { useState } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { format } from 'date-fns'
 import { CloseIcon, PlusIcon } from '@/components/icons'
 import { OfflineNotice } from '@/components/OfflineNotice'
+import { undoWindow } from '@/components/toast-store'
+import { useAuth } from '@/features/auth/auth-context'
 import { useOnline } from '@/features/owl/api'
 import { useSources } from '@/features/sources/api'
 import { statusLabel, STATUS_CHIP } from '@/features/sources/format'
@@ -49,7 +52,8 @@ function Detail({ data, saved }: { data: ActiveSession; saved: SessionUnitRow[] 
   const day = localDay(new Date(session.started_at), boundary)
   const [drafts, setDrafts] = useState<SegmentDraft[]>(() => toDrafts(segments, boundary.timeZone))
   const [dirty, setDirty] = useState(false)
-  const [confirm, setConfirm] = useState(false)
+  const queryClient = useQueryClient()
+  const userId = useAuth().session?.user.id
   const summary = summarize(session, segments, new Date(session.ended_at!))
   const result = fromDrafts(drafts, day, boundary.timeZone, session.id, segments)
 
@@ -75,10 +79,25 @@ function Detail({ data, saved }: { data: ActiveSession; saved: SessionUnitRow[] 
     setDirty(false)
   }
 
+  // Deleted at once with Poništi (decision, Sprint 19): hidden from the history while the toast
+  // lasts, written when it ends; the calibration is recomputed without it.
   const remove = async () => {
+    const key = ['session', 'list', userId]
+    const before = queryClient.getQueryData<{ id: string }[]>(key)
+    if (before)
+      queryClient.setQueryData(
+        key,
+        before.filter((x) => x.id !== session.id),
+      )
+    navigate('/sessions', { replace: true })
+    try {
+      await undoWindow(t('swipe.sessionDeleted'), t('common.undo'))
+    } catch {
+      queryClient.setQueryData(key, before)
+      return
+    }
     await writer.remove(session)
     if (session.origin === 'timer') needsRecalibration(session.subject_id)
-    navigate('/sessions', { replace: true })
   }
 
   const errorText =
@@ -277,35 +296,13 @@ function Detail({ data, saved }: { data: ActiveSession; saved: SessionUnitRow[] 
         </div>
       )}
 
-      {confirm ? (
-        <div className="flex flex-col gap-2 rounded-[20px] bg-warning-soft p-4">
-          <span className="text-sm text-warning-ink">{t('session.history.deleteConfirm')}</span>
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={() => setConfirm(false)}
-              className="h-11 flex-1 rounded-full surface text-sm font-semibold"
-            >
-              {t('common.cancel')}
-            </button>
-            <button
-              type="button"
-              onClick={remove}
-              className="h-11 flex-1 rounded-full bg-warning text-sm font-semibold text-white"
-            >
-              {t('session.history.delete')}
-            </button>
-          </div>
-        </div>
-      ) : (
-        <button
-          type="button"
-          onClick={() => setConfirm(true)}
-          className="h-12 rounded-full surface text-[15px] font-semibold text-warning"
-        >
-          {t('session.history.delete')}
-        </button>
-      )}
+      <button
+        type="button"
+        onClick={() => void remove()}
+        className="h-12 rounded-full surface text-[15px] font-semibold text-warning"
+      >
+        {t('session.history.delete')}
+      </button>
     </div>
   )
 }

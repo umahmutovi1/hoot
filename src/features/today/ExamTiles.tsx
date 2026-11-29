@@ -63,7 +63,7 @@ function ExamTile({ subject, at }: { subject: SubjectWithAssessments; at: string
         <span className="text-[22px] leading-tight font-semibold tabular-nums">
           {pct === null ? '—' : `${pct}%`}
         </span>
-        <span className="h-[5px] rounded-[3px] bg-white/65">
+        <span className="h-[5px] rounded-[3px] bg-raised/65">
           <span
             className={cn('block h-[5px] rounded-[3px]', palette.bar)}
             style={{ width: `${pct ?? 0}%` }}

@@ -291,7 +291,7 @@ function OnlyForm({
       </div>
       {pick ? (
         <>
-          <div className="flex flex-col gap-1 rounded-[20px] bg-white/70 px-4 py-3.5">
+          <div className="flex flex-col gap-1 rounded-[20px] bg-raised px-4 py-3.5">
             <span className="text-xs font-semibold text-ink-muted uppercase">
               {t('today.only.best')}
             </span>

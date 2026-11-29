@@ -11,6 +11,8 @@ interface PlanUiState {
   /** Goal id → deficit minutes the user accepted ("Prihvati rizik"). */
   accepted: Record<string, number>
   accept: (goalId: string, minutes: number) => void
+  /** Poništi on the "Prihvati rizik" toast. */
+  unaccept: (goalId: string) => void
   /** Total deficit per day (last 7), to see whether it grew since yesterday. */
   deficits: Record<string, number>
   recordDeficit: (day: string, minutes: number) => void
@@ -26,6 +28,10 @@ export const usePlanUi = create<PlanUiState>()(
       snooze: (key, until) => set((s) => ({ snoozed: { ...s.snoozed, [key]: until } })),
       accepted: {},
       accept: (goalId, minutes) => set((s) => ({ accepted: { ...s.accepted, [goalId]: minutes } })),
+      unaccept: (goalId) =>
+        set((s) => ({
+          accepted: Object.fromEntries(Object.entries(s.accepted).filter(([id]) => id !== goalId)),
+        })),
       deficits: {},
       recordDeficit: (day, minutes) =>
         set((s) => {

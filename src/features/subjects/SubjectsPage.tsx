@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { differenceInCalendarDays } from 'date-fns'
 import { EmptyCard } from '@/components/EmptyCard'
 import { ArchiveIcon, CalendarIcon, ChevronRightIcon, PlusIcon } from '@/components/icons'
-import { SwipeRow } from '@/components/SwipeRow'
+import { SwipeHint, SwipeRow } from '@/components/SwipeRow'
 import { useToast } from '@/components/toast-store'
 import { PageTitle } from '@/components/PageTitle'
 import { subjectTerm, useAcademicTerm, useAddAcademicYear } from '@/features/academic/api'
@@ -104,6 +104,7 @@ export function SubjectsPage() {
           // Without academic years the list stays flat.
           grouped.none.map((s) => card(s.subject))
         )}
+        {!isPending && subjects.length > 0 && <SwipeHint />}
         {!isPending && (
           <Link
             to="/subjects/new"

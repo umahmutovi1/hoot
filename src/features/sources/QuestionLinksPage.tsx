@@ -116,7 +116,7 @@ function Review({
                   aria-label={t(off ? 'links.restoreAria' : 'links.skipAria', {
                     label: q.label ?? q.title,
                   })}
-                  className="h-11 shrink-0 rounded-full bg-white/60 px-3.5 text-[13px] font-semibold text-brand"
+                  className="h-11 shrink-0 rounded-full bg-canvas px-3.5 text-[13px] font-semibold text-brand"
                 >
                   {t(off ? 'links.restore' : 'links.skip')}
                 </button>

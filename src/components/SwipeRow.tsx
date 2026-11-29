@@ -65,6 +65,11 @@ export function SwipeRow({
   const width = actions.length * BUTTON_PX
   const open = dx < 0
 
+  // Once a row has been swiped open, the "Povuci red ulijevo" hint is not shown again.
+  useEffect(() => {
+    if (open) markSwiped()
+  }, [open])
+
   // An open row closes when anything else is touched.
   useEffect(() => {
     if (!open) return
@@ -246,4 +251,28 @@ export function SwipeRow({
       </BottomSheet>
     </div>
   )
+}
+
+const SWIPED_KEY = 'hoot.swiped'
+
+function markSwiped() {
+  try {
+    localStorage.setItem(SWIPED_KEY, '1')
+  } catch {
+    // Storage blocked: the hint simply keeps showing.
+  }
+}
+
+/** "Povuci red ulijevo za radnje." under a list of swipe rows, until the first swipe. */
+export function SwipeHint() {
+  const { t } = useTranslation()
+  const [seen] = useState(() => {
+    try {
+      return localStorage.getItem(SWIPED_KEY) === '1'
+    } catch {
+      return false
+    }
+  })
+  if (seen) return null
+  return <p className="px-1 text-xs leading-[1.45] text-ink-muted">{t('swipe.hint')}</p>
 }

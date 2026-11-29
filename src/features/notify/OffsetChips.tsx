@@ -25,7 +25,7 @@ export function OffsetChips({
             }
             className={cn(
               'tap flex h-[38px] min-w-11 items-center justify-center rounded-full px-3 text-[13px] font-semibold',
-              on ? 'bg-ink text-white' : 'bg-white/50 text-ink',
+              on ? 'bg-ink text-white' : 'bg-canvas text-ink',
             )}
           >
             {t(`notify.offset.${o}`)}

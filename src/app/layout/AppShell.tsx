@@ -11,6 +11,7 @@ import { SearchPanel } from '@/features/search/SearchPanel'
 import { LocaleSync } from '@/features/settings/LocaleSync'
 import { ThemeSync } from '@/features/settings/ThemeSync'
 import { BottomNav } from './BottomNav'
+import { SyncBanner } from '../SyncBanner'
 import { HeaderSlotProvider, ScreenHeader } from './ScreenHeader'
 
 /**
@@ -32,6 +33,7 @@ export function AppShell() {
           className="fixed inset-x-0 top-0 z-40 h-[env(safe-area-inset-top)] bg-brand"
         />
         <ScreenHeader onSearch={() => setSearching(true)} slotRef={setSlot} />
+        <SyncBanner />
         <ContinueOnboarding />
         <Outlet />
         <BottomNav />

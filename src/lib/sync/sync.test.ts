@@ -125,6 +125,20 @@ describe('SyncQueue', () => {
     expect(rows.find((r) => r.id === 'good')!.pending).toBe(false)
   })
 
+  it('sends parked ops again on retry, and parks them again if still rejected', async () => {
+    server.reject = (op) => op.kind === 'upsert' && op.rows[0]!.id === 'bad'
+    await queue.enqueue(session('bad'))
+    await queue.flush()
+    expect(await queue.failedCount()).toBe(1)
+    expect(await queue.retryFailed()).toBe(1)
+    expect(await queue.failedCount()).toBe(1)
+    server.reject = null
+    expect(await queue.retryFailed()).toBe(1)
+    expect(await queue.failedCount()).toBe(0)
+    expect([...server.table('study_sessions').keys()]).toEqual(['bad'])
+    expect((await db.rows.toArray())[0]!.pending).toBe(false)
+  })
+
   it('applies updates and deletes to the mirror', async () => {
     server.offline = true
     await queue.enqueue(session('a'), {

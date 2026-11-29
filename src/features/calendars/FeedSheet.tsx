@@ -90,7 +90,7 @@ function NewFeedForm({ onDone }: { onDone: () => void }) {
             onClick={() => setService(s)}
             className={cn(
               'h-11 rounded-full px-4 text-[13px] font-semibold',
-              service === s ? 'bg-ink text-white' : 'bg-white/50 text-ink',
+              service === s ? 'bg-ink text-white' : 'bg-canvas text-ink',
             )}
           >
             {t(`feeds.service.${s}`)}
@@ -149,7 +149,6 @@ function EditFeedForm({ feed, onDone }: { feed: FeedRow; onDone: () => void }) {
   const remove = useDeleteFeed()
   const [title, setTitle] = useState(feed.title)
   const [url, setUrl] = useState('')
-  const [confirm, setConfirm] = useState(false)
 
   const save = () => {
     const patch: Parameters<typeof update.mutate>[0]['patch'] = {}
@@ -182,7 +181,7 @@ function EditFeedForm({ feed, onDone }: { feed: FeedRow; onDone: () => void }) {
               onClick={() => feed.kind !== k && update.mutate({ id: feed.id, patch: { kind: k } })}
               className={cn(
                 'h-11 rounded-full px-4 text-[13px] font-semibold',
-                feed.kind === k ? 'bg-ink text-white' : 'bg-white/50 text-ink',
+                feed.kind === k ? 'bg-ink text-white' : 'bg-canvas text-ink',
               )}
             >
               {t(`feeds.kind.${k}`)}
@@ -226,38 +225,16 @@ function EditFeedForm({ feed, onDone }: { feed: FeedRow; onDone: () => void }) {
       >
         {t('common.save')}
       </button>
-      {confirm ? (
-        <div className="flex flex-col gap-2 rounded-[20px] bg-warning-soft p-4">
-          <span className="text-sm text-warning-ink">{t('feeds.removeConfirm')}</span>
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={() => setConfirm(false)}
-              className="h-11 flex-1 rounded-full surface text-sm font-semibold"
-            >
-              {t('common.cancel')}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                remove.mutate(feed.id)
-                onDone()
-              }}
-              className="h-11 flex-1 rounded-full bg-warning text-sm font-semibold text-white"
-            >
-              {t('feeds.remove')}
-            </button>
-          </div>
-        </div>
-      ) : (
-        <button
-          type="button"
-          onClick={() => setConfirm(true)}
-          className="h-12 rounded-full bg-canvas text-[15px] font-semibold text-danger"
-        >
-          {t('feeds.remove')}
-        </button>
-      )}
+      <button
+        type="button"
+        onClick={() => {
+          remove.mutate(feed.id)
+          onDone()
+        }}
+        className="h-12 rounded-full bg-canvas text-[15px] font-semibold text-danger"
+      >
+        {t('feeds.remove')}
+      </button>
     </div>
   )
 }

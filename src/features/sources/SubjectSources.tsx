@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArchiveIcon } from '@/components/icons'
-import { SwipeRow } from '@/components/SwipeRow'
+import { SwipeHint, SwipeRow } from '@/components/SwipeRow'
 import { useToast } from '@/components/toast-store'
 import { useArchiveSource, useArchivedSources } from './api'
 import { leavesOf, levelMinutes } from '@/lib/progress'
@@ -66,6 +66,7 @@ export function SubjectSources({
             </SwipeRow>
           ))
       )}
+      {materials.length > 0 && <SwipeHint />}
       <ArchivedSources subjectId={subjectId} />
     </>
   )

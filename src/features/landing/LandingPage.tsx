@@ -196,7 +196,7 @@ function DaySection() {
           >
             <div className="flex items-center justify-between">
               <span className={cn('text-[13px] font-bold', c.muted)}>{c.head}</span>
-              <span className="flex h-[26px] items-center rounded-[13px] bg-white/18 px-2.5 text-xs font-bold tabular-nums">
+              <span className="flex h-[26px] items-center rounded-[13px] bg-ground/18 px-2.5 text-xs font-bold tabular-nums">
                 {t('landing.day.minutes', { n: c.min })}
               </span>
             </div>

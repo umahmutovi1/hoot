@@ -381,7 +381,7 @@ function ExamForm({
                     onClick={() => applyPeriod(p)}
                     className={cn(
                       'flex min-h-12 items-center justify-between gap-3 rounded-[16px] px-4 py-2 text-left',
-                      examPeriodId === p.id ? 'bg-ink text-white' : 'bg-white/50',
+                      examPeriodId === p.id ? 'bg-ink text-white' : 'bg-canvas',
                     )}
                   >
                     <span className="text-sm font-semibold">{p.title}</span>

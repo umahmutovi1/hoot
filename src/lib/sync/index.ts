@@ -230,6 +230,19 @@ export class SyncQueue {
     return (await this.db.queue.toArray()).filter((q) => q.failed).length
   }
 
+  /**
+   * "Pokušaj ponovo" on the sync banner: parked ops go back in line and are sent again in their
+   * order. Returns how many were parked.
+   */
+  async retryFailed(): Promise<number> {
+    const parked = (await this.db.queue.toArray()).filter((q) => q.failed)
+    for (const q of parked)
+      await this.db.queue.update(q.seq!, { failed: false, attempts: 0, nextAttemptAt: this.now() })
+    this.emit()
+    await this.flush()
+    return parked.length
+  }
+
   /** Ops waiting to be sent (not counting parked failures). */
   async pendingCount(): Promise<number> {
     return (await this.db.queue.toArray()).filter((q) => !q.failed).length

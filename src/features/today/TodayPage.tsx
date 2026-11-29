@@ -324,7 +324,7 @@ function WhyToday({ plan }: { plan: PlanToday }) {
   return (
     <Link
       to="/chat"
-      className="mt-2.5 flex items-start gap-2.5 rounded-[20px] bg-white/28 px-3.5 py-3 text-ink"
+      className="mt-2.5 flex items-start gap-2.5 rounded-[20px] bg-raised/28 px-3.5 py-3 text-ink"
     >
       <SparkleIcon size={16} className="mt-px shrink-0 text-brand-accent" />
       <span className="flex-1 text-[13px] leading-[1.4] text-ink-secondary">
