@@ -342,7 +342,7 @@ export function parseTable(
         ...p,
         day_from: p.day_from === null ? days[0] : Math.min(p.day_from, days[0]),
         day_to: Math.max(p.day_to ?? 0, days[1]),
-        quote: cell(row, 'day'),
+        quote: `${header[cols.get('day')!]?.trim() ?? ''} ${cell(row, 'day')}`.trim(),
       }
     } else if (week)
       current.pace = { ...current.pace, week: Number(week[0]), quote: cell(row, 'week') }
@@ -391,6 +391,14 @@ export function parseIcsPlan(
   opts: { subjectName: string; title: string; timeZone: string; from: Date; to: Date },
 ): StudyPlanDraft {
   const events = parseIcs(ics, { from: opts.from, to: opts.to, timeZone: opts.timeZone })
+  return draftFromEvents(events, opts)
+}
+
+/** Calendar events (an `.ics` file, or study slots from a connected calendar) → a draft. */
+export function draftFromEvents(
+  events: { startsAt: Date; endsAt: Date; allDay: boolean; title?: string | null }[],
+  opts: { subjectName: string; title: string; timeZone: string },
+): StudyPlanDraft {
   const modules: StudyModule[] = []
   const slots: StudySlot[] = []
   const anchors: StudyAnchor[] = []

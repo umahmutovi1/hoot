@@ -2202,7 +2202,8 @@
       "examDefault": "Midterm 1",
       "when": "When?",
       "fromCalendar": "From the calendar",
-      "exactDate": "Exact date"
+      "exactDate": "Exact date",
+      "ownPlan": "I have my own plan"
     },
     "week": {
       "title": "Your week",
@@ -2843,6 +2844,11 @@
         "title": "Faculty and year",
         "sub": "Settings › General · faculty, program, academic years",
         "syn": "faculty, university, program, year of study, semester, academic year"
+      },
+      "importPlan": {
+        "title": "Import a plan",
+        "sub": "Plan › Import a plan",
+        "syn": "ready-made plan, course plan, table, excel, csv, ics, modules, chatgpt"
       }
     }
   },
@@ -3556,5 +3562,108 @@
     "failed": "Couldn’t turn it into text. Check your connection (the model downloads the first time) and try again.",
     "again": "Again",
     "speakNow": "Speak, then tap Done."
+  },
+  "planImport": {
+    "title": "Import a plan",
+    "defaultSubject": "My plan",
+    "start": {
+      "sub": "PDF, table, .ics or calendar",
+      "lead": "Hoot takes what to learn from your plan and works out when you study. You pin the slots you want to keep in the next step.",
+      "subject": "Which subject or exam is it for?",
+      "subjectPlaceholder": "e.g. Professional exam",
+      "document": "Document",
+      "documentSub": "PDF, Word or image: the assistant reads it",
+      "file": "Calendar or table file",
+      "fileSub": ".ics, .csv or text",
+      "paste": "Paste a table",
+      "pasteSub": "From Excel, Google Sheets, Notion or ChatGPT. The first row names the columns (Module, Task, Hours, Date…).",
+      "pastePlaceholder": "Module | Task | Hours | Day\nModule 1 | Notes 1.1–1.4 | 3 | 1–2",
+      "read": "Read the table",
+      "unclear": "I can't find a module or task column. The assistant can read a table without clear columns too.",
+      "askAssistant": "Let the assistant read it",
+      "emptyIcs": "The file has no slots in the next year.",
+      "badIcs": "I can't read this file as a calendar (.ics)."
+    },
+    "subjectKnown": "You already have this subject",
+    "subjectNew": "New subject",
+    "examOn": "{{title}} {{date}}",
+    "merged": "Linked",
+    "noExam": "The plan has no exam date. The modules are saved and enter your plan once you add an exam to the subject.",
+    "oneDay": "1 day = {{time}}",
+    "oneDayPlan": "(from the plan)",
+    "oneDayYours": "(your daily maximum)",
+    "oneDayLabel": "How long 1 day is",
+    "modules": "Modules · in the plan's order",
+    "dueBy": "by {{date}}",
+    "noBudget": "no time in the plan",
+    "kind": {
+      "reading": "Reading",
+      "video": "Video",
+      "test": "Test",
+      "questions": "Questions",
+      "other": "Other"
+    },
+    "estimated": "“~” is an estimate: the plan only gives time for the module, so Hoot splits it by task type and learns from the timer.",
+    "archived_one": "{{count}} module from the earlier import is no longer in the plan: it is archived and your progress stays.",
+    "archived_other": "{{count}} modules from the earlier import are no longer in the plan: they are archived and your progress stays.",
+    "anchors": "Fixed dates",
+    "fixed": "Fixed",
+    "nextSlots": "Next: your slots ({{count}})",
+    "drop": "Discard import",
+    "saved_one": "Plan imported: {{count}} module. Your schedule is being recalculated.",
+    "saved_other": "Plan imported: {{count}} modules. Your schedule is being recalculated.",
+    "slots": {
+      "title": "Your slots",
+      "sub_one": "{{count}} slot from the plan",
+      "sub_other": "{{count}} slots from the plan",
+      "keep": "Keep my slots",
+      "keepSub": "They all stay fixed; replanning never moves them.",
+      "hoot": "Let Hoot schedule it",
+      "hootSub": "Hoot fits studying into your availability and aims at the plan's dates.",
+      "recommended": "Recommended",
+      "overClass_one": "{{count}} slot overlaps a class",
+      "overClass_other": "{{count}} slots overlap classes",
+      "overBusy_one": "{{count}} slot is in busy time",
+      "overBusy_other": "{{count}} slots are in busy time",
+      "outside_one": "{{count}} slot is outside your availability",
+      "outside_other": "{{count}} slots are outside your availability",
+      "clash_one": "{{count}} slot overlaps another",
+      "clash_other": "{{count}} slots overlap each other",
+      "short": "{{time}} short before {{date}}",
+      "view": "View",
+      "mine": "My slots",
+      "hootView": "Hoot schedule",
+      "diff": "Kept {{kept}} · moved {{moved}} · added {{added}}",
+      "mineHint": "Your slots as in the plan; a pin means fixed.",
+      "slot": "Slot",
+      "warnClass": "Overlaps a class",
+      "warnBusy": "Overlaps busy time",
+      "movedTo": "Hoot: {{when}}",
+      "pin": "Pin the slot at {{time}}",
+      "unpin": "Unpin the slot at {{time}}",
+      "pinHint": "A pinned slot becomes your block: replanning never moves or deletes it. Hoot schedules the work of unpinned slots by their date.",
+      "back": "Back to the content"
+    },
+    "pace": {
+      "behind_one": "{{count}} day behind the original plan",
+      "behind_other": "{{count}} days behind the original plan",
+      "ahead_one": "{{count}} day ahead of the plan",
+      "ahead_other": "{{count}} days ahead of the plan",
+      "where": "The plan has {{planned}} today; you're on {{current}}.",
+      "spread": "The backlog is spread until {{day}}.",
+      "catchUp": "Add a catch-up day",
+      "ok": "OK",
+      "added": "Added {{minutes}} min a day until {{day}}."
+    },
+    "calendar": {
+      "title_one": "I found {{count}} study slot in your calendar",
+      "title_other": "I found {{count}} study slots in your calendar",
+      "sub_one": "“{{title}}” and {{count}} more. They aren't busy time: you can import them as your own slots.",
+      "sub_other": "“{{title}}” and {{count}} more. They aren't busy time: you can import them as your own slots.",
+      "sub_zero": "“{{title}}”. It isn't busy time: you can import it as your own slot.",
+      "planTitle": "Slots from your calendar",
+      "review": "Review",
+      "later": "Later"
+    }
   }
 }

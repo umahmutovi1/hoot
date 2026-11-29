@@ -37,6 +37,8 @@ import { useActiveSession } from '@/features/session/api'
 import { GainedCard } from './GainedCard'
 import { useGainedCard } from './useGainedCard'
 import { ResultPromptCard } from './ResultPromptCard'
+import { PaceCard, StudySlotsCard } from '@/features/planImport/cards'
+import { usePaceCard, useStudySlots } from '@/features/planImport/useImportCards'
 import { useAwaitingResults } from './useAwaitingResults'
 import { SectionBoundary } from '@/components/SectionBoundary'
 import { DayOffCard, NextCard } from './NextCard'
@@ -256,8 +258,11 @@ function ActionCards({ plan }: { plan: PlanToday }) {
   const moodle = useDeadlineProposals()
   const fromCalendar = useCalendarProposals()
   const awaitingResult = useAwaitingResults(plan.today).length > 0
+  const pace = usePaceCard(plan.today)
+  const studySlots = useStudySlots(plan.today).length > 0
   const cards = [
     ...(awaitingResult ? [<ResultPromptCard key="result" today={plan.today} />] : []),
+    ...(pace ? [<PaceCard key="pace" data={pace} today={plan.today} />] : []),
     ...urgent.map((s) => <SuggestionCard key={s.key} suggestion={s} />),
     ...(gained ? [<GainedCard key="gained" plan={plan} />] : []),
     ...lectures.pending.map((l) => (
@@ -278,6 +283,7 @@ function ActionCards({ plan }: { plan: PlanToday }) {
           />,
         ]
       : []),
+    ...(studySlots ? [<StudySlotsCard key="study-slots" today={plan.today} />] : []),
     ...rest.map((s) => <SuggestionCard key={s.key} suggestion={s} />),
   ]
   if (cards.length === 0) return null

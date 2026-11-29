@@ -871,6 +871,8 @@ export function useSaveBlock() {
           day_load_min: previous?.day_load_min ?? null,
           days_to_goal: previous?.days_to_goal ?? null,
           demand: previous?.demand ?? null,
+          import_id: previous?.import_id ?? null,
+          import_label: previous?.import_label ?? null,
           user_id: userId!,
           created_at: previous?.created_at ?? now,
           updated_at: now,

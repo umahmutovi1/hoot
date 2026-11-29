@@ -1,5 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import { usePlanImport } from '@/features/planImport/store'
+import type { StudyPlanDraft } from '@/lib/import/studyPlan'
 import { goBack } from '@/app/navigation'
 import { useTranslation } from 'react-i18next'
 import { ScreenTitle } from '@/components/ScreenTitle'
@@ -51,6 +53,8 @@ export function ImportReviewPage() {
   const owl = useOwl()
   const [today] = useState(() => localDay(new Date()))
 
+  // A study plan has its own review (Sprint 19).
+  if (proposal?.studyPlan) return <ToStudyPlan draft={proposal.studyPlan} />
   if (!proposal || !id) {
     return (
       <div className="flex flex-col gap-4">
@@ -405,4 +409,14 @@ function DateField(props: {
       />
     </label>
   )
+}
+
+function ToStudyPlan({ draft }: { draft: StudyPlanDraft }) {
+  const navigate = useNavigate()
+  const start = usePlanImport((s) => s.start)
+  useEffect(() => {
+    start(draft, 'document')
+    navigate('/plan/import', { replace: true })
+  }, [draft, start, navigate])
+  return null
 }

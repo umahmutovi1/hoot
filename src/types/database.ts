@@ -1362,6 +1362,8 @@ export type Database = {
           deadline_id: string | null
           demand: number | null
           id: string
+          import_id: string | null
+          import_label: string | null
           kind: Database["public"]["Enums"]["block_kind"]
           on_date: string
           origin: Database["public"]["Enums"]["assigned_by"]
@@ -1386,6 +1388,8 @@ export type Database = {
           deadline_id?: string | null
           demand?: number | null
           id?: string
+          import_id?: string | null
+          import_label?: string | null
           kind?: Database["public"]["Enums"]["block_kind"]
           on_date: string
           origin?: Database["public"]["Enums"]["assigned_by"]
@@ -1410,6 +1414,8 @@ export type Database = {
           deadline_id?: string | null
           demand?: number | null
           id?: string
+          import_id?: string | null
+          import_label?: string | null
           kind?: Database["public"]["Enums"]["block_kind"]
           on_date?: string
           origin?: Database["public"]["Enums"]["assigned_by"]
@@ -1442,6 +1448,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "plan_blocks_import_id_fkey"
+            columns: ["import_id"]
+            isOneToOne: false
+            referencedRelation: "plan_imports"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "plan_blocks_plan_run_id_fkey"
             columns: ["plan_run_id"]
             isOneToOne: false
@@ -1450,6 +1463,53 @@ export type Database = {
           },
           {
             foreignKeyName: "plan_blocks_subject_id_fkey"
+            columns: ["subject_id"]
+            isOneToOne: false
+            referencedRelation: "subjects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      plan_imports: {
+        Row: {
+          created_at: string
+          day_minutes: number
+          id: string
+          origin: string
+          pace: Json
+          starts_on: string | null
+          subject_id: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          day_minutes: number
+          id: string
+          origin: string
+          pace?: Json
+          starts_on?: string | null
+          subject_id: string
+          title: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          day_minutes?: number
+          id?: string
+          origin?: string
+          pace?: Json
+          starts_on?: string | null
+          subject_id?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "plan_imports_subject_id_fkey"
             columns: ["subject_id"]
             isOneToOne: false
             referencedRelation: "subjects"
@@ -2031,9 +2091,12 @@ export type Database = {
           base_min_per_unit: number
           created_at: string
           drive_file_id: string | null
+          due_on: string | null
           external_url: string | null
           file_name: string | null
           id: string
+          import_id: string | null
+          import_order: number | null
           is_rough: boolean
           kind: Database["public"]["Enums"]["source_kind"]
           learned_min_per_unit: number | null
@@ -2054,9 +2117,12 @@ export type Database = {
           base_min_per_unit: number
           created_at?: string
           drive_file_id?: string | null
+          due_on?: string | null
           external_url?: string | null
           file_name?: string | null
           id?: string
+          import_id?: string | null
+          import_order?: number | null
           is_rough?: boolean
           kind: Database["public"]["Enums"]["source_kind"]
           learned_min_per_unit?: number | null
@@ -2077,9 +2143,12 @@ export type Database = {
           base_min_per_unit?: number
           created_at?: string
           drive_file_id?: string | null
+          due_on?: string | null
           external_url?: string | null
           file_name?: string | null
           id?: string
+          import_id?: string | null
+          import_order?: number | null
           is_rough?: boolean
           kind?: Database["public"]["Enums"]["source_kind"]
           learned_min_per_unit?: number | null
@@ -2095,6 +2164,13 @@ export type Database = {
           weight?: number | null
         }
         Relationships: [
+          {
+            foreignKeyName: "sources_import_id_fkey"
+            columns: ["import_id"]
+            isOneToOne: false
+            referencedRelation: "plan_imports"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "sources_subject_id_fkey"
             columns: ["subject_id"]
@@ -2571,6 +2647,8 @@ export type Database = {
           completed_at: string | null
           confidence: number | null
           created_at: string
+          due_on: string | null
+          est_by: Database["public"]["Enums"]["assigned_by"] | null
           est_minutes: number | null
           fsrs_difficulty: number | null
           fsrs_lapses: number
@@ -2608,6 +2686,8 @@ export type Database = {
           completed_at?: string | null
           confidence?: number | null
           created_at?: string
+          due_on?: string | null
+          est_by?: Database["public"]["Enums"]["assigned_by"] | null
           est_minutes?: number | null
           fsrs_difficulty?: number | null
           fsrs_lapses?: number
@@ -2645,6 +2725,8 @@ export type Database = {
           completed_at?: string | null
           confidence?: number | null
           created_at?: string
+          due_on?: string | null
+          est_by?: Database["public"]["Enums"]["assigned_by"] | null
           est_minutes?: number | null
           fsrs_difficulty?: number | null
           fsrs_lapses?: number

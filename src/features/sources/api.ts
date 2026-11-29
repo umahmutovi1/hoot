@@ -376,6 +376,8 @@ function emptyUnit(meta: { user_id: string; created_at: string; updated_at: stri
     read_amount: null,
     use_summary: false,
     read_via: null,
+    due_on: null,
+    est_by: null,
   } satisfies Omit<Unit, 'id' | 'source_id' | 'kind' | 'position' | 'title'>
 }
 

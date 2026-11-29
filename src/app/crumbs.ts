@@ -42,6 +42,7 @@ export function crumbsFor(pathname: string, t: TFunction, names: CrumbNames): Cr
         return [plan, { label: t('availability.title'), to: '/plan/availability' }]
       if (second === 'timetable')
         return [plan, { label: t('menu.timetable'), to: '/plan/timetable' }]
+      if (second === 'import') return [plan, { label: t('planImport.title'), to: '/plan/import' }]
       return []
     case 'chat':
       if (second === 'history') return [chat, { label: t('owl.history.short'), to: pathname }]
