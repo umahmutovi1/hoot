@@ -49,6 +49,10 @@ export function toAssessmentRow(
     entry_min_points: form.entryMinPoints,
     retake_of: form.kind === 'makeup' ? form.retakeOf : null,
     ...(form.eveReserved !== undefined ? { eve_reserved: form.eveReserved } : {}),
+    // "Položila" also marks the exam passed (PRD "Kako je prošla?").
+    ...(form.outcome !== undefined
+      ? { outcome: form.outcome, ...(form.outcome === 'passed' ? { passed: true } : {}) }
+      : {}),
   }
 }
 

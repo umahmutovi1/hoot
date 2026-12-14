@@ -274,7 +274,7 @@ export async function createRoughSource({ subjectId, size, title, partTitle }: R
   }))
   const { error: uError } = await supabase.from('units').insert(units)
   if (uError) throw uError
-  return id
+  return { id, unitIds: units.map((u) => u.id) }
 }
 
 /**
@@ -417,6 +417,46 @@ export function useUpdateUnit(subjectId: string | undefined) {
       ),
     onError: (_error, _vars, rollback) => rollback?.(),
     onSettled: () => queryClient.invalidateQueries({ queryKey: sourcesKey(userId, subjectId) }),
+  })
+}
+
+/** Unit patches; units with the same patch go in one update. */
+export async function updateUnits(patches: ({ id: string } & UnitPatch)[]) {
+  const groups = new Map<string, { patch: UnitPatch; ids: string[] }>()
+  for (const { id, ...patch } of patches) {
+    const key = JSON.stringify(patch)
+    const group = groups.get(key) ?? { patch, ids: [] }
+    group.ids.push(id)
+    groups.set(key, group)
+  }
+  for (const { patch, ids } of groups.values()) {
+    const { error } = await supabase.from('units').update(patch).in('id', ids)
+    if (error) throw error
+  }
+}
+
+/**
+ * Several unit patches at once ("Dokle si stigla?"): units with the same patch go in one update.
+ */
+export function useUpdateUnits(subjectId: string | undefined) {
+  const userId = useUserId()
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: updateUnits,
+    onMutate: (patches) => {
+      const byId = new Map(patches.map(({ id, ...patch }) => [id, patch]))
+      return patchList<SourceWithUnits>(queryClient, sourcesKey(userId, subjectId), (list) =>
+        list.map((s) => ({
+          ...s,
+          units: s.units.map((u) => (byId.has(u.id) ? { ...u, ...byId.get(u.id) } : u)),
+        })),
+      )
+    },
+    onError: (_error, _vars, rollback) => rollback?.(),
+    onSettled: () => {
+      void queryClient.invalidateQueries({ queryKey: sourcesKey(userId, subjectId) })
+      void queryClient.invalidateQueries({ queryKey: ['plan', userId, 'sources'] })
+    },
   })
 }
 

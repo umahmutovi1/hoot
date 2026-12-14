@@ -217,16 +217,32 @@
         "normal": "Today's plan is back to usual"
       }
     },
-    "result": {
-      "title": "How did the exam go?",
-      "sub": "{{subject}} · {{exam}}. Add the result so Hoot knows where you stand.",
-      "enter": "Add result",
-      "later": "Later"
-    },
     "progress": {
       "title": "Progress",
       "range": "{{low}}–{{high}}% of the material by the exam",
       "rangeOne": "about {{pct}}% of the material by the exam"
+    },
+    "outcome": {
+      "title": "How did it go?",
+      "sub": "{{subject}} · {{exam}}, {{day}}. Its material is already out of the plan.",
+      "pass": "Passed",
+      "fail": "Didn't pass",
+      "wait": "Don't know yet",
+      "points": "Enter points",
+      "passed": "Nice. {{exam}}: passed.",
+      "failed": "Noted. The material stays out of the plan.",
+      "failedNext": "{{exam}} is in the plan.",
+      "failedChoose": "Noted. Pick the makeup or the integral exam.",
+      "later": "I'll ask again on {{day}}."
+    },
+    "attempt": {
+      "title": "Makeup or integral exam?",
+      "sub": "{{subject}} · {{exam}} didn't pass. Which one are you taking?",
+      "makeup": "Material of the exam it repeats",
+      "makeupScope": "Material: {{exam}}",
+      "integralScope": "All material, instead of the partials",
+      "default": "Until you pick, the plan prepares for: {{exam}} (it's sooner).",
+      "saved": "{{exam}} is in the plan."
     }
   },
   "plan": {
@@ -438,7 +454,13 @@
       "usePeriodsTitle": "Dates not known yet?",
       "usePeriodsBody": "Use the academic calendar: partials get the partial exam weeks, final and make-up exams their periods.",
       "inPeriod": "in: {{title}}",
-      "inPeriodOption": "In: {{title}}"
+      "inPeriodOption": "In: {{title}}",
+      "outcomeLabel": "How it went: {{exam}}",
+      "outcomeHint": {
+        "passed": "This exam's material is out of the plan.",
+        "failed": "The plan prepares for the makeup or the integral exam, if you add them.",
+        "unknown": "The material is out of the plan; Today asks tomorrow how it went."
+      }
     },
     "detail": {
       "edit": "Edit subject",
@@ -3664,6 +3686,29 @@
       "planTitle": "Slots from your calendar",
       "review": "Review",
       "later": "Later"
+    }
+  },
+  "caughtUp": {
+    "title": "How far have you got?",
+    "sub": "Tap the last thing you covered.",
+    "subWeek": "Teaching is in week {{week}}. Tap the last thing you covered.",
+    "rough": {
+      "none": "Nothing",
+      "quarter": "A quarter",
+      "half": "Half",
+      "most": "Most"
+    },
+    "behindNote": "I don't ask about material of exams behind you.",
+    "next": "Next",
+    "nothing": "Nothing yet",
+    "ask": {
+      "title": "How well do you know it?",
+      "count_one": "{{count}} unit",
+      "count_other": "{{count}} units",
+      "read": "I've read it",
+      "readSub": "The plan counts a second pass, about 40% of the reading time.",
+      "know": "I know it",
+      "knowSub": "Only checks, spread until the exam."
     }
   }
 }

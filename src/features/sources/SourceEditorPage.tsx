@@ -4,6 +4,7 @@ import { useMemo, useState, type ReactNode } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { caughtUpPath, useCaughtUpAsked } from './useCaughtUp'
 import { useTranslation } from 'react-i18next'
 import {
   ArchiveIcon,
@@ -105,6 +106,7 @@ function SourceEditor({
   const navigate = useNavigate()
   const save = useSaveOutline()
   const isEdit = Boolean(source)
+  const caughtUpAsked = useCaughtUpAsked()
   const existing = useMemo(() => (source ? activeUnits(source) : []), [source])
   const [params] = useSearchParams()
   // Syllabus books picked in "Koje od ovoga koristiš?" (`?books=2,0`), opened one after another,
@@ -269,14 +271,15 @@ function SourceEditor({
     // Questions go on to their chapter links (AI suggestions for review), then the exam scope.
     const linkable =
       measure === 'questions' && aiReady && merge.units.some((u) => u.status !== 'unchanged')
-    navigate(
-      linkable
-        ? `/subjects/${subject.id}/sources/${values.id}/links`
-        : splitByExam
-          ? `/subjects/${subject.id}/scope?source=${values.id}`
-          : `/subjects/${subject.id}/sources/${values.id}`,
-      { replace: true },
-    )
+    const to = linkable
+      ? `/subjects/${subject.id}/sources/${values.id}/links`
+      : splitByExam
+        ? `/subjects/${subject.id}/scope?source=${values.id}`
+        : `/subjects/${subject.id}/sources/${values.id}`
+    // A new source in the middle of the semester: "Dokle si stigla?" first (Sprint 20).
+    navigate(!isEdit && caughtUpAsked(subject.assessments) ? caughtUpPath(subject.id, to) : to, {
+      replace: true,
+    })
   }
 
   const roughSheet = (
