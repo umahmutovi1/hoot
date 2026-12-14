@@ -13,7 +13,7 @@ import { energyFactors, type EnergyFactors } from '@/lib/energy'
 import type { LearnedRate } from '@/lib/estimates/calibration'
 import { summaryMinutes } from '@/lib/estimates/summary'
 import { questionsByChapter } from '@/lib/questions/links'
-import { project, retakeStatus } from '@/lib/grades'
+import { activeExamIds, project } from '@/lib/grades'
 import {
   coveredLeaves,
   paceActions,
@@ -55,7 +55,7 @@ import {
   type AssessmentUnit,
   type SourceWithUnits,
 } from '@/features/sources/model'
-import { gradeItemsOf, gradeSubjectOf } from '@/features/subjects/grades'
+import { attemptExam, gradeItemsOf, gradeSubjectOf } from '@/features/subjects/grades'
 import type { Assessment, Deadline, SubjectWithAssessments } from '@/features/subjects/model'
 import type { LectureLogRow } from '@/features/schedule/model'
 import { parseCustomPresets } from '@/features/session/presets'
@@ -157,25 +157,28 @@ export interface BuiltState {
   behind: SubjectBehindInput[]
 }
 
-/** A contingent exam enters the plan once it is needed (PRD "samo ako zatreba"). */
+/**
+ * Exams the plan prepares for: regular ones until passed, contingent ones ("samo ako zatreba")
+ * once needed or chosen (`activeExamIds()` in `src/lib/grades/`).
+ */
+export function activeExamsOf(
+  subject: SubjectWithAssessments,
+  today: LocalDate,
+  boundary: DayBoundary,
+): Set<string> {
+  return activeExamIds(subject.assessments.map(attemptExam), {
+    today,
+    dayOf: (at) => localDay(new Date(at), { ...boundary, dayStartMin: 0 }),
+  })
+}
+
 export function isActiveExam(
   exam: Assessment,
   subject: SubjectWithAssessments,
-  deadlines: Deadline[],
+  today: LocalDate,
+  boundary: DayBoundary,
 ) {
-  if (exam.passed) return false
-  if (!exam.contingent) return true
-  const items = gradeItemsOf(subject, deadlines)
-  const item = items.find((i) => i.id === exam.id)!
-  if (exam.retake_of) return retakeStatus(item, items) === 'needed'
-  // An integral exam is needed once a regular exam of the subject has a result and is not passed.
-  return subject.assessments.some(
-    (a) =>
-      !a.contingent &&
-      !a.passed &&
-      (a.result_points !== null || a.result_annulled) &&
-      a.id !== exam.id,
-  )
+  return activeExamsOf(subject, today, boundary).has(exam.id)
 }
 
 /** Local date of an exam (its earliest day) in the user's zone. */
@@ -402,8 +405,9 @@ export function buildPlanState(
   const subjectOfUnit = new Map(units.map((u) => [u.id, u.subjectId]))
   let lastGoal = today
   for (const subject of subjects) {
+    const active = activeExamsOf(subject, today, boundary)
     const exams = subject.assessments
-      .filter((a) => isActiveExam(a, subject, input.deadlines))
+      .filter((a) => active.has(a.id))
       .map((a) => ({ a, on: examDate(a, boundary) }))
       .filter((x) => x.on > today)
       .sort((x, y) => (x.on < y.on ? -1 : x.on > y.on ? 1 : x.a.id.localeCompare(y.a.id)))

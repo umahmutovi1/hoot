@@ -435,6 +435,37 @@ describe('buildPlanState', () => {
     )
   })
 
+  it('exam outcome and activation are scheduler inputs (goals and input hash)', () => {
+    const plain = buildPlanState(inputs(), { now: NOW, boundary })
+    const passed = inputs()
+    passed.subjects[0]!.assessments[0] = {
+      ...passed.subjects[0]!.assessments[0]!,
+      outcome: 'passed',
+    }
+    const built = buildPlanState(passed, { now: NOW, boundary })
+    expect(built.state.goals.some((g) => g.id === 'e1')).toBe(false)
+    expect(inputHash(built.state)).not.toBe(inputHash(plain.state))
+
+    const withIntegral = (activated: boolean | null) => {
+      const x = inputs()
+      x.subjects[0]!.assessments.push(
+        assessmentRow({
+          id: 'int',
+          subject_id: 's',
+          kind: 'integral',
+          scope_all: true,
+          contingent: true,
+          activated,
+          at: zonedInstant('2027-01-28', 540, TZ).toISOString(),
+        }),
+      )
+      return buildPlanState(x, { now: NOW, boundary }).state
+    }
+    expect(withIntegral(null).goals.some((g) => g.id === 'int')).toBe(false)
+    expect(withIntegral(true).goals.some((g) => g.id === 'int')).toBe(true)
+    expect(inputHash(withIntegral(true))).not.toBe(inputHash(withIntegral(null)))
+  })
+
   it('soft deadlines come from lecture logs', () => {
     const built = buildPlanState(
       inputs({
@@ -508,12 +539,12 @@ describe('plan state helpers', () => {
     })
     const makeup = assessmentRow({ id: 'm', kind: 'makeup', retake_of: 'a', contingent: true })
     const subject = { ...subjectRow({ id: 's' }), assessments: [first, makeup] }
-    expect(isActiveExam(makeup, subject, [])).toBe(true)
+    expect(isActiveExam(makeup, subject, TODAY, boundary)).toBe(true)
     const passed = {
       ...subject,
       assessments: [{ ...first, result_points: 30, passed: true }, makeup],
     }
-    expect(isActiveExam(makeup, passed, [])).toBe(false)
+    expect(isActiveExam(makeup, passed, TODAY, boundary)).toBe(false)
   })
 
   it('roughScopeRows keeps manual rows and splits the rest', () => {

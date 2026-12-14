@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoot Ispiti iza tebe</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: phone boards (390 px) in a wrapping row, each with its title above, as in the Hoot redesign canvas.
+   Single light theme on purpose: the app has no dark mode yet (Noćna sova tokens). */
+:root {
+  --ground: #fbf5e6; --surface: #f3ebd6; --raised: #fffdf7; --canvas: rgb(23 24 31 / 0.06);
+  --ink: #17181f; --ink2: #4a4a57; --muted: #5b5a66; --line: rgb(23 24 31 / 0.08);
+  --brand: #34527a; --brand-strong: #22395a; --sky: #c4dcf2;
+  --ai: #e3a23f; --warn-soft: #f6e3b0; --warn-ink: #4a3406;
+  --ok-soft: #d2ebdb; --ok-ink: #1f4a31; --danger: #a63d35; --danger-soft: #f7d9d4;
+  --pink-soft: #f5d3e0; --pink-deep: #934e6b;
+  --display: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
+  --text: 'Figtree', system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+html, body { background: #e9e2cf; color: var(--ink); }
+body { font-family: var(--text); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px; }
+.intro { max-width: 820px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+.intro h1 { font-family: var(--display); font-size: 32px; margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+.intro p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink2); max-width: 65ch; }
+.boards { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+.board { display: flex; flex-direction: column; gap: 10px; width: 390px; max-width: 100%; }
+.board > .cap { font-size: 13px; font-weight: 700; color: var(--ink2); }
+.board > .note { font-size: 12px; line-height: 1.45; color: var(--muted); }
+.phone { position: relative; background: var(--ground); border-radius: 28px; overflow: hidden; box-shadow: 0 10px 30px rgb(23 24 31 / 0.12); display: flex; flex-direction: column; min-height: 760px; }
+.head { position: relative; background: var(--brand); color: var(--ground); padding: 14px 16px 44px; }
+.head .back { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 2px; height: 44px; }
+.head h2 { font-family: var(--display); font-size: 32px; line-height: 1.02; margin: 6px 4px 0; letter-spacing: -0.02em; }
+.head .sub { margin: 6px 4px 0; font-size: 14px; color: rgb(251 245 230 / 0.85); }
+.wave { position: absolute; left: 0; bottom: -1px; width: 100%; height: 40px; display: block; }
+.body { padding: 4px 16px 120px; display: flex; flex-direction: column; gap: 12px; }
+.gl { font-size: 14px; font-weight: 700; color: var(--ink2); margin: 10px 8px 0; }
+.card { background: var(--surface); border-radius: 24px; overflow: hidden; }
+.row { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px 12px 16px; }
+.row + .row { border-top: 1px solid var(--line); }
+.rt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.rk { font-size: 15px; font-weight: 700; }
+.rs { font-size: 13px; color: var(--ink2); line-height: 1.35; }
+.num { font-variant-numeric: tabular-nums; }
+.tag { height: 22px; padding: 0 8px; border-radius: 7px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; white-space: nowrap; flex-shrink: 0; }
+.t-new { background: var(--sky); color: var(--brand-strong); }
+.t-ch { background: var(--warn-soft); color: var(--warn-ink); }
+.t-skip { background: var(--canvas); color: var(--muted); }
+.t-fix { background: var(--ok-soft); color: var(--ok-ink); }
+.quote { align-self: flex-start; display: inline-flex; gap: 6px; align-items: center; min-height: 26px; padding: 2px 8px; border-radius: 8px; background: var(--raised); font-size: 12px; color: var(--ink2); }
+.quote b { font-weight: 600; color: var(--ink); }
+.tasks { display: flex; flex-direction: column; gap: 6px; padding: 0 14px 12px 16px; }
+.task { display: flex; gap: 10px; align-items: center; font-size: 14px; }
+.task .k { width: 54px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.task .t { flex: 1; min-width: 0; }
+.task .m { font-variant-numeric: tabular-nums; font-weight: 600; }
+.task .m.est { color: var(--muted); font-weight: 500; }
+.info { border-radius: 18px; background: var(--raised); padding: 12px 14px; font-size: 14px; line-height: 1.4; display: flex; gap: 10px; align-items: center; }
+.info a { color: var(--brand-strong); font-weight: 700; text-decoration: none; margin-left: auto; white-space: nowrap; }
+.foot { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 16px 22px; background: var(--ground); box-shadow: 0 -12px 24px rgb(251 245 230 / 0.9); display: flex; flex-direction: column; gap: 4px; }
+.pri { height: 56px; border: 0; border-radius: 18px; background: var(--brand); color: var(--ground); font: 700 17px var(--text); width: 100%; cursor: pointer; }
+.sec { height: 48px; border: 0; background: transparent; color: var(--brand-strong); font: 700 15px var(--text); cursor: pointer; }
+.pri:focus-visible, .sec:focus-visible, .seg button:focus-visible, .pin:focus-visible, .choice:focus-visible { outline: 2.5px solid var(--ai); outline-offset: 2px; }
+.choice { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 20px; background: var(--surface); border: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; width: 100%; }
+.choice[aria-checked="true"] { background: var(--raised); box-shadow: inset 0 0 0 2px var(--brand); }
+.radio { width: 22px; height: 22px; border-radius: 11px; box-shadow: inset 0 0 0 2px var(--brand); flex-shrink: 0; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+.choice[aria-checked="true"] .radio::after { content: ''; width: 10px; height: 10px; border-radius: 5px; background: var(--brand); }
+.rec { font-size: 12px; font-weight: 700; color: var(--ok-ink); }
+.seg { height: 44px; padding: 4px; box-sizing: border-box; border-radius: 22px; background: var(--surface); display: flex; gap: 4px; }
+.seg button { flex: 1; border: 0; border-radius: 18px; background: transparent; color: var(--ink2); font: 700 14px var(--text); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--raised); color: var(--ink); box-shadow: 0 2px 6px rgb(23 24 31 / 0.08); }
+.day { font-size: 13px; font-weight: 700; color: var(--ink2); margin: 6px 8px 0; }
+.slot { display: flex; align-items: center; gap: 10px; padding: 8px 6px 8px 14px; }
+.slot + .slot { border-top: 1px solid var(--line); }
+.time { width: 86px; font-variant-numeric: tabular-nums; font-size: 14px; font-weight: 600; }
+.slot .what { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+.slot .warn { font-size: 12px; color: var(--warn-ink); font-weight: 600; }
+.slot .moved { font-size: 12px; color: var(--brand-strong); font-weight: 600; }
+.slot.dim .time, .slot.dim .what > span:first-child { color: var(--muted); text-decoration: line-through; }
+.pin { width: 44px; height: 44px; border: 0; background: transparent; color: var(--muted); display: flex; align-items: center; justify-content: center; border-radius: 22px; cursor: pointer; flex-shrink: 0; }
+.pin[aria-pressed="true"] { color: var(--brand); }
+.sum { font-size: 13px; color: var(--ink2); margin: 0 8px; }
+.danas-card { border-radius: 24px; background: var(--surface); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.danas-card .t { font-size: 17px; font-weight: 700; }
+.danas-card p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--ink2); }
+.btns { display: flex; gap: 8px; }
+.ton { height: 48px; padding: 0 16px; border: 0; border-radius: 14px; background: var(--sky); color: var(--brand-strong); font: 700 15px var(--text); }
+.next { border-radius: 24px; background: var(--sky); padding: 16px; display: flex; flex-direction: column; gap: 4px; }
+.sw { width: 52px; height: 32px; border-radius: 16px; background: var(--brand); position: relative; flex-shrink: 0; }
+.sw::after { content: ''; position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; border-radius: 12px; background: var(--ground); }
+.fld { height: 52px; border-radius: 18px; background: var(--raised); box-shadow: inset 0 0 0 1.5px rgb(23 24 31 / 0.12); display: flex; align-items: center; padding: 0 16px; font-size: 16px; }
+.lab { font-size: 14px; font-weight: 700; margin: 0 4px; }
+.owl { display: flex; gap: 10px; justify-content: center; padding: 8px 0 4px; }
+.owl span { width: 34px; height: 34px; border-radius: 17px; background: var(--ground); box-shadow: inset 0 0 0 3px var(--brand); position: relative; }
+.owl span::after { content: ''; position: absolute; top: 9px; left: 12px; width: 10px; height: 12px; border-radius: 5px; background: var(--brand); }
+@media (prefers-reduced-motion: no-preference) { .slot, .choice { transition: background .2s ease; } }
+</style>
+<style>
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { height: 44px; padding: 0 16px; border: 0; border-radius: 14px; background: var(--raised); color: var(--ink); font: 700 14px var(--text); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--brand); color: var(--ground); }
+.chip:focus-visible, .unit:focus-visible, .link:focus-visible { outline: 2.5px solid var(--ai); outline-offset: 2px; }
+.link { min-height: 44px; border: 0; background: transparent; color: var(--brand-strong); font: 700 15px var(--text); cursor: pointer; padding: 0 4px; align-self: flex-start; }
+.unit { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 6px 14px 6px 16px; border: 0; background: transparent; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.unit + .unit { border-top: 1px solid var(--line); }
+.unit .lbl { width: 28px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.unit .nm { flex: 1; min-width: 0; font-size: 15px; }
+.unit .mk { width: 22px; height: 22px; border-radius: 11px; flex-shrink: 0; }
+.unit[data-on="true"] { background: rgb(52 82 122 / 0.08); }
+.unit[data-on="true"] .mk { background: var(--brand); }
+.unit[data-last="true"] .nm { font-weight: 700; }
+.src { font-size: 15px; font-weight: 700; margin: 0 4px; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.src span { font-size: 13px; font-weight: 600; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.toastx { position: absolute; left: 16px; right: 16px; bottom: 24px; min-height: 56px; border-radius: 20px; background: var(--ink); color: var(--ground); padding: 8px 8px 8px 20px; display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; }
+.toastx span { flex: 1; }
+.toastx button { height: 44px; padding: 0 16px; border: 0; border-radius: 14px; background: rgb(251 245 230 / 0.14); color: #f0b65a; font: 700 15px var(--text); }
+.sched { display: flex; gap: 3px; align-items: flex-end; height: 44px; padding: 0 4px; }
+.sched i { flex: 1; background: var(--sky); border-radius: 3px; }
+.scrim { position: absolute; inset: 0; background: rgb(16 25 43 / 0.42); }
+.sheetx { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 32px 32px 0 0; background: var(--raised); padding: 8px 20px 28px; display: flex; flex-direction: column; gap: 12px; }
+.grab { align-self: center; width: 40px; height: 5px; border-radius: 3px; background: rgb(23 24 31 / 0.18); }
+.sheetx h3 { font-family: var(--display); font-size: 26px; line-height: 1.1; margin: 8px 0 0; letter-spacing: -0.02em; }
+.sheetx .choice { background: var(--surface); }
+.past { font-size: 12px; font-weight: 700; color: var(--warn-ink); background: var(--warn-soft); border-radius: 7px; padding: 2px 8px; }
+.seg3 { height: 44px; padding: 4px; box-sizing: border-box; border-radius: 22px; background: var(--raised); display: flex; gap: 4px; margin: 0 14px 12px 16px; }
+.seg3 button { flex: 1; border: 0; border-radius: 18px; background: transparent; color: var(--ink2); font: 700 14px var(--text); cursor: pointer; }
+.seg3 button[aria-pressed="true"] { background: var(--brand); color: var(--ground); }
+</style>
+
+<div class="intro">
+  <h1>Ispiti iza tebe</h1>
+  <p>Mockup za Sprint 20 (PRD „Dopune, 2. nov 2026: novi korisnik i ispiti iza tebe“). Gradivo prošlog ispita je već van plana; kartice samo odlučuju šta dalje, jednim tapom. Dugmad na boardovima 1, 2, 4 i 6 rade.</p>
+</div>
+<div class="boards">
+
+<section class="board" aria-label="Kako je prošla">
+  <span class="cap">1 · Danas · „Kako je prošla?“ (dan poslije ispita bez rezultata)</span>
+  <div class="phone" id="b1">
+    <div class="head"><div class="back" style="font-family:var(--display);font-size:22px">hoot</div><h2 style="font-size:44px">Danas</h2><p class="sub">srijeda, 21. oktobar</p><svg class="wave" viewBox="0 0 390 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 C 48 2, 104 2, 150 18 C 176 28, 214 28, 240 18 C 286 2, 342 2, 390 22 V40 H0 Z" fill="#fbf5e6"/></svg></div>
+    <div class="body">
+      <div class="danas-card" id="b1-card">
+        <span class="t">Kako je prošla I parcijala?</span>
+        <p>Signali i sistemi · jučer. Njeno gradivo je već van plana.</p>
+        <div class="chips">
+          <button class="chip" data-a="pass">Položila</button>
+          <button class="chip" data-a="fail">Nisam</button>
+          <button class="chip" data-a="wait">Još ne znam</button>
+        </div>
+        <button class="link" data-a="points">Unesi bodove</button>
+      </div>
+      <div class="next"><span class="rs">Sljedeće · 10:00</span><span class="rk">Signali — 6 Laplaceova transformacija</span><span class="rs">Čitanje · 45 min</span></div>
+    </div>
+    <div class="toastx" id="b1-toast" hidden><span id="b1-msg"></span><button id="b1-undo">Poništi</button></div>
+  </div>
+  <span class="note">Položila → <code>outcome = passed</code>, <code>passed = true</code>; bodovi kasnije na predmetu. Nisam → <code>outcome = failed</code>, aktivira se popravni ili integralni (board 2). Još ne znam → kartica se vraća za 3 dana (<code>outcome_snoozed_until</code>). Unesi bodove → postojeći sheet Rezultat, <code>outcome</code> iz praga. Bez odgovora se ništa ne mijenja; više ispita čeka → jedna kartica, najnoviji prvi.</span>
+</section>
+
+<section class="board" aria-label="Popravni ili integralni">
+  <span class="cap">2 · Danas · „Popravni ili integralni?“ (I parcijala pala, postoje oba)</span>
+  <div class="phone" id="b2">
+    <div class="head"><div class="back" style="font-family:var(--display);font-size:22px">hoot</div><h2 style="font-size:44px">Danas</h2><p class="sub">srijeda, 21. oktobar</p><svg class="wave" viewBox="0 0 390 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 C 48 2, 104 2, 150 18 C 176 28, 214 28, 240 18 C 286 2, 342 2, 390 22 V40 H0 Z" fill="#fbf5e6"/></svg></div>
+    <div class="body">
+      <div class="danas-card">
+        <span class="t">Popravni ili integralni?</span>
+        <p>I parcijala iz Signala nije prošla. Na koji izlaziš?</p>
+        <button class="choice" role="radio" aria-checked="false" data-c="m"><span class="radio"></span><span class="rt"><span class="rk">Popravni · 12. dec</span><span class="rs">Gradivo I parcijale · pogl. 1–5</span></span></button>
+        <button class="choice" role="radio" aria-checked="false" data-c="i"><span class="radio"></span><span class="rt"><span class="rk">Integralni · 28. jan</span><span class="rs">Sve gradivo · umjesto obje parcijale</span></span></button>
+        <p class="rs" id="b2-hint">Dok ne izabereš, plan ide za popravni (bliži je).</p>
+      </div>
+      <div class="next"><span class="rs">Sljedeće · 10:00</span><span class="rk">Signali — 6 Laplaceova transformacija</span><span class="rs">Čitanje · 45 min</span></div>
+    </div>
+  </div>
+  <span class="note">Jedan tap: izabrani <code>activated = true</code>, drugi <code>false</code> (van plana). Kad padne i izabrani, odbijeni se opet nudi. Kad postoji samo jedan od njih, kartice nema: on se aktivira sam. Ručno aktiviranje u sheetu ispita ostaje.</span>
+</section>
+
+<section class="board" aria-label="Dokle si stigla">
+  <span class="cap">3 · Dokle si stigla? (poslije dodavanja izvora, usred semestra)</span>
+  <div class="phone" id="b3">
+    <div class="head"><div class="back">‹ Signali i sistemi</div><h2>Dokle si stigla?</h2><p class="sub">Nastava traje 7. sedmicu. Tapni zadnje što si prešla.</p><svg class="wave" viewBox="0 0 390 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 C 48 2, 104 2, 150 18 C 176 28, 214 28, 240 18 C 286 2, 342 2, 390 22 V40 H0 Z" fill="#fbf5e6"/></svg></div>
+    <div class="body">
+      <div class="src">Oppenheim, Signali i sistemi <span>II parcijala · 18. nov</span></div>
+      <div class="card" id="b3-list"></div>
+      <div class="info" style="font-size:13px;color:var(--ink2)">Pogl. 1–5 su gradivo položene I parcijale, za njih ne pitam.</div>
+      <div class="src">Skripta s predavanja <span>bez sadržaja</span></div>
+      <div class="chips" id="b3-rough">
+        <button class="chip" aria-pressed="true">Ništa</button><button class="chip">Četvrtinu</button><button class="chip">Pola</button><button class="chip">Većinu</button>
+      </div>
+    </div>
+    <div class="foot"><button class="pri" id="b3-next">Dalje</button><button class="sec">Ništa još</button></div>
+  </div>
+  <span class="note">Jedan tap po izvoru: lista vršnih jedinica u obimu aktivnih ispita (tap = „do pogl. X“, tap opet = poništi). Grubi izvor: čipovi. „Ništa još“ preskače korak. Ne prikazuje se na početku semestra (nastava &lt; 2 sedmice i nijedan ispit iza).</span>
+</section>
+
+<section class="board" aria-label="Pročitala ili znam">
+  <span class="cap">4 · Jedno pitanje za sve označeno</span>
+  <div class="phone" id="b4">
+    <div class="head"><div class="back">‹ Signali i sistemi</div><h2>Dokle si stigla?</h2><p class="sub">Nastava traje 7. sedmicu. Tapni zadnje što si prešla.</p><svg class="wave" viewBox="0 0 390 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 C 48 2, 104 2, 150 18 C 176 28, 214 28, 240 18 C 286 2, 342 2, 390 22 V40 H0 Z" fill="#fbf5e6"/></svg></div>
+    <div class="scrim"></div>
+    <div class="sheetx">
+      <span class="grab"></span>
+      <h3>Kako stojiš s tim?</h3>
+      <p class="rs" style="margin:0;font-size:14px">Pogl. 6–7 i četvrtina skripte</p>
+      <button class="choice" role="radio" aria-checked="false" data-c="read"><span class="radio"></span><span class="rt"><span class="rk">Pročitala sam</span><span class="rs">Plan računa drugi prolaz, oko 40 % vremena čitanja.</span></span></button>
+      <button class="choice" role="radio" aria-checked="false" data-c="know"><span class="radio"></span><span class="rt"><span class="rk">Znam ga</span><span class="rs">Samo provjere, raspoređene do ispita.</span></span></button>
+      <div id="b4-spread" hidden>
+        <span class="lab">Provjere od prekosutra do 17. nov</span>
+        <div class="sched" aria-hidden="true"></div>
+        <span class="rs">Ranija poglavlja prva; nijedan dan preko tvoje granice za ponavljanja.</span>
+      </div>
+      <button class="pri">Spasi</button>
+    </div>
+  </div>
+  <span class="note">Pročitala sam → nivo 1, bez provjere pročitanog (drugi prolaz iz plana vodi u recall gate). Znam ga → nivo 2 ručno, provjere raspoređene od prekosutra do dana prije ispita (najviše 21 dan). <code>level_source = manual</code>. Pojedinačne jedinice se mijenjaju na ekranu izvora kao do sad.</span>
+</section>
+
+<section class="board" aria-label="Prošli ispit u NoviPredmet">
+  <span class="cap">5 · Novi predmet · ispit sa prošlim datumom</span>
+  <div class="phone" id="b5">
+    <div class="head"><div class="back">‹ Predmeti</div><h2>Novi predmet</h2><p class="sub">Signali i sistemi</p><svg class="wave" viewBox="0 0 390 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 C 48 2, 104 2, 150 18 C 176 28, 214 28, 240 18 C 286 2, 342 2, 390 22 V40 H0 Z" fill="#fbf5e6"/></svg></div>
+    <div class="body">
+      <div class="gl">Ispiti · parcijale + integralni</div>
+      <div class="card">
+        <div class="row"><span class="rt"><span class="rk">I parcijala</span><span class="rs num">20. okt · pogl. 1–5</span></span><span class="past">Prošao</span></div>
+        <div class="seg3" role="radiogroup" aria-label="Kako je prošla I parcijala"><button aria-pressed="true">Položila</button><button>Nisam</button><button>Još ne znam</button></div>
+        <div class="row"><span class="rt"><span class="rk">II parcijala</span><span class="rs num">18. nov · pogl. 6–10</span></span></div>
+        <div class="row"><span class="rt"><span class="rk">Popravni I parcijale</span><span class="rs num">12. dec · samo ako zatreba</span></span></div>
+        <div class="row"><span class="rt"><span class="rk">Integralni</span><span class="rs num">28. jan · samo ako zatreba</span></span></div>
+      </div>
+      <div class="info" style="font-size:13px;color:var(--ink2)">Plan ide samo za II parcijalu.</div>
+    </div>
+    <div class="foot"><button class="pri">Spasi predmet</button></div>
+  </div>
+  <span class="note">Isti izbor kao kartica, ispod reda ispita čiji je datum prošao. Bez izbora = „Još ne znam“: gradivo je van plana, kartica na Danas pita sutra. Nisam → plan za popravni ili integralni; red ispod pokazuje koji.</span>
+</section>
+
+<section class="board" aria-label="Još ne znam toast">
+  <span class="cap">6 · Danas · poslije „Nisam“ kad postoji samo popravni</span>
+  <div class="phone">
+    <div class="head"><div class="back" style="font-family:var(--display);font-size:22px">hoot</div><h2 style="font-size:44px">Danas</h2><p class="sub">srijeda, 21. oktobar</p><svg class="wave" viewBox="0 0 390 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 C 48 2, 104 2, 150 18 C 176 28, 214 28, 240 18 C 286 2, 342 2, 390 22 V40 H0 Z" fill="#fbf5e6"/></svg></div>
+    <div class="body">
+      <div class="next" style="background:var(--warn-soft)"><span class="rs" style="color:var(--warn-ink)">Popravni I parcijale · 12. dec</span><span class="rk">U planu je od danas</span><span class="rs" style="color:var(--warn-ink)">Pogl. 1–5 · 9 h do popravnog</span></div>
+      <div class="next"><span class="rs">Sljedeće · 10:00</span><span class="rk">Signali — 6 Laplaceova transformacija</span><span class="rs">Čitanje · 45 min</span></div>
+    </div>
+    <div class="toastx"><span>Popravni je u planu</span><button>Poništi</button></div>
+  </div>
+  <span class="note">Toast i kartica u planu umjesto pitanja kad nema izbora. Poništi vraća <code>outcome</code> na prazno.</span>
+</section>
+
+</div>
+<script>
+(function () {
+  // 1: answer card
+  var card = document.getElementById('b1-card'), toast = document.getElementById('b1-toast'), msg = document.getElementById('b1-msg');
+  var texts = { pass: 'Super. I parcijala je položena.', fail: 'Zapisano. Plan ide za popravni ili integralni.', wait: 'Pitam te opet u subotu.', points: 'Otvara se sheet Rezultat.' };
+  card.addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (!b) return; card.hidden = true; msg.textContent = texts[b.dataset.a]; toast.hidden = false; });
+  document.getElementById('b1-undo').onclick = function () { card.hidden = false; toast.hidden = true; };
+  // 2: choice
+  document.getElementById('b2').addEventListener('click', function (e) {
+    var b = e.target.closest('.choice'); if (!b) return;
+    document.querySelectorAll('#b2 .choice').forEach(function (c) { c.setAttribute('aria-checked', c === b); });
+    document.getElementById('b2-hint').textContent = b.dataset.c === 'm' ? 'Plan ide za popravni; integralni je van plana.' : 'Plan ide za integralni; popravni je van plana.';
+  });
+  // 3: units
+  var units = [['6','Laplaceova transformacija'],['7','Z-transformacija'],['8','Diskretni Fourier'],['9','Filtri'],['10','Uzorkovanje']];
+  var last = 1, list = document.getElementById('b3-list');
+  function draw() {
+    list.innerHTML = units.map(function (u, i) {
+      return '<button class="unit" data-i="' + i + '" data-on="' + (i <= last) + '" data-last="' + (i === last) + '"><span class="lbl">' + u[0] + '</span><span class="nm">' + u[1] + '</span><span class="mk"></span></button>';
+    }).join('');
+    document.getElementById('b3-next').textContent = last < 0 ? 'Dalje' : 'Dalje · do pogl. ' + units[last][0];
+  }
+  list.addEventListener('click', function (e) { var b = e.target.closest('.unit'); if (!b) return; var i = +b.dataset.i; last = last === i ? -1 : i; draw(); });
+  document.getElementById('b3-rough').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip'); if (!b) return;
+    document.querySelectorAll('#b3-rough .chip').forEach(function (c) { c.setAttribute('aria-pressed', c === b); });
+  });
+  draw();
+  // 4: question
+  var sched = document.querySelector('#b4 .sched');
+  sched.innerHTML = [3,0,2,0,2,0,1,0,1,1,0,1,0,1,0,0,1,0,0,1,0].map(function (n) { return '<i style="height:' + (n ? 8 + n * 10 : 3) + 'px;opacity:' + (n ? 1 : 0.4) + '"></i>'; }).join('');
+  document.getElementById('b4').addEventListener('click', function (e) {
+    var b = e.target.closest('.choice'); if (!b) return;
+    document.querySelectorAll('#b4 .choice').forEach(function (c) { c.setAttribute('aria-checked', c === b); });
+    document.getElementById('b4-spread').hidden = b.dataset.c !== 'know';
+  });
+  // 5: segmented
+  document.querySelector('#b5 .seg3').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    this.querySelectorAll('button').forEach(function (c) { c.setAttribute('aria-pressed', c === b); });
+    var info = document.querySelector('#b5 .info');
+    info.textContent = b.textContent === 'Položila' ? 'Plan ide samo za II parcijalu.' : b.textContent === 'Nisam' ? 'Plan ide za II parcijalu i popravni (12. dec), ili izaberi integralni na Danas.' : 'Gradivo I parcijale je van plana; Danas te pita sutra.';
+  });
+})();
+</script>

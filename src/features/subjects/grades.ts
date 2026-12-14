@@ -3,6 +3,8 @@ import {
   DEFAULT_SCALE,
   isValidScale,
   itemWorth,
+  type AttemptExam,
+  type ExamOutcome,
   type GradeItem,
   type GradeSubject,
 } from '@/lib/grades'
@@ -24,6 +26,29 @@ export function examItem(a: Assessment): GradeItem {
     resultMax: a.result_max,
     annulled: a.result_annulled,
     passed: a.passed,
+    outcome: outcomeOf(a.outcome),
+  }
+}
+
+function outcomeOf(v: string | null): ExamOutcome | null {
+  return v === 'passed' || v === 'failed' ? v : null
+}
+
+/** Row → input of `activeExamIds()` / `attemptChoice()`. */
+export function attemptExam(a: Assessment): AttemptExam {
+  return {
+    id: a.id,
+    kind: a.kind,
+    at: a.at,
+    contingent: a.contingent,
+    retakeOf: a.retake_of,
+    passed: a.passed,
+    outcome: outcomeOf(a.outcome),
+    activated: a.activated,
+    resultPoints: a.result_points,
+    resultMax: a.result_max,
+    annulled: a.result_annulled,
+    passMinPct: a.pass_min_pct,
   }
 }
 

@@ -8,6 +8,8 @@ const exam = (id: string, at: string, extra = {}) => ({
   result_annulled: false,
   passed: false,
   archived_at: null as string | null,
+  outcome: null as string | null,
+  outcome_snoozed_until: null as string | null,
   ...extra,
 })
 const day = (iso: string) => iso.slice(0, 10)
@@ -39,5 +41,14 @@ describe('examsAwaitingResult', () => {
     const snoozed = { [resultKey('b')]: '2026-11-30' }
     expect(examsAwaitingResult(list, '2026-11-28', day, snoozed)).toEqual([])
     expect(examsAwaitingResult(list, '2026-12-01', day, snoozed).map((e) => e.id)).toEqual(['b'])
+  })
+
+  it('an answer on the card settles it; "Još ne znam" brings it back on its day', () => {
+    const list = [
+      exam('answered', '2026-11-27T08:00:00Z', { outcome: 'failed' }),
+      exam('snoozed', '2026-11-27T08:00:00Z', { outcome_snoozed_until: '2026-11-30' }),
+    ]
+    expect(examsAwaitingResult(list, '2026-11-28', day)).toEqual([])
+    expect(examsAwaitingResult(list, '2026-11-30', day).map((e) => e.id)).toEqual(['snoozed'])
   })
 })
