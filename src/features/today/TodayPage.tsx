@@ -36,6 +36,8 @@ import { SemesterEndCard } from './SemesterEndCard'
 import { useActiveSession } from '@/features/session/api'
 import { GainedCard } from './GainedCard'
 import { useGainedCard } from './useGainedCard'
+import { AttemptChoiceCard } from './AttemptChoiceCard'
+import { useAttemptChoice } from './useAttemptChoice'
 import { ResultPromptCard } from './ResultPromptCard'
 import { PaceCard, StudySlotsCard } from '@/features/planImport/cards'
 import { usePaceCard, useStudySlots } from '@/features/planImport/useImportCards'
@@ -258,10 +260,12 @@ function ActionCards({ plan }: { plan: PlanToday }) {
   const moodle = useDeadlineProposals()
   const fromCalendar = useCalendarProposals()
   const awaitingResult = useAwaitingResults(plan.today).length > 0
+  const attemptChoice = useAttemptChoice(plan.today) !== null
   const pace = usePaceCard(plan.today)
   const studySlots = useStudySlots(plan.today).length > 0
   const cards = [
     ...(awaitingResult ? [<ResultPromptCard key="result" today={plan.today} />] : []),
+    ...(attemptChoice ? [<AttemptChoiceCard key="attempt" today={plan.today} />] : []),
     ...(pace ? [<PaceCard key="pace" data={pace} today={plan.today} />] : []),
     ...urgent.map((s) => <SuggestionCard key={s.key} suggestion={s} />),
     ...(gained ? [<GainedCard key="gained" plan={plan} />] : []),

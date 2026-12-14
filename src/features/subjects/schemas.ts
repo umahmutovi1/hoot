@@ -60,6 +60,8 @@ export const assessmentFormSchema = z
     retakeOf: z.string().nullable(),
     /** "Dan prije samo za ovaj predmet"; absent = leave the saved answer as it is. */
     eveReserved: z.boolean().nullable().optional(),
+    /** Past exam in NoviPredmet ("Kako je prošla?"); absent = leave the saved answer as it is. */
+    outcome: z.enum(['passed', 'failed']).nullable().optional(),
   })
   .superRefine((a, ctx) => {
     shareWithinGrade(a, ctx)

@@ -88,6 +88,7 @@ export function crumbsFor(pathname: string, t: TFunction, names: CrumbNames): Cr
       const out = [subjects, { label: names.subject(second) ?? t('nav.subjects'), to: subjectTo }]
       if (third === 'edit') out.push({ label: t('crumbs.edit'), to: pathname })
       if (third === 'scope') out.push({ label: t('scope.title'), to: pathname })
+      if (third === 'caught-up') out.push({ label: t('caughtUp.title'), to: pathname })
       if (third === 'sources' && fourth === 'new')
         out.push({ label: t('crumbs.newSource'), to: pathname })
       else if (third === 'sources' && fourth) {

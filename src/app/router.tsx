@@ -245,6 +245,10 @@ export const router = createBrowserRouter([
                 ),
               },
               {
+                path: 'subjects/:id/caught-up',
+                lazy: page(() => import('@/features/sources/CaughtUpPage'), 'CaughtUpPage'),
+              },
+              {
                 path: 'subjects/:id/scope',
                 lazy: page(() => import('@/features/sources/ExamScopePage'), 'ExamScopePage'),
               },

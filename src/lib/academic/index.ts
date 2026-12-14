@@ -1,4 +1,4 @@
-import type { LocalDate } from '@/lib/day'
+import { diffDays, type LocalDate } from '@/lib/day'
 
 /**
  * Academic year and semester (PRD "Akademska godina i semestar", Sprint 13). Pure: which year and
@@ -78,6 +78,37 @@ export function semesterOn(year: AcademicYear, periods: TeachingPeriod[], date: 
     index = m >= YEAR_START_MONTH || m <= 2 ? 0 : 1
   }
   return (year.yearOfStudy ? (year.yearOfStudy - 1) * 2 : 0) + index + 1
+}
+
+/** "Dokle si stigla?" shows once teaching has run this long (PRD "Dopune, 2. nov 2026"). */
+export const MID_SEMESTER_DAYS = 14
+
+/**
+ * Start of the teaching that runs on `date`: the teaching period it falls in, else the latest one
+ * that has started this academic year; without an academic calendar 1 October (October–February)
+ * or 1 March.
+ */
+export function teachingStartOn(periods: TeachingPeriod[], date: LocalDate): LocalDate {
+  const yearStart = yearRange(yearLabelOn(date)).startsOn
+  const started = periods
+    .filter((p) => p.startsOn <= date && p.startsOn >= yearStart)
+    .sort((a, b) => (a.startsOn < b.startsOn ? 1 : -1))[0]
+  if (started) return started.startsOn
+  const m = Number(date.slice(5, 7))
+  return m >= YEAR_START_MONTH || m <= 2 ? yearStart : `${date.slice(0, 4)}-03-01`
+}
+
+/**
+ * Joining mid-semester: teaching has run MID_SEMESTER_DAYS or more, or the subject already has an
+ * exam behind it. Then "Dokle si stigla?" follows a new source; at the start of a semester it
+ * does not.
+ */
+export function isMidSemester(
+  periods: TeachingPeriod[],
+  today: LocalDate,
+  examBehind: boolean,
+): boolean {
+  return examBehind || diffDays(teachingStartOn(periods, today), today) >= MID_SEMESTER_DAYS
 }
 
 /** Odd semesters are winter, even ones summer. */

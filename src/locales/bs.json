@@ -227,16 +227,33 @@
         "normal": "Plan danas je opet uobičajen"
       }
     },
-    "result": {
-      "title": "Kako ti je prošao ispit?",
-      "sub": "{{subject}} · {{exam}}. Upiši rezultat da Hoot zna dokle si.",
-      "enter": "Upiši rezultat",
-      "later": "Kasnije"
-    },
     "progress": {
       "title": "Napredak",
       "range": "{{low}}–{{high}}% gradiva do ispita",
       "rangeOne": "oko {{pct}}% gradiva do ispita"
+    },
+    "outcome": {
+      "title": "Kako je prošlo?",
+      "sub": "{{subject}} · {{exam}}, {{day}}. Gradivo tog ispita je već van plana.",
+      "pass": "Položila",
+      "pass_male": "Položio",
+      "fail": "Nisam",
+      "wait": "Još ne znam",
+      "points": "Unesi bodove",
+      "passed": "Super. {{exam}}: položeno.",
+      "failed": "Zapisano. Gradivo ostaje van plana.",
+      "failedNext": "{{exam}} je u planu.",
+      "failedChoose": "Zapisano. Biraj popravni ili integralni.",
+      "later": "Pitam te opet {{day}}."
+    },
+    "attempt": {
+      "title": "Popravni ili integralni?",
+      "sub": "{{subject}} · {{exam}} nije prošlo. Na koji izlaziš?",
+      "makeup": "Gradivo ispita koji ponavlja",
+      "makeupScope": "Gradivo: {{exam}}",
+      "integralScope": "Sve gradivo, umjesto parcijala",
+      "default": "Dok ne izabereš, plan ide za: {{exam}} (bliži je).",
+      "saved": "{{exam}} je u planu."
     }
   },
   "plan": {
@@ -455,7 +472,13 @@
       "usePeriodsTitle": "Datumi još nisu poznati?",
       "usePeriodsBody": "Uzmi rokove iz akademskog kalendara: parcijale dobiju sedmice parcijalnih, završni i popravni svoj rok.",
       "inPeriod": "u roku: {{title}}",
-      "inPeriodOption": "U roku: {{title}}"
+      "inPeriodOption": "U roku: {{title}}",
+      "outcomeLabel": "Kako je prošlo: {{exam}}",
+      "outcomeHint": {
+        "passed": "Gradivo ovog ispita je van plana.",
+        "failed": "Plan ide za popravni ili integralni, ako ih dodaš.",
+        "unknown": "Gradivo je van plana; Danas te sutra pita kako je prošlo."
+      }
     },
     "detail": {
       "edit": "Uredi predmet",
@@ -3811,6 +3834,34 @@
       "planTitle": "Termini iz kalendara",
       "review": "Pregledaj",
       "later": "Kasnije"
+    }
+  },
+  "caughtUp": {
+    "title": "Dokle si stigla?",
+    "title_male": "Dokle si stigao?",
+    "sub": "Tapni zadnje što si prešla.",
+    "sub_male": "Tapni zadnje što si prešao.",
+    "subWeek": "Nastava traje {{week}}. sedmicu. Tapni zadnje što si prešla.",
+    "subWeek_male": "Nastava traje {{week}}. sedmicu. Tapni zadnje što si prešao.",
+    "rough": {
+      "none": "Ništa",
+      "quarter": "Četvrtinu",
+      "half": "Pola",
+      "most": "Većinu"
+    },
+    "behindNote": "Za gradivo ispita koji su iza tebe ne pitam.",
+    "next": "Dalje",
+    "nothing": "Ništa još",
+    "ask": {
+      "title": "Kako stojiš s tim?",
+      "count_one": "{{count}} jedinica",
+      "count_few": "{{count}} jedinice",
+      "count_other": "{{count}} jedinica",
+      "read": "Pročitala sam",
+      "read_male": "Pročitao sam",
+      "readSub": "Plan računa drugi prolaz, oko 40 % vremena čitanja.",
+      "know": "Znam ga",
+      "knowSub": "Samo provjere, raspoređene do ispita."
     }
   }
 }

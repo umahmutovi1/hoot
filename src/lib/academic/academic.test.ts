@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
+  isMidSemester,
+  teachingStartOn,
   currentYear,
   groupSubjects,
   isWinter,
@@ -174,5 +176,24 @@ describe('semesterEnd', () => {
   it('takes the latest finished semester', () => {
     const r = semesterEnd([s('a', 3, ['2027-02-10']), s('b', 4, ['2027-02-20'])], '2027-03-01')
     expect(r?.semester).toBe(4)
+  })
+})
+
+describe('isMidSemester', () => {
+  const winter = { startsOn: '2026-10-05', endsOn: '2027-01-15', academicYearId: null }
+  it('starts asking after two weeks of teaching or an exam behind', () => {
+    expect(isMidSemester([winter], '2026-10-12', false)).toBe(false)
+    expect(isMidSemester([winter], '2026-10-19', false)).toBe(true)
+    expect(isMidSemester([winter], '2026-10-12', true)).toBe(true)
+  })
+  it('falls back to 1 October / 1 March without an academic calendar', () => {
+    expect(teachingStartOn([], '2026-11-20')).toBe('2026-10-01')
+    expect(teachingStartOn([], '2027-01-20')).toBe('2026-10-01')
+    expect(teachingStartOn([], '2027-03-05')).toBe('2027-03-01')
+    expect(isMidSemester([], '2027-03-05', false)).toBe(false)
+    // A calendar from an earlier year does not count.
+    expect(teachingStartOn([{ ...winter, startsOn: '2025-10-06' }], '2026-10-03')).toBe(
+      '2026-10-01',
+    )
   })
 })

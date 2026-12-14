@@ -290,3 +290,4 @@ export function examGain(
     r * forgetting_curve(params, days, good) + (1 - r) * forgetting_curve(params, days, again)
   return Math.max(0, after - retrievabilityOn(memory, examDay, params))
 }
+export { SPREAD_MAX_DAYS, spreadFirstChecks } from './spread'
