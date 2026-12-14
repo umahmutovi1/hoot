@@ -1,4 +1,5 @@
 import { useCreateRoughSource } from '@/features/sources/api'
+import { caughtUpPath, useCaughtUpAsked } from '@/features/sources/useCaughtUp'
 import { SemesterField } from '@/features/academic/SemesterField'
 import { useAcademicTerm } from '@/features/academic/api'
 import { useRoughTexts } from './roughTexts'
@@ -37,9 +38,9 @@ import { dateFnsLocales } from '@/lib/locale'
 import { cn } from '@/lib/utils'
 import { validationKey } from '@/lib/validation'
 import { useArchiveSubject, useSaveSubject, useSubject, useSubjects } from './api'
-import { ColorSwatch } from './fields'
+import { ColorSwatch, Segmented } from './fields'
 import { subjectToForm } from './mappers'
-import { EXAM_FORMATS, examKindDefaults, SUBJECT_COLORS } from './model'
+import { EXAM_FORMATS, examAtFromDate, examKindDefaults, SUBJECT_COLORS } from './model'
 import { EXAM_PRESETS, presetExams, type ExamPreset } from './presets'
 import {
   EXAM_GRADE_DEFAULTS,
@@ -82,6 +83,7 @@ function SubjectForm({ initial, archived }: { initial?: SubjectForm; archived?: 
   const createRough = useCreateRoughSource()
   const roughTexts = useRoughTexts()
   const { defaultTerm } = useAcademicTerm()
+  const caughtUpAsked = useCaughtUpAsked()
 
   const newExams = (p: ExamPreset): AssessmentForm[] =>
     presetExams(p).map((e) => ({
@@ -164,11 +166,28 @@ function SubjectForm({ initial, archived }: { initial?: SubjectForm; archived?: 
       // A new subject without a picked semester gets the current one.
       const term = values.academicYearId === undefined ? (defaultTerm ?? {}) : {}
       const rough = !isEdit && later
+      const exams = values.assessments
+        .filter((a) => a.date)
+        .map((a) => ({ at: examAtFromDate(a.date), archived_at: null }))
+      // "Izvor dodajem kasnije" mid-semester: how much of the rough source is covered already.
+      // That step needs the rough source, so it waits for it; everything else goes on at once.
+      const askCaughtUp = rough && caughtUpAsked(exams)
       // The rough source needs the subject row first.
-      void save.mutateAsync({ ...values, ...term }).then(() => {
+      const saved = save.mutateAsync({ ...values, ...term }).then(async () => {
         if (rough)
-          createRough.mutate({ subjectId: values.id, size: 'medium', ...roughTexts('medium') })
+          await createRough.mutateAsync({
+            subjectId: values.id,
+            size: 'medium',
+            ...roughTexts('medium'),
+          })
       })
+      if (askCaughtUp) {
+        void saved.then(() =>
+          navigate(caughtUpPath(values.id, `/subjects/${values.id}`), { replace: true }),
+        )
+        return
+      }
+      void saved
       navigate(
         isEdit || later
           ? `/subjects/${values.id}`
@@ -282,6 +301,11 @@ function SubjectForm({ initial, archived }: { initial?: SubjectForm; archived?: 
             errors={form.formState.errors.assessments?.[index]}
             periodTitle={periods.find((p) => p.id === watchedExams[index]?.examPeriodId)?.title}
             periods={periods.filter((p) => p.kind === 'exam' && p.endsOn >= today)}
+            // A new subject in the middle of the semester: what happened on an exam behind you.
+            askOutcome={!isEdit && today}
+            onOutcome={(value) =>
+              form.setValue(`assessments.${index}.outcome`, value, { shouldDirty: true })
+            }
             onDateMode={(value) => {
               const set = { shouldDirty: true } as const
               const period = periods.find((p) => `p:${p.id}` === value)
@@ -379,6 +403,8 @@ function ExamEditor({
   errors,
   periodTitle,
   periods,
+  askOutcome,
+  onOutcome,
   onDateMode,
   clearPeriod,
   onRemove,
@@ -396,6 +422,9 @@ function ExamEditor({
   periodTitle?: string
   /** Exam periods of the academic calendar the exam can be "in". */
   periods: Period[]
+  /** Today when a past exam asks "Kako je prošla?" (new subject only); false otherwise. */
+  askOutcome: string | false
+  onOutcome: (value: 'passed' | 'failed' | null) => void
   /** 'exact' | 'range' | 'p:<periodId>' */
   onDateMode: (value: string) => void
   clearPeriod: () => void
@@ -493,6 +522,23 @@ function ExamEditor({
         <span role="alert" className="text-xs text-danger">
           {t(validationKey(error))}
         </span>
+      )}
+      {askOutcome && !exam.contingent && exam.date && exam.date < askOutcome && (
+        <div className="my-1 flex flex-col gap-1">
+          <Segmented
+            label={t('subjects.form.outcomeLabel', { exam: exam.title })}
+            value={exam.outcome ?? 'unknown'}
+            onChange={(v) => onOutcome(v === 'unknown' ? null : v)}
+            options={[
+              { value: 'passed', label: t('today.outcome.pass') },
+              { value: 'failed', label: t('today.outcome.fail') },
+              { value: 'unknown', label: t('today.outcome.wait') },
+            ]}
+          />
+          <span className="px-1 text-xs text-ink-muted">
+            {t(`subjects.form.outcomeHint.${exam.outcome ?? 'unknown'}`)}
+          </span>
+        </div>
       )}
       <div className="flex flex-wrap gap-x-[18px]">
         <Switch

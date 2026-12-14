@@ -213,6 +213,8 @@ function optimisticAssessment(
     retake_of: row.retake_of ?? null,
     eve_reserved:
       row.eve_reserved !== undefined ? row.eve_reserved : (existing?.eve_reserved ?? null),
+    ...(row.outcome !== undefined ? { outcome: row.outcome ?? null } : {}),
+    ...(row.passed !== undefined ? { passed: row.passed } : {}),
   }
 }
 
@@ -421,7 +423,14 @@ export function useDeleteDeadline({ undo = false } = {}) {
 export type ExamResultPatch = Partial<
   Pick<
     Assessment,
-    'result_points' | 'result_max' | 'passed' | 'result_annulled' | 'readiness_before'
+    | 'result_points'
+    | 'result_max'
+    | 'passed'
+    | 'result_annulled'
+    | 'readiness_before'
+    | 'outcome'
+    | 'outcome_snoozed_until'
+    | 'activated'
   >
 >
 

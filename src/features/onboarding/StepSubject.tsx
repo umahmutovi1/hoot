@@ -4,7 +4,15 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useAcademicTerm } from '@/features/academic/api'
 import { useAllSources } from '@/features/plan/api'
-import { createRoughSource } from '@/features/sources/api'
+import { createRoughSource, updateUnits } from '@/features/sources/api'
+import { useCaughtUpAsked } from '@/features/sources/useCaughtUp'
+import {
+  caughtUpPatches,
+  roughCovered,
+  ROUGH_SHARES,
+  type CaughtUpAnswer,
+  type RoughShare,
+} from '@/lib/progress/caughtUp'
 import { useScheduleData } from '@/features/schedule/useScheduleData'
 import { useDayBoundary } from '@/features/settings/profile'
 import { useSaveSubject, useSubjects } from '@/features/subjects/api'
@@ -49,6 +57,11 @@ export function StepSubject({ setSave }: StepProps) {
   const [date, setDate] = useState('')
   const [usePeriod, setUsePeriod] = useState(Boolean(period))
   const [size, setSize] = useState<RoughSize | null>('medium')
+  // "Dokle si stigla?" (Sprint 20): mid-semester, how much of the material is covered already.
+  const caughtUpAsked = useCaughtUpAsked()
+  const asksCaughtUp = caughtUpAsked([])
+  const [covered, setCovered] = useState<RoughShare>('none')
+  const [answer, setAnswer] = useState<CaughtUpAnswer>('read')
 
   useEffect(() => {
     setSave(async () => {
@@ -89,10 +102,22 @@ export function StepSubject({ setSave }: StepProps) {
       if (!match || form.assessments.length !== match.assessments.length)
         await save.mutateAsync(form)
       const hasMaterial = sources.some((x) => x.subject_id === form.id)
-      if (size && !hasMaterial)
-        await createRoughSource({ subjectId: form.id, size, ...roughTexts(size) })
+      if (size && !hasMaterial) {
+        const rough = await createRoughSource({ subjectId: form.id, size, ...roughTexts(size) })
+        if (asksCaughtUp && covered !== 'none') {
+          const ids = roughCovered(rough.unitIds, covered)
+          const units = ids.map((id) => ({
+            id,
+            level: 0,
+            nextReviewOn: null,
+            completedAt: null,
+            examDay: examDate || null,
+          }))
+          await updateUnits(caughtUpPatches(units, answer, today, new Date().toISOString()))
+        }
+      }
     })
-  }, [name, exam, date, usePeriod, size, period, existing, sources, defaultTerm]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [name, exam, date, usePeriod, size, period, existing, sources, defaultTerm, covered, answer]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const field = 'h-12 rounded-input surface px-4 text-[15px] outline-none'
   return (
@@ -155,6 +180,51 @@ export function StepSubject({ setSave }: StepProps) {
         )}
       </div>
       <RoughSizeField value={size} onChange={setSize} />
+      {asksCaughtUp && size && (
+        <div className="flex flex-col gap-1.5">
+          <span className="text-sm font-semibold">{t('caughtUp.title')}</span>
+          <div
+            className="flex flex-wrap gap-1.5"
+            role="radiogroup"
+            aria-label={t('caughtUp.title')}
+          >
+            {(Object.keys(ROUGH_SHARES) as RoughShare[]).map((share) => (
+              <button
+                key={share}
+                type="button"
+                role="radio"
+                aria-checked={covered === share}
+                onClick={() => setCovered(share)}
+                className={cn(
+                  'h-11 rounded-full px-4 text-[13px] font-semibold',
+                  covered === share ? 'bg-ink text-white' : 'bg-canvas text-ink',
+                )}
+              >
+                {t(`caughtUp.rough.${share}`)}
+              </button>
+            ))}
+          </div>
+          {covered !== 'none' && (
+            <div className="flex gap-1.5" role="radiogroup" aria-label={t('caughtUp.ask.title')}>
+              {(['read', 'know'] as const).map((a) => (
+                <button
+                  key={a}
+                  type="button"
+                  role="radio"
+                  aria-checked={answer === a}
+                  onClick={() => setAnswer(a)}
+                  className={cn(
+                    'h-11 flex-1 rounded-full px-3 text-[13px] font-semibold',
+                    answer === a ? 'bg-ink text-white' : 'bg-canvas text-ink',
+                  )}
+                >
+                  {t(`caughtUp.ask.${a}`)}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
       {/* "Imam svoj plan" (Sprint 19): import a ready-made plan, then step 8 shows the week. */}
       <button
         type="button"

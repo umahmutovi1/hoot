@@ -115,7 +115,13 @@ function ResultForm({
     if (exam) {
       saveExam.mutate({
         id: exam.id,
-        patch: { ...result, passed: parsed.data.passed, result_annulled: false },
+        patch: {
+          ...result,
+          passed: parsed.data.passed,
+          result_annulled: false,
+          // "Kako je prošla?" is answered by the result (PRD: outcome from the threshold).
+          outcome: parsed.data.passed ? 'passed' : 'failed',
+        },
       })
       if (parsed.data.passed && !(hasResult && exam.passed)) celebrate('passed', subjectName)
     } else {
@@ -235,7 +241,7 @@ function ResultForm({
             type="button"
             variant="link"
             className="h-11 text-danger"
-            onClick={() => patchExam({ result_annulled: true, passed: false })}
+            onClick={() => patchExam({ result_annulled: true, passed: false, outcome: 'failed' })}
           >
             {t('grades.result.annul')}
           </Button>
@@ -251,12 +257,10 @@ function ResultForm({
             type="button"
             variant="link"
             className="h-11 text-brand"
-            onClick={() =>
-              patchExam({
-                result_annulled: false,
-                passed: suggestPassed(row.result_points! / row.result_max!, row.pass_min_pct),
-              })
-            }
+            onClick={() => {
+              const passed = suggestPassed(row.result_points! / row.result_max!, row.pass_min_pct)
+              patchExam({ result_annulled: false, passed, outcome: passed ? 'passed' : 'failed' })
+            }}
           >
             {t('grades.result.restore')}
           </Button>
@@ -274,6 +278,7 @@ function ResultForm({
                 result_max: null,
                 result_annulled: false,
                 passed: false,
+                outcome: null,
               })
             } else {
               saveDeadline.mutate({ id: row.id, patch: { result_points: null, result_max: null } })
