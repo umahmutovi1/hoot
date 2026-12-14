@@ -8,12 +8,15 @@ interface ExamLike {
   result_annulled: boolean
   passed: boolean
   archived_at: string | null
+  outcome: string | null
+  outcome_snoozed_until: string | null
 }
 
 /**
  * Exams whose day is over and that still have no result, newest first: Danas asks "Kako je
- * prošao …?" for them. `localDate` turns the exam's timestamp into a local `yyyy-MM-dd`;
- * `snoozedUntil` is the "Kasnije" map (key `result:<id>`, inclusive local day).
+ * prošla …?" for them. An answer on the card (`outcome`) settles it; "Još ne znam" hides it until
+ * `outcome_snoozed_until`. `localDate` turns the exam's timestamp into a local `yyyy-MM-dd`;
+ * `snoozedUntil` is the older device-only "Kasnije" map (key `result:<id>`, inclusive local day).
  */
 export function examsAwaitingResult<E extends ExamLike>(
   exams: E[],
@@ -25,6 +28,8 @@ export function examsAwaitingResult<E extends ExamLike>(
   return exams
     .filter((e) => {
       if (e.archived_at || e.result_annulled || e.passed || e.result_points !== null) return false
+      if (e.outcome !== null) return false
+      if (e.outcome_snoozed_until && e.outcome_snoozed_until > today) return false
       const day = localDate(e.at)
       if (day >= today || day < oldest) return false
       const until = snoozedUntil[resultKey(e.id)]

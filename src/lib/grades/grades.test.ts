@@ -260,6 +260,8 @@ describe('retakeStatus', () => {
     expect(retakeStatus(m, [{ ...passed, annulled: true }, m])).toBe('needed')
     const done = { ...m, resultPoints: 25, resultMax: 40 }
     expect(retakeStatus(done, [failed, done])).toBe('done')
+    // "Nisam" on "Kako je prošla?" needs no points.
+    expect(retakeStatus(m, [{ ...p, outcome: 'failed' }, m])).toBe('needed')
   })
 })
 

@@ -183,3 +183,5 @@ Statični mockupi (bez `support.js`), više stanja na jednoj tabli kao `StartSes
 ## Sprint 19 — Uvoz gotovog plana
 
 `UvozPlana.html` (odobren 29. nov 2026; nije u canvasu): pregled sadržaja (moduli redom, novo / izmijenjeno / preskačem, citat uz broj, „~“ za procjenu iz budžeta modula, fiksni datumi), „Tvoji termini“ (preporučen izbor s jednim redom razloga, prekidač Moji termini / Hoot raspored, pin po terminu), kartice na Danas („N dan iza originalnog plana“, „Našla sam N termina učenja u kalendaru“) i ulazi (onboarding korak 7 „Imam svoj plan“, Plan → Uredi dan → „Uvezi plan“). Pin na bloku je postojeći izbor Fiksno / Automatski u UrediBlok.
+
+`IspitIzaTebe.html` (Sprint 20, odobren 14. dec 2026; nije u canvasu): kartica „Kako je prošla?“ na Danas (Položila / Nisam / Još ne znam / Unesi bodove, toast s Poništi), kartica „Popravni ili integralni?“ (dva reda, jedan tap; bez izbora plan ide za bliži), „Dokle si stigla?“ (vršne jedinice u obimu aktivnih ispita, tap = „do pogl. X“; grubi izvor: čipovi Ništa / Četvrtinu / Pola / Većinu; „Ništa još“), sheet „Kako stojiš s tim?“ (Pročitala sam / Znam ga) i izbor za ispit s prošlim datumom u Novi predmet.

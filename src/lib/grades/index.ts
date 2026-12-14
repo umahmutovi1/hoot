@@ -28,6 +28,8 @@ export interface GradeItem {
   annulled: boolean
   /** Stored `passed` (exams, user-editable); null = computed from the threshold (deadlines). */
   passed: boolean | null
+  /** "Kako je prošla?" without points (exams); a "Nisam" makes the makeup needed. */
+  outcome?: 'passed' | 'failed' | null
 }
 
 export interface GradeSubject {
@@ -291,13 +293,16 @@ export function entryConditions(items: readonly GradeItem[], pointsTotal: number
 export type RetakeStatus = 'done' | 'needed' | 'standby'
 
 /**
- * A makeup is needed once its exam has a result that is waived or not passed; it is done once
+ * A makeup is needed once its exam has a result that is waived or not passed, or was answered
+ * "Nisam" on "Kako je prošla?"; it is done once
  * it has a counted result of its own; otherwise it waits ("samo ako zatreba").
  */
 export function retakeStatus(makeup: GradeItem, items: readonly GradeItem[]): RetakeStatus {
   if (isCounted(makeup)) return 'done'
   const target = items.find((i) => i.id === makeup.retakeOf)
-  if (!target || !hasResult(target)) return 'standby'
+  if (!target) return 'standby'
+  if (target.outcome === 'failed' && !target.passed) return 'needed'
+  if (!hasResult(target)) return 'standby'
   return target.annulled || !isPassedAttempt(target) ? 'needed' : 'standby'
 }
 
@@ -348,3 +353,14 @@ export function gradeRange(
     high: gradeFromShare(projection, subject, score.p90),
   }
 }
+
+export {
+  activeExamIds,
+  attemptChoice,
+  chooseAttempt,
+  examFailed,
+  examPassed,
+  type AttemptDays,
+  type AttemptExam,
+  type ExamOutcome,
+} from './attempts'
